@@ -74,6 +74,28 @@
     sw.on("setTranslate", update);
     sw.on("resize", update);
     update();
+    wheelToSlides(el, sw);
+  }
+
+  /* Swiper moves by transform, so a sideways trackpad swipe (or
+     shift + mouse wheel) does nothing on its own. Turn a clear sideways
+     gesture into one step left or right; vertical scrolling is left
+     alone so the page still scrolls normally over the slider. */
+  function wheelToSlides(el, sw) {
+    var acc = 0, lock = 0;
+    el.addEventListener("wheel", function (e) {
+      var dx = e.deltaX || (e.shiftKey ? e.deltaY : 0);
+      if (!dx || Math.abs(dx) < Math.abs(e.shiftKey ? 0 : e.deltaY)) return;
+      e.preventDefault();
+      var now = Date.now();
+      if (now < lock) return;
+      acc += dx;
+      if (Math.abs(acc) > 30) {
+        if (acc > 0) sw.slideNext(); else sw.slidePrev();
+        acc = 0;
+        lock = now + 380;               // one step per gesture
+      }
+    }, { passive: false });
   }
 
   /* --- natively scrolling rows (colour tabs, review media) --- */
@@ -91,6 +113,42 @@
     el.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
+    dragToScroll(el);
+  }
+
+  /* Touch screens swipe these rows natively. A mouse can't, so let a
+     click-and-drag move the row; a drag never counts as a tap, so it
+     doesn't open the product under the pointer. */
+  function dragToScroll(el) {
+    var x0 = 0, s0 = 0, down = false, moved = false;
+    el.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true; moved = false; x0 = e.clientX; s0 = el.scrollLeft;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 5) {
+        moved = true;
+        el.style.scrollSnapType = "none";     // follow the pointer exactly
+        el.style.scrollBehavior = "auto";
+        el.classList.add("bb-dragging");
+      }
+      if (moved) el.scrollLeft = s0 - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      if (!down) return;
+      down = false;
+      if (!moved) return;
+      el.classList.remove("bb-dragging");
+      el.style.scrollBehavior = "";
+      el.style.scrollSnapType = "";           // settle on the nearest card
+      setTimeout(function () { moved = false; }, 0);
+    });
+    el.addEventListener("click", function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    el.addEventListener("dragstart", function (e) { e.preventDefault(); });
   }
 
   function scan() {
@@ -102,7 +160,7 @@
     els = document.querySelectorAll(".swiper");
     for (i = 0; i < els.length; i++) attachSwiper(els[i]);
     els = document.querySelectorAll(
-      ".holiday-colors__products, .holiday-colors__tabs, .jm-media-grid__container"
+      ".holiday-colors__products, .holiday-colors__tabs, .jm-media-grid__container, .tmh-row"
     );
     for (i = 0; i < els.length; i++) attachScroller(els[i]);
   }
@@ -116,6 +174,9 @@
       scan();
       if (++tries > 20) clearInterval(timer);
     }, 500);
+    // switching Shop by fabric / colour fires a resize; rows that were
+    // hidden at load get their line then
+    window.addEventListener("resize", scan);
     if (window.MutationObserver) {
       new MutationObserver(function () { scan(); })
         .observe(document.body, { childList: true, subtree: true });

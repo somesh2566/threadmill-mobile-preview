@@ -1272,14 +1272,24 @@ jdgm.loadCSS(jdgm.CDN_BASE_URL+"widget_base.css"):jdgm.loadCSS(jdgm.CDN_BASE_URL
 <meta name="shopify-y" content="893a0ee5-18fa-40c7-83bd-e6d340d74c5b" data-expiration="1827742594000"><meta name="shopify-s" content="03578e2e-6f0a-4cd5-97e4-3946ebfc60b4" data-expiration="1796186794000"><meta name="request-id" content="2ec4b93b-78ba-467c-aff6-af399e5f6e8b-1796184994"        >
 
 <meta name="robots" content="noindex,nofollow">
-<link id="tm-mobile-css" rel="stylesheet" href="../../../assets/threadmill-mobile.css">
-<script>/* preview: ?v=before shows the live design without the new CSS */
-(function(){var b=/[?&]v=before/.test(location.search);if(!b)return;
-var l=document.getElementById("tm-mobile-css");if(l)l.disabled=true;
+<!-- preview: inside the viewer's phone frame, hide the desktop scrollbar
+     (a real phone never shows one). Applies to every version. -->
+<style>html.tm-framed{scrollbar-width:none}html.tm-framed::-webkit-scrollbar{display:none}</style>
+<script>if(window.top!==window)document.documentElement.classList.add("tm-framed");</script>
+<link id="tm-mobile-css" rel="stylesheet" href="../../../assets/threadmill-mobile.css?b=20261208180556">
+<link id="tm-home-css" rel="stylesheet" href="../../../assets/threadmill-home.css?b=20261208180556">
+<script>/* preview: ?v=before = live design (new CSS off); ?v=pro = the
+   "Improved" version. Either one is carried along on links to other
+   mockup pages, so browsing stays in the same version. */
+(function(){var m=(location.search.match(/[?&]v=(before|pro)\b/)||[])[1];if(!m)return;
+document.documentElement.classList.add("tm-v-"+m);
+if(m==="before")["tm-mobile-css","tm-home-css"].forEach(function(i){var l=document.getElementById(i);if(l)l.disabled=true;});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");
 if(!a||a.origin!==location.origin)return;var u=new URL(a.href);
-u.searchParams.set("v","before");a.href=u.toString();},true);})();</script>
-<script src="../../../assets/threadmill-bb.js" defer></script>
+u.searchParams.set("v",m);a.href=u.toString();},true);})();</script>
+<script src="../../../assets/threadmill-bb.js?b=20261208180556" defer></script>
+<script>window.TM_LOCAL = ["/", "/blogs/news", "/cart", "/collections/blankets-coverlets", "/collections/pillowcases", "/collections/sheets", "/pages/about-us", "/pages/bedding", "/products/threadmill-100-cotton-blankets", "/products/threadmill-800-tc-cotton-sheets", "/products/threadmill-coverlet", "/products/threadmill-luxury-supima-cotton-sheets-1200-thread-count-soft-100-cotton-4-pc-bed-sheets-set-king-size-5-star-hotel-quality-with-elasticized-deep-pocket"];</script>
+<script src="../../../assets/threadmill-home.js?b=20261208180556" defer></script>
 </head><body class="template template--collection template--all-sheets is-at-top has-transparent-header">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NPN7TH2P"

@@ -24,6 +24,7 @@
     color: var(--ink);
     display: flex;
     flex-direction: column;
+    overflow: hidden;
   }
   header {
     background: var(--brown);
@@ -32,7 +33,6 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    flex-wrap: wrap;
   }
   .brand { margin-right: auto; line-height: 1.15; }
   .brand b { font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 22px; display: block; }
@@ -40,61 +40,69 @@
   select, .seg button {
     font: 500 13px Inter, sans-serif;
     border: 0;
-    border-radius: 6px;
+    border-radius: 0;
     height: 38px;
     cursor: pointer;
   }
   select { padding: 0 12px; background: var(--cream); color: var(--ink); max-width: 240px; }
-  .seg { display: flex; background: var(--brown-2); border-radius: 8px; padding: 3px; }
+  select:focus-visible, .seg button:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+  .seg { display: none; background: var(--brown-2); padding: 3px; }   /* phones only */
   .seg button {
-    background: transparent; color: var(--cream); padding: 0 14px;
-    letter-spacing: .08em; text-transform: uppercase; font-size: 12px; font-weight: 600;
+    background: transparent; color: var(--cream); padding: 0 8px;
+    letter-spacing: .04em; text-transform: uppercase; font-size: 11px; font-weight: 600;
   }
   .seg button[aria-pressed="true"] { background: var(--cream); color: var(--brown); }
+
   main {
     flex: 1;
+    min-height: 0;
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    gap: 48px;
-    padding: 32px 16px 16px;
-    overflow: auto;
+    gap: 36px;
+    padding: 18px 16px 10px;
   }
-  figure { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  figure { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   figcaption {
     font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    height: 13px;
   }
+  /* Each page renders at a real phone size (390 x 844, an iPhone 14);
+     the whole phone is scaled down evenly so all three fit the window
+     without squashing the shape or the layout inside. */
+  .slot { position: relative; }
   .phone {
-    width: 414px;             /* 390px screen + 12px bezel each side */
-    height: min(868px, calc(100vh - 190px));
-    min-height: 560px;
+    position: absolute; top: 0; left: 0;
+    width: 414px; height: 868px;       /* 390 x 844 screen + 12px bezel */
     padding: 12px;
     background: #1d1410;
-    border-radius: 48px;
+    border-radius: 52px;
     box-shadow: 0 30px 60px -30px rgba(64,33,18,.55), 0 2px 6px rgba(0,0,0,.15);
+    transform: scale(var(--s, 1));
+    transform-origin: 0 0;
   }
   .phone iframe {
-    width: 390px; height: 100%;
-    border: 0; border-radius: 36px; background: #fff; display: block;
+    width: 390px; height: 844px;
+    border: 0; border-radius: 40px; background: #fff; display: block;
   }
   footer {
-    text-align: center; font-size: 13px; color: var(--muted); padding: 4px 16px 18px; line-height: 1.6;
+    text-align: center; font-size: 12px; color: var(--muted); padding: 0 16px 12px; line-height: 1.6;
   }
-  footer a { color: var(--brown); }
-  .hide { display: none !important; }
 
-  /* On a phone: no fake phone, just the site full-screen under a slim bar */
+  /* On a phone: one version at a time, full-screen, with a switch */
   @media (max-width: 749px) {
-    header { padding: 8px 10px; gap: 8px; flex-wrap: nowrap; }
-    .brand, #sideBtn, footer { display: none; }
+    header { padding: 8px 10px; gap: 8px; }
+    .brand, footer { display: none; }
+    .seg { display: flex; }
     select { flex: 1; min-width: 0; max-width: none; height: 34px; }
-    .seg button { height: 34px; padding: 0 10px; }
+    .seg button { height: 34px; }
     main { padding: 0; gap: 0; }
     figure { flex: 1; height: 100%; gap: 0; }
+    figure:not(.on) { display: none; }
     figcaption { display: none; }
-    .phone { width: 100%; height: 100%; min-height: 0; padding: 0; border-radius: 0; box-shadow: none; }
-    .phone iframe { width: 100%; border-radius: 0; }
-    #before.on-phone-hidden { display: none; }
+    .slot { width: 100% !important; height: 100% !important; }
+    .phone { position: static; width: 100%; height: 100%; padding: 0; border-radius: 0; box-shadow: none; transform: none; }
+    .phone iframe { width: 100%; height: 100%; border-radius: 0; }
   }
 </style>
 </head>
@@ -103,65 +111,80 @@
   <div class="brand"><b>Threadmill</b><span>New phone design · preview</span></div>
   <select id="page" aria-label="Page"></select>
   <div class="seg" role="group" aria-label="Version">
-    <button id="beforeBtn" aria-pressed="false">Before</button>
-    <button id="afterBtn" aria-pressed="true">After</button>
-    <button id="sideBtn" aria-pressed="false">Side by side</button>
+    <button data-i="0" aria-pressed="false">Before</button>
+    <button data-i="1" aria-pressed="false">Framework change</button>
+    <button data-i="2" aria-pressed="true">Improved</button>
   </div>
 </header>
 
-<main>
-  <figure id="before" class="hide">
-    <figcaption>Before · live store today</figcaption>
-    <div class="phone"><iframe id="fBefore" title="Before"></iframe></div>
+<main id="stage">
+  <figure>
+    <figcaption>Before</figcaption>
+    <div class="slot"><div class="phone"><iframe title="Before"></iframe></div></div>
   </figure>
-  <figure id="after">
-    <figcaption>After · new phone design</figcaption>
-    <div class="phone"><iframe id="fAfter" title="After"></iframe></div>
+  <figure>
+    <figcaption>Framework change</figcaption>
+    <div class="slot"><div class="phone"><iframe title="Framework change"></iframe></div></div>
+  </figure>
+  <figure class="on">
+    <figcaption>Improved</figcaption>
+    <div class="slot"><div class="phone"><iframe title="Improved"></iframe></div></div>
   </figure>
 </main>
 
 <footer>
-  A working copy of threadmillhomelinen.com with the new phone design applied. Scroll, tap and browse inside the phone.<br>
-  Copied from the live store on 2 Dec 2026. Buying, cart and search go to the real store. Nothing on the live site has changed.
+  A working copy of threadmillhomelinen.com, shown at real iPhone size (390 × 844) and scaled to fit your screen. Scroll, swipe and tap inside each phone.<br>
+  Homepage copied from the live store on 8 Dec 2026, other pages on 2 Dec. Buying, cart and search go to the real store. Nothing on the live site has changed.
 </footer>
 
 <script src="pages.js"></script>
 <script>
   const pages = window.TM_PAGES || [];
   const sel = document.getElementById('page');
-  const fA = document.getElementById('fAfter'), fB = document.getElementById('fBefore');
-  const figA = document.getElementById('after'), figB = document.getElementById('before');
-  const btn = { before: beforeBtn, after: afterBtn, side: sideBtn };
+  const stage = document.getElementById('stage');
+  const figs = [...stage.querySelectorAll('figure')];
+  const frames = figs.map(f => f.querySelector('iframe'));
+  const slots = figs.map(f => f.querySelector('.slot'));
+  const suffix = ['?v=before', '', '?v=pro'];
+  const phoneView = matchMedia('(max-width: 749px)');
   const params = new URLSearchParams(location.search);
-  let mode = params.get('mode') || 'after';
-  if (matchMedia('(max-width: 749px)').matches && mode === 'side') mode = 'after';
 
   pages.forEach((p, i) => sel.add(new Option(p.label, i)));
-  const startIdx = Math.max(0, pages.findIndex(p => p.label === params.get('page')));
-  sel.value = startIdx;
+  sel.value = Math.max(0, pages.findIndex(p => p.label === params.get('page')));
 
+  // One scale for all three phones: as large as the window allows in
+  // both height and width, never above true size.
+  function fit() {
+    if (phoneView.matches) return;
+    const cs = getComputedStyle(stage);
+    const h = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 23;
+    const w = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2 * parseFloat(cs.columnGap);
+    const s = Math.max(.35, Math.min(1, h / 868, w / (3 * 414)));
+    slots.forEach(sl => {
+      sl.firstElementChild.style.setProperty('--s', s);
+      sl.style.width = Math.round(414 * s) + 'px';
+      sl.style.height = Math.round(868 * s) + 'px';
+    });
+  }
+  // On a phone only the chosen version loads; on a computer all three.
   function load() {
     const url = pages[sel.value].url;
-    if (mode === 'before') {
-      fA.src = url + '?v=before';
-    } else {
-      fA.src = url;
-      if (mode === 'side') fB.src = url + '?v=before';
-    }
+    frames.forEach((f, i) => {
+      if (phoneView.matches && !figs[i].classList.contains('on')) return;
+      const src = url + suffix[i];
+      if (f.getAttribute('src') !== src) f.src = src;
+    });
   }
-  function setMode(m) {
-    mode = m;
-    Object.entries(btn).forEach(([k, b]) => b.setAttribute('aria-pressed', k === m));
-    figB.classList.toggle('hide', m !== 'side');
-    figA.querySelector('figcaption').textContent =
-      m === 'before' ? 'Before · live store today' : 'After · new phone design';
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    figs.forEach((f, k) => f.classList.toggle('on', k === i));
     load();
-  }
-  btn.before.onclick = () => setMode('before');
-  btn.after.onclick = () => setMode('after');
-  btn.side.onclick = () => setMode('side');
+  });
   sel.onchange = load;
-  setMode(mode);
+  addEventListener('resize', () => { fit(); load(); });
+  fit();
+  load();
 </script>
 </body>
 </html>

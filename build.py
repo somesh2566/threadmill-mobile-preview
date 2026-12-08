@@ -10,7 +10,7 @@ Output goes to docs/ (served by GitHub Pages):
   docs/store/...              static copies of the store pages
   docs/assets/threadmill-mobile.css
 """
-import os, re, sys, time, shutil, posixpath, urllib.request
+import os, re, sys, time, json, shutil, posixpath, urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(ROOT, "raw")
@@ -54,6 +54,7 @@ PAGES = [
     ("/cart", "Cart"),
 ]
 MIRRORED = set()
+BUILD = time.strftime("%Y%m%d%H%M%S")
 DELAY = 45  # seconds between page requests
 
 # Scripts that send analytics / marketing data. Removed so the preview
@@ -134,28 +135,52 @@ def transform(html, path):
     html = re.sub(r'(href|action)=(["\'])([^"\']*)\2', link, html)
 
     # 4. Head additions: no search indexing, the mobile CSS, before/after switch.
-    css_href = posixpath.relpath("assets/threadmill-mobile.css", posixpath.dirname(me))
+    html = html.replace("</head>", head_block(me) + "</head>", 1)
+    return html
+
+
+# The block head_block() writes, as found in an already-built page.
+OLD_HEAD = re.compile(r'<meta name="robots" content="noindex,nofollow">.*?(?=</head>)', re.S)
+
+
+def head_block(me):
+    """The preview's own head tags for the page at `me` (every page shares them)."""
+    css_href =posixpath.relpath("assets/threadmill-mobile.css", posixpath.dirname(me))
     js_href = posixpath.relpath("assets/threadmill-bb.js", posixpath.dirname(me))
+    home_css = posixpath.relpath("assets/threadmill-home.css", posixpath.dirname(me))
+    home_js = posixpath.relpath("assets/threadmill-home.js", posixpath.dirname(me))
+    # Build stamp on asset links, so browsers fetch the new files after a rebuild.
+    stamp = f"?b={BUILD}"
+    css_href, js_href, home_css, home_js = (h + stamp for h in (css_href, js_href, home_css, home_js))
     head_add = (
         '<meta name="robots" content="noindex,nofollow">\n'
+        '<!-- preview: inside the viewer\'s phone frame, hide the desktop scrollbar\n'
+        '     (a real phone never shows one). Applies to every version. -->\n'
+        '<style>html.tm-framed{scrollbar-width:none}html.tm-framed::-webkit-scrollbar{display:none}</style>\n'
+        '<script>if(window.top!==window)document.documentElement.classList.add("tm-framed");</script>\n'
         f'<link id="tm-mobile-css" rel="stylesheet" href="{css_href}">\n'
-        '<script>/* preview: ?v=before shows the live design without the new CSS */\n'
-        '(function(){var b=/[?&]v=before/.test(location.search);if(!b)return;\n'
-        'var l=document.getElementById("tm-mobile-css");if(l)l.disabled=true;\n'
+        f'<link id="tm-home-css" rel="stylesheet" href="{home_css}">\n'
+        '<script>/* preview: ?v=before = live design (new CSS off); ?v=pro = the\n'
+        '   "Improved" version. Either one is carried along on links to other\n'
+        '   mockup pages, so browsing stays in the same version. */\n'
+        '(function(){var m=(location.search.match(/[?&]v=(before|pro)\\b/)||[])[1];if(!m)return;\n'
+        'document.documentElement.classList.add("tm-v-"+m);\n'
+        'if(m==="before")["tm-mobile-css","tm-home-css"].forEach(function(i){var l=document.getElementById(i);if(l)l.disabled=true;});\n'
         'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");\n'
         'if(!a||a.origin!==location.origin)return;var u=new URL(a.href);\n'
-        'u.searchParams.set("v","before");a.href=u.toString();},true);})();</script>\n'
+        'u.searchParams.set("v",m);a.href=u.toString();},true);})();</script>\n'
         f'<script src="{js_href}" defer></script>\n'
+        f'<script>window.TM_LOCAL = {json.dumps(sorted(MIRRORED))};</script>\n'
+        f'<script src="{home_js}" defer></script>\n'
     )
-    html = html.replace("</head>", head_add + "</head>", 1)
-    return html
+    return head_add
 
 
 def main():
     offline = "--offline" in sys.argv
     os.makedirs(RAW, exist_ok=True)
-    if os.path.isdir(os.path.join(OUT, "store")):
-        shutil.rmtree(os.path.join(OUT, "store"))
+    # raw/ is not in git. Pages with no raw copy keep their existing
+    # docs/store copy (and stay linked locally) instead of being deleted.
 
     # Pages saved from a browser: work out which store page each one is
     # from its canonical link, so file names don't matter.
@@ -202,8 +227,21 @@ def main():
             t = re.search(r"<title>\s*(.*?)\s*</title>", open(full, encoding="utf-8").read(), re.S)
             label = (t.group(1).split("–")[0].split("|")[0].strip()[:40] if t else path)
             have.append((path, label))
+    kept = [(p, lab) for p, lab in PAGES
+            if not os.path.exists(raw_file(p))
+            and os.path.exists(os.path.join(OUT, out_file(p)))]
     MIRRORED.clear()
-    MIRRORED.update(p for p, _ in have)
+    MIRRORED.update(p for p, _ in have + kept)
+    for p, _ in kept:
+        # No fresh copy to rebuild from, but the head tags are ours: bring
+        # them up to date so every page loads the same scripts (the menu's
+        # About Us link, the ?v=pro switch, cache-busting stamps).
+        dest = os.path.join(OUT, out_file(p))
+        html = open(dest, encoding="utf-8").read()
+        new = OLD_HEAD.sub(lambda m: head_block(out_file(p)), html, count=1)
+        if new != html:
+            open(dest, "w", encoding="utf-8").write(new)
+        print(f"kept {p}  (no fresh copy; head tags refreshed)")
     for path, _ in have:
         rf = raw_file(path)
         html = open(rf, encoding="utf-8").read()
@@ -215,13 +253,13 @@ def main():
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "threadmill-mobile.css"),
                 os.path.join(OUT, "assets", "threadmill-mobile.css"))
-    shutil.copy(os.path.join(ROOT, "threadmill-bb.js"),
-                os.path.join(OUT, "assets", "threadmill-bb.js"))
+    for f in ("threadmill-bb.js", "threadmill-home.css", "threadmill-home.js"):
+        shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, "assets", f))
 
     # Page list for the viewer.
     import json
     picker = [{"label": lab, "url": rel("index.html", out_file(p))}
-              for p, lab in have if lab]
+              for p, lab in PAGES if lab and p in MIRRORED]
     open(os.path.join(OUT, "pages.js"), "w", encoding="utf-8").write(
         "window.TM_PAGES = " + json.dumps(picker, indent=1) + ";\n")
     open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nDisallow: /\n")
