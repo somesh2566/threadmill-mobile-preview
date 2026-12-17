@@ -1270,22 +1270,31 @@ jdgm.loadCSS(jdgm.CDN_BASE_URL+"widget_base.css"):jdgm.loadCSS(jdgm.CDN_BASE_URL
      (a real phone never shows one). Applies to every version. -->
 <style>html.tm-framed{scrollbar-width:none}html.tm-framed::-webkit-scrollbar{display:none}</style>
 <script>if(window.top!==window)document.documentElement.classList.add("tm-framed");</script>
-<link id="tm-mobile-css" rel="stylesheet" href="../../../assets/threadmill-mobile.css?b=20261218000804">
-<link id="tm-home-css" rel="stylesheet" href="../../../assets/threadmill-home.css?b=20261218000804">
-<link id="tm-about-css" rel="stylesheet" href="../../../assets/threadmill-about.css?b=20261218000804">
+<link id="tm-mobile-css" rel="stylesheet" href="../../../assets/threadmill-mobile.css?b=20261218001607">
+<link id="tm-home-css" rel="stylesheet" href="../../../assets/threadmill-home.css?b=20261218001607">
+<link id="tm-about-css" rel="stylesheet" href="../../../assets/threadmill-about.css?b=20261218001607">
 <script>/* preview: ?v=before = live design (new CSS off); ?v=pro = the
    "Improved" version. Either one is carried along on links to other
    mockup pages, so browsing stays in the same version. */
 (function(){var m=(location.search.match(/[?&]v=(before|pro)\b/)||[])[1];if(!m)return;
 document.documentElement.classList.add("tm-v-"+m);
 if(m==="before")["tm-mobile-css","tm-home-css","tm-about-css","tm-plp-css"].forEach(function(i){var l=document.getElementById(i);if(l)l.disabled=true;});
+/* Improved: no newsletter pop-up. Our CSS hides it, but the theme still
+   opens it 30 s after load and locks page scrolling (body overflow:
+   hidden), so the page froze with nothing on screen (user 18 Dec).
+   Mark each pop-up as already closed, as the theme does when a shopper
+   closes it, and unlock if one is open. No cookie, so Before keeps it. */
+if(m==="pro"){var nl=function(){[].forEach.call(document.querySelectorAll("newsletter-popup"),function(p){p.closed="true";
+if(p.hasAttribute("open")&&p.hide)p.hide();});};
+if(window.customElements)customElements.whenDefined("newsletter-popup").then(function(){setTimeout(nl,0);});
+document.addEventListener("DOMContentLoaded",nl);window.addEventListener("load",nl);}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");
 if(!a||a.origin!==location.origin)return;var u=new URL(a.href);
 u.searchParams.set("v",m);a.href=u.toString();},true);})();</script>
-<script src="../../../assets/threadmill-bb.js?b=20261218000804" defer></script>
+<script src="../../../assets/threadmill-bb.js?b=20261218001607" defer></script>
 <script>window.TM_LOCAL = ["/", "/blogs/news", "/cart", "/collections/blankets-coverlets", "/collections/pillowcases", "/collections/sheets", "/pages/about-us", "/pages/bedding", "/products/threadmill-100-cotton-blankets", "/products/threadmill-800-tc-cotton-sheets", "/products/threadmill-coverlet", "/products/threadmill-luxury-supima-cotton-sheets-1200-thread-count-soft-100-cotton-4-pc-bed-sheets-set-king-size-5-star-hotel-quality-with-elasticized-deep-pocket"];</script>
-<script src="../../../assets/threadmill-home.js?b=20261218000804" defer></script>
-<script src="../../../assets/threadmill-about.js?b=20261218000804" defer></script>
+<script src="../../../assets/threadmill-home.js?b=20261218001607" defer></script>
+<script src="../../../assets/threadmill-about.js?b=20261218001607" defer></script>
 </head><body class="template template--page is-at-top has-transparent-header">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NPN7TH2P"
