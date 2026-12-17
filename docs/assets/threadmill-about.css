@@ -496,41 +496,51 @@
   .tms-feel tbody th { padding-right: 8px; }
 }
 
-/* feel guide as photo cards (17 Dec, replaces the table): a swipe row that runs to the
-   screen edges; each card = the store's fabric photo with its thread count, the name,
-   who it suits, and Soft / Cool / Silky as five small squares each */
+/* the research behind the range (17 Dec, replaces the feel table, then the cards):
+   a thread of trials, then one "sleep profile" chart with a shape per fabric, then the
+   four fabric swatches that switch it. Square knots and markers, no circles. */
 @media screen and (max-width: 749px) {
-  .tms-fc__k { margin-top: 34px !important; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tma-soft); }
-  .tms-f .tms-text > .tms-fc, .tms-fc {
-    display: flex; gap: 14px;
-    margin: 14px 0 0 !important; padding: 0 24px 4px !important;
-    list-style: none;
-    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 24px;
-    scrollbar-width: none;
-  }
-  .tms-fc::-webkit-scrollbar { display: none; }
-  .tms-fc + .bb-progress { margin: 16px 24px 0 !important; }
-  /* the homepage's progress line is a fixed full-screen width; inside the About story it sits
-     between side margins, so let it fit them (it ran 20-24px off the screen) */
+  .tms-lab { margin-top: 36px !important; text-align: left; }
+  .tms-lab__k { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tma-soft); }
+  .tms-lab__k--2 { margin-top: 40px !important; }
+
+  /* trials: four turned-square knots on one thread */
+  .tms-trial { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: 18px 0 0 !important; padding: 0 !important; list-style: none; }
+  .tms-trial::before { content: ""; position: absolute; top: 5px; left: 12.5%; right: 12.5%; height: 1px; background: rgb(140, 104, 70); }
+  .tms-trial li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .tms-trial i { display: block !important; width: 10px; height: 10px; background: var(--tma-brown); transform: rotate(45deg); }
+  .tms-trial span { font-family: var(--tma-serif); font-style: italic; font-size: 16px; color: var(--tma-brown); }
+
+  /* the sleep profile chart */
+  .tms-prof { margin-top: 6px; }
+  .tms-prof__svg { display: block !important; width: 100% !important; max-width: 340px !important; height: auto !important; margin: 0 auto; overflow: visible; }
+  .tms-prof__ring { fill: none; stroke: rgba(64, 33, 18, 0.1); stroke-width: 1; }
+  .tms-prof__ring.is-out { stroke: rgba(64, 33, 18, 0.28); }
+  .tms-prof__spoke { stroke: rgba(64, 33, 18, 0.12); stroke-width: 1; }
+  .tms-prof__lab { font-family: Inter, system-ui, sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; fill: rgb(140, 104, 70); }
+  .tms-prof__s polygon { fill: transparent; stroke: rgba(140, 104, 70, 0.32); stroke-width: 1; stroke-linejoin: miter; transition: fill .6s ease, stroke .6s ease, stroke-width .6s ease; }
+  .tms-prof__s rect { fill: transparent; transition: fill .6s ease; }
+  .tms-prof__s.is-on polygon { fill: rgba(140, 104, 70, 0.24); stroke: rgb(64, 33, 18); stroke-width: 1.6; }
+  .tms-prof__s.is-on rect { fill: rgb(64, 33, 18); }
+  .tms-prof__v { min-height: 84px; margin-top: 4px !important; text-align: center; }
+  .tms-prof__v b { display: block; font-family: var(--tma-serif); font-weight: 400; font-size: 24px; line-height: 1.15; color: var(--tma-brown); }
+  .tms-prof__v span { display: block; margin-top: 6px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(140, 104, 70); }
+  .tms-prof__v em { display: block; margin-top: 6px; font-family: var(--tma-serif); font-style: italic; font-size: 16px; color: var(--tma-text); }
+
+  /* the four fabrics: swatch, name, thread count */
+  .tms-sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0 0 !important; padding: 0 !important; list-style: none; }
+  .tms-sw__b { display: flex; flex-direction: column; align-items: stretch; gap: 6px; width: 100%; padding: 0; border: 0; border-radius: 0; background: none; text-align: center; cursor: pointer; }
+  .tms-sw__img { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: rgb(236, 228, 214); }
+  .tms-sw__img img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; opacity: 0.72; transition: opacity .4s ease; }
+  .tms-sw__img::after { content: ""; position: absolute; inset: 0; border: 2px solid transparent; transition: border-color .4s ease; }
+  .tms-sw__n { font-size: 11.5px; line-height: 1.25; color: var(--tma-text); }
+  .tms-sw__t { font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tma-soft); }
+  .tms-sw__b[aria-pressed="true"] .tms-sw__img img { opacity: 1; }
+  .tms-sw__b[aria-pressed="true"] .tms-sw__img::after { border-color: var(--tma-brown); }
+  .tms-sw__b[aria-pressed="true"] .tms-sw__n { color: var(--tma-brown); font-weight: 600; }
+  /* the homepage's progress line is a fixed full-screen width; inside the About story it
+     sits between side margins, so let it fit them */
   .tma .bb-progress { width: auto !important; }
-  .tms-fc__card { flex: 0 0 72%; scroll-snap-align: start; display: flex; flex-direction: column; text-align: left; }
-  .tms-fc__img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: rgb(236, 228, 214); }
-  .tms-fc__img img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; }
-  .tms-fc__tc {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    padding: 9px 12px;
-    background: rgb(236, 228, 214);
-    font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--tma-brown); text-align: center;
-  }
-  .tms-fc__name { margin-top: 14px; font-family: var(--tma-serif); font-size: 22px; line-height: 1.15; color: var(--tma-brown); }
-  .tms-fc__best { margin-top: 4px; font-family: var(--tma-serif); font-style: italic; font-size: 15px; color: var(--tma-text); }
-  .tms-fc__feel { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--tma-line); }
-  .tms-fc__m { display: flex; flex-direction: column; gap: 6px; }
-  .tms-fc__m em { font-style: normal !important; font-family: inherit !important; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tma-soft); }
-  .tms-fc__m > span { display: flex; gap: 2px; }
-  .tms-fc__m i { display: block !important; width: 9px; height: 9px; background: rgb(226, 216, 200); }
-  .tms-fc__m i.on { background: rgb(140, 104, 70); }
 }
 
 /* trust: press logos (brown) + certification badges, under the reviews */

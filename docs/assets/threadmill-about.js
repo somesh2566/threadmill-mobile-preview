@@ -327,19 +327,52 @@
   // [fibre, thread counts (checked on threadmillhomelinen.com 11 Dec), best for, soft, cool, silky] scores 1-5 are a
   // relative guide across OUR fabrics, from weave + fibre research: sateen = smoother, warmer; percale = crisp, coolest;
   // extra-long staple (Egyptian, Supima) = softer, stronger yarn. Store says Egyptian is "lightweight, naturally cooling".
-  // [name, thread count, best for, soft, cool, silky (1-5, a relative guide across our own
-  //  fabrics; user OK'd the scores 11 Dec), the store's own "Find Your Fiber" photo]
+  // [name, thread count, best for, soft, cool, silky, strong, drape (1-5), the store's own
+  //  "Find Your Fiber" photo]. Soft / cool / silky: the relative guide the user OK'd on 11 Dec.
+  //  Strong and drape (added 17 Dec, to confirm): long-staple Supima and Egyptian spin the
+  //  strongest yarn; percale's one-over-one-under weave wears hardest of the cottons; sateen
+  //  drapes most fluidly, percale stands crisp.
   var FIBRES = [
-    ["Cotton Sateen", "300 & 800", "Easy, everyday comfort", 3, 2, 4, "fabric-5-100-percent-cotton_11e83ac2-5b3e-4251-8137-cc8dfed03932.png"],
-    ["Egyptian Cotton", "400", "A light, silky feel", 4, 3, 5, "fabric-3-egyptian-cotton-with-seal_af78529b-1933-4154-af93-010f228c2cd3.png"],
-    ["Organic Percale", "300", "Warm sleepers", 3, 5, 1, "fabric-4-organic-with-gots-logo_95d0849f-fde9-440b-97b8-91d5f31b8db6.png"],
-    ["Supima®︎ Cotton", "656–1200", "The softest sleep", 5, 2, 5, "fabric-1-supima-cotton-with-logo_d128737a-a65e-4d80-9253-72b89ffdbaaf.png"]
+    ["Cotton Sateen", "300 & 800", "Easy, everyday comfort", 3, 2, 4, 3, 4, "fabric-5-100-percent-cotton_11e83ac2-5b3e-4251-8137-cc8dfed03932.png"],
+    ["Egyptian Cotton", "400", "A light, silky feel", 4, 3, 5, 4, 5, "fabric-3-egyptian-cotton-with-seal_af78529b-1933-4154-af93-010f228c2cd3.png"],
+    ["Organic Percale", "300", "Warm sleepers", 3, 5, 1, 4, 2, "fabric-4-organic-with-gots-logo_95d0849f-fde9-440b-97b8-91d5f31b8db6.png"],
+    ["Supima®︎ Cotton", "656–1200", "The softest sleep", 5, 2, 5, 5, 4, "fabric-1-supima-cotton-with-logo_d128737a-a65e-4d80-9253-72b89ffdbaaf.png"]
   ];
-  // one feel as a word and five small squares in a row
-  function feel(what, n) {
-    var h = '<span class="tms-fc__m"><em>' + what + '</em><span role="img" aria-label="' + what + " " + n + ' out of 5">';
-    for (var k = 1; k <= 5; k++) h += "<i" + (k <= n ? ' class="on"' : "") + "></i>";
-    return h + "</span></span>";
+  var MEASURES = ["Soft", "Cool", "Silky", "Strong", "Drape"];   // FIBRES[i][3..7]
+
+  // "Sleep profile": one five-sided chart, every fabric drawn as its own shape on it. The
+  // chosen fabric fills in; the others stay as faint outlines, so the differences read at
+  // a glance, like a page from the mill's test book. Square corners and markers only.
+  function profileSvg() {
+    var cx = 150, cy = 136, R = 96, n = MEASURES.length;
+    function pt(k, r) {
+      var a = -Math.PI / 2 + k * 2 * Math.PI / n;
+      return [(cx + r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1)];
+    }
+    var h = '<svg class="tms-prof__svg" viewBox="0 0 300 272" aria-hidden="true">';
+    for (var lv = 1; lv <= 5; lv++) {                       // the five rings
+      var ring = [];
+      for (var k = 0; k < n; k++) ring.push(pt(k, R * lv / 5).join(","));
+      h += '<polygon class="tms-prof__ring' + (lv === 5 ? " is-out" : "") + '" points="' + ring.join(" ") + '"/>';
+    }
+    for (k = 0; k < n; k++) {                               // spokes + labels
+      var e = pt(k, R), l = pt(k, R + 22);
+      h += '<line class="tms-prof__spoke" x1="' + cx + '" y1="' + cy + '" x2="' + e[0] + '" y2="' + e[1] + '"/>';
+      h += '<text class="tms-prof__lab" x="' + l[0] + '" y="' + (+l[1] + 4) + '" text-anchor="middle">' + MEASURES[k].toUpperCase() + "</text>";
+    }
+    FIBRES.forEach(function (f, i) {                        // one shape per fabric
+      var ps = [], dots = "";
+      for (var k = 0; k < n; k++) {
+        var p = pt(k, R * f[3 + k] / 5); ps.push(p.join(","));
+        dots += '<rect x="' + (p[0] - 3) + '" y="' + (p[1] - 3) + '" width="6" height="6"/>';
+      }
+      h += '<g class="tms-prof__s" data-i="' + i + '"><polygon points="' + ps.join(" ") + '"/>' + dots + "</g>";
+    });
+    return h + "</svg>";
+  }
+  function verdict(f) {
+    return "<b>" + f[0] + "</b><span>" + f[1] + " Thread Count</span><em>Best for " +
+      f[2].charAt(0).toLowerCase() + f[2].slice(1) + "</em>";
   }
   // press, as on the live About page ("Featured for Good"); logos recoloured brown in assets/about/press
   var PRESS = [["bobvila", "Bob Vila"], ["oprah", "O, The Oprah Magazine"], ["nbc", "NBC"], ["cnn", "CNN"], ["forbes", "Forbes"]];
@@ -389,21 +422,23 @@
       '<section class="tms-block">' + '<span class="tms-media">' + img("weave-closeup", "Close-up of soft, breathable cotton", "", "50% 50%") + "</span>" +
         '<div class="tms-text tma-rv"><p class="tma-eye">For Your Best Sleep</p><h2 class="tma-h2">Chosen Thread by Thread</h2>' +
         '<p class="tms-line"><em>We tried fibre after fibre, and kept only the ones that sleep best.</em></p>' +
-        // the fabrics as a swipe row of photo cards (user 17 Dec: not a table): the store's fabric
-        // photo with its thread count, who it suits, and how it feels
-        '<p class="tms-fc__k">How Each One Feels</p>' +
-        '<ul class="tmh-row tms-fc" role="list">' +
-          FIBRES.map(function (f) {
-            return '<li class="tms-fc__card"><span class="tms-fc__img"><img src="https://threadmillhomelinen.com/cdn/shop/files/' + f[6] +
-              '?width=600" alt="' + f[0].replace(/®︎/, "") + ' fabric close-up" loading="lazy"><span class="tms-fc__tc">' + f[1] + " Thread Count</span></span>" +
-              '<span class="tms-fc__name">' + f[0] + "</span>" +
-              '<span class="tms-fc__best">Best for ' + f[2].charAt(0).toLowerCase() + f[2].slice(1) + "</span>" +
-              '<span class="tms-fc__feel">' + feel("Soft", f[3]) + feel("Cool", f[4]) + feel("Silky", f[5]) + "</span></li>";
+        // the research behind the range (user 17 Dec): not a table, not much text. A thread
+        // of trials every fabric goes through, then one "sleep profile" chart where each fabric
+        // draws its own shape; the swatches below switch it (profile() wires them up).
+        '<div class="tms-lab">' +
+          '<p class="tms-lab__k">Thirty Years of Trials</p>' +
+          '<ol class="tms-trial" role="list">' +
+            ["Spun", "Woven", "Washed", "Slept On"].map(function (w) { return "<li><i></i><span>" + w + "</span></li>"; }).join("") +
+          "</ol>" +
+          '<p class="tms-lab__k tms-lab__k--2">The Sleep Profile of Each Fabric</p>' +
+          '<div class="tms-prof" role="img" aria-label="Sleep profile: how soft, cool, silky, strong and drapey each fabric is, from 1 to 5">' + profileSvg() +
+            '<p class="tms-prof__v" aria-live="polite">' + verdict(FIBRES[0]) + "</p></div>" +
+          '<ul class="tms-sw" role="list">' + FIBRES.map(function (f, i) {
+            return '<li><button type="button" class="tms-sw__b" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' +
+              '<span class="tms-sw__img"><img src="https://threadmillhomelinen.com/cdn/shop/files/' + f[8] + '?width=240" alt="" loading="lazy"></span>' +
+              '<span class="tms-sw__n">' + f[0] + '</span><span class="tms-sw__t">' + f[1] + " TC</span></button></li>";
           }).join("") + "</ul>" +
-        '<ul class="tms-why" role="list">' +
-          "<li><b>Sateen</b><span>Four threads over, one under. Smooth and silky, a touch warmer.</span></li>" +
-          "<li><b>Percale</b><span>One over, one under. Crisp, matte and the coolest to sleep on.</span></li>" +
-          "<li><b>Long fibres</b><span>Egyptian and Supima®︎ spin finer, stronger yarn, for softer sheets.</span></li></ul>" +
+        "</div>" +
         "</div></section>" +
 
       // 5 Kind to the earth: the biggest part
@@ -451,6 +486,37 @@
     }, { rootMargin: "0px 0px -8% 0px" });
     [].forEach.call(root.querySelectorAll(".tma-rv"), function (el) { io.observe(el); });
   }
+  // Sleep profile: a swatch chooses the fabric whose shape fills in. Until someone touches
+  // it, it steps through the four on its own while on screen (not with reduced motion).
+  function profile(root) {
+    var box = root.querySelector(".tms-lab");
+    if (!box) return;
+    var shapes = box.querySelectorAll(".tms-prof__s"), btns = box.querySelectorAll(".tms-sw__b");
+    var v = box.querySelector(".tms-prof__v"), cur = -1, timer = null;
+    function set(i) {
+      if (i === cur) return;
+      cur = i;
+      [].forEach.call(shapes, function (s) { s.classList.toggle("is-on", +s.getAttribute("data-i") === i); });
+      [].forEach.call(btns, function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-i") === i)); });
+      v.innerHTML = verdict(FIBRES[i]);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest(".tms-sw__b");
+      if (!b) return;
+      stop(); box.dataset.held = "1";
+      set(+b.getAttribute("data-i"));
+    });
+    box.addEventListener("pointerdown", function () { stop(); box.dataset.held = "1"; });
+    set(0);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !timer && !box.dataset.held) timer = setInterval(function () { set((cur + 1) % FIBRES.length); }, 3200);
+        if (!e.isIntersecting) stop();
+      });
+    }, { threshold: 0.5 }).observe(box.querySelector(".tms-prof"));
+  }
   function font() {                     // a hand-written signature for the founder
     if (document.getElementById("tma-font")) return;
     var l = document.createElement("link");
@@ -471,6 +537,7 @@
     main.insertBefore(root, main.firstChild);
     document.documentElement.classList.add("tma-on");
     reveal(root);
+    profile(root);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
