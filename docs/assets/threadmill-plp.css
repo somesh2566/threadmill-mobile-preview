@@ -135,13 +135,16 @@
   .tpl-tcard[aria-pressed="true"] .tpl-meter i.on { background: #fff; }
   /* five-square bars (17 Dec): soft / cool / silky on fabrics, weight on
      thread counts. Square, like the About page's feel guide. */
-  .tpl-fcard__bars, .tpl-tcard__bars { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
-  .tpl-tcard__bars { margin-top: 2px; }
-  .tpl-m5 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  /* matched to the About page's feel guide (user 17 Dec: "it was very clean there"):
+     soft brown squares on pale beige, label over squares, three side by side
+     under a hairline */
+  .tpl-fcard__bars { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--tmh-hair); }
+  .tpl-tcard__bars { display: flex; margin-top: 2px; }
+  .tpl-m5 { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
   .tpl-m5__k { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tmh-muted); }
-  .tpl-m5__q { display: inline-flex; gap: 3px; }
-  .tpl-m5__q i { width: 8px; height: 8px; background: var(--tmh-hair); }
-  .tpl-m5__q i.on { background: var(--tmh-ink); }
+  .tpl-m5__q { display: inline-flex; gap: 2px; }
+  .tpl-m5__q i { width: 9px; height: 9px; background: rgb(226, 216, 200); }
+  .tpl-m5__q i.on { background: rgb(140, 104, 70); }
   .tpl-fcard__meta { margin-top: 10px; }
   .tpl-tcard[aria-pressed="true"] .tpl-m5__k { color: rgba(255, 255, 255, 0.78); }
   .tpl-tcard[aria-pressed="true"] .tpl-m5__q i { background: rgba(255, 255, 255, 0.28); }
@@ -433,8 +436,7 @@
   .tpl-tcard__t { font-size: 17px; }
   .tpl-tcard__l { font-size: 13px; }
   .tpl-tcard__meta { font-size: 12.5px; }
-  /* seven across is narrow: the weight bar sits under its word */
-  .tpl-tcard .tpl-m5 { flex-direction: column; align-items: flex-start; gap: 6px; }
+
 
   /* grid: count + what's on at the left, sort at the right; three across */
   .tpl-bar { gap: 16px; margin-bottom: 28px; padding-bottom: 16px; }
