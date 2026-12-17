@@ -104,11 +104,12 @@
     600:  { w: 3, weight: "Midweight",   sleep: "All-season",  feel: "Soft & Relaxed" },
     656:  { w: 3, weight: "Midweight",   sleep: "All-season",  feel: "Smooth & Silky" },
     800:  { w: 4, weight: "Midweight",   sleep: "All-season",  feel: "Smooth & Plush" },
-    1000: { w: 5, weight: "Heavyweight", sleep: "Sleeps warm", feel: "Velvety & Dense" },
-    1200: { w: 5, weight: "Heavyweight", sleep: "Sleeps warm", feel: "Velvety & Luxurious" }
+    1000: { w: 5, weight: "Cocooning",   sleep: "Sleeps warm", feel: "Velvety & Dense" },
+    1200: { w: 5, weight: "Cocooning",   sleep: "Sleeps warm", feel: "Velvety & Luxurious" }
   };
   // weight, and how it sleeps (user 17 Dec: both, side by side)
-  var WEIGHTS = ["", "Lightweight", "Midweight", "Heavyweight"];   // product cards + finder
+  // the heaviest is "Cocooning", a comfort word for people who love a weighty bed (user 18 Dec)
+  var WEIGHTS = ["", "Lightweight", "Midweight", "Cocooning"];   // product cards + finder
   var SLEEPS = ["", "Sleeps cool", "All-season", "Sleeps warm"];
   function meter(w) {
     return '<span class="tpl-meter" aria-hidden="true">' + [1, 2, 3].map(function (i) {
