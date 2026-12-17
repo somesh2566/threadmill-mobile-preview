@@ -147,11 +147,11 @@
       '<section class="tpl tpl-top">' +
       '<nav class="tpl-crumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><span>Sheet Sets</span></nav>' +
       '<h1 class="tpl-h1">Sheet Sets</h1>' +
-      '<p class="tpl-lede">' + (MODE === "finder"
-        ? "Great sleep starts with the right sheets. Answer three quick questions and we’ll find yours."
-        : "Great sleep starts with the right sheets. Choose by how they feel.") + "</p>" +
-      '<p class="tpl-meta">' + SETS.length + " sets · from " + money(low) +
-      ' · <b>20% off</b> with ' + PROMO + "</p></section>");
+      // A: just the title (user 18 Dec: no intro line, no "9 sets · from" line)
+      (MODE === "finder"
+        ? '<p class="tpl-lede">Great sleep starts with the right sheets. Answer three quick questions and we’ll find yours.</p>' +
+          '<p class="tpl-meta">' + SETS.length + " sets · from " + money(low) + ' · <b>20% off</b> with ' + PROMO + "</p>"
+        : "") + "</section>");
   }
 
   /* ---------------- product card ------------------------------------- */
