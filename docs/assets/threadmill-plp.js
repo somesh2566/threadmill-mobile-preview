@@ -99,16 +99,17 @@
   // and 400 each cover two sets, so those three are ours, to confirm.
   // w: weight out of 5, light to heavy.
   var TC_INFO = {
-    300:  { w: 1, weight: "Sleeps Cool", feel: "Crisp & Airy" },
-    400:  { w: 2, weight: "Sleeps Cool", feel: "Silky & Buttery" },
-    600:  { w: 3, weight: "All-Season",  feel: "Soft & Relaxed" },
-    656:  { w: 3, weight: "All-Season",  feel: "Smooth & Silky" },
-    800:  { w: 4, weight: "All-Season",  feel: "Smooth & Plush" },
-    1000: { w: 5, weight: "Sleeps Warm", feel: "Velvety & Dense" },
-    1200: { w: 5, weight: "Sleeps Warm", feel: "Velvety & Luxurious" }
+    300:  { w: 1, weight: "Lightweight", sleep: "Sleeps cool", feel: "Crisp & Airy" },
+    400:  { w: 2, weight: "Lightweight", sleep: "Sleeps cool", feel: "Silky & Buttery" },
+    600:  { w: 3, weight: "Midweight",   sleep: "All-season",  feel: "Soft & Relaxed" },
+    656:  { w: 3, weight: "Midweight",   sleep: "All-season",  feel: "Smooth & Silky" },
+    800:  { w: 4, weight: "Midweight",   sleep: "All-season",  feel: "Smooth & Plush" },
+    1000: { w: 5, weight: "Heavyweight", sleep: "Sleeps warm", feel: "Velvety & Dense" },
+    1200: { w: 5, weight: "Heavyweight", sleep: "Sleeps warm", feel: "Velvety & Luxurious" }
   };
-  // how each weight sleeps (user 17 Dec: no "heavyweight", say it in sleep terms)
-  var WEIGHTS = ["", "Sleeps cool", "All-season", "Sleeps warm"];   // product cards + finder
+  // weight, and how it sleeps (user 17 Dec: both, side by side)
+  var WEIGHTS = ["", "Lightweight", "Midweight", "Heavyweight"];   // product cards + finder
+  var SLEEPS = ["", "Sleeps cool", "All-season", "Sleeps warm"];
   function meter(w) {
     return '<span class="tpl-meter" aria-hidden="true">' + [1, 2, 3].map(function (i) {
       return '<i class="' + (i <= w ? "on" : "") + '"></i>';
@@ -167,6 +168,7 @@
       '<span class="tpl-card__name">' + esc(s.name) + "</span>" +
       '<span class="tpl-card__spec">' + s.tc + " TC · " + esc(s.weave) + "</span>" +
       '<span class="tpl-card__weight">' + meter(s.weight) + WEIGHTS[s.weight] + "</span>" +
+      '<span class="tpl-card__weight tpl-card__sleep">' + SLEEPS[s.weight] + "</span>" +
       '<span class="tpl-card__cols"><span class="tpl-chips">' + chips + "</span>" +
         cols.length + " colour" + (cols.length > 1 ? "s" : "") +
         (s.styles.length > 1 ? " · " + (s.styles.length - 1) + " pattern" + (s.styles.length > 2 ? "s" : "") : "") + "</span>" +
@@ -254,6 +256,7 @@
       return '<li><button type="button" class="tpl-tcard" data-tc="' + n + '" aria-pressed="false">' +
         '<span class="tpl-tcard__n">' + n + "<small>TC</small></span>" +
         '<span class="tpl-tcard__t">' + esc(t.feel) + "</span>" +
+        '<span class="tpl-tcard__s">' + t.sleep + "</span>" +
         '<span class="tpl-tcard__bars">' + m5(t.weight, t.w) + "</span>" +
         '<span class="tpl-tcard__meta" data-meta></span></button></li>';
     }).join("");
@@ -412,9 +415,9 @@
       return '<li><button type="button" class="tpl-trow" data-pick-key="' + s.key + '" aria-pressed="' + (F.key === s.key) + '">' +
         '<span class="tpl-trow__n">' + s.tc + "<small>TC</small></span>" +
         '<span class="tpl-trow__txt">' +
-          '<span class="tpl-trow__w">' + meter(s.weight) + WEIGHTS[s.weight] + " · " + esc(s.weave) + "</span>" +
+          '<span class="tpl-trow__w">' + meter(s.weight) + WEIGHTS[s.weight] + " · " + SLEEPS[s.weight] + " · " + esc(s.weave) + "</span>" +
           '<span class="tpl-trow__t">' + esc(s.feel) + "</span>" +
-          '<span class="tpl-trow__l">' + esc(TC_INFO[s.tc].weight + ", " + TC_INFO[s.tc].feel) + "</span>" +
+          '<span class="tpl-trow__l">' + esc(TC_INFO[s.tc].sleep + " · " + TC_INFO[s.tc].weight + ", " + TC_INFO[s.tc].feel) + "</span>" +
           (diff ? '<span class="tpl-trow__d">' + esc(diff) + "</span>" : "") +
           '<span class="tpl-trow__p">From <b>' + money(s.from) + "</b></span>" +
         "</span>" +
@@ -484,7 +487,7 @@
         '<div class="tpl-result__txt">' +
           '<p class="tpl-result__opts">' + esc(s.sizes[F.size]) + " · " + esc(F.colour) +
             (s.styles.length > 1 ? " · " + esc(F.style) : "") + "</p>" +
-          '<p class="tpl-result__spec">' + meter(s.weight) + WEIGHTS[s.weight] + " · " + esc(s.feel) + "</p>" +
+          '<p class="tpl-result__spec">' + meter(s.weight) + WEIGHTS[s.weight] + " · " + SLEEPS[s.weight] + " · " + esc(s.feel) + "</p>" +
           (ok ? '<p class="tpl-result__price"><b>' + money(v[3]) + "</b> <span>" + money(v[3] * (1 - PROMO_OFF)) + " with " + PROMO + "</span></p>"
               : '<p class="tpl-result__price">Sold out in this size and colour</p>') +
         "</div></div>" +

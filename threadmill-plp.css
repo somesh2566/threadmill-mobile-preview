@@ -139,7 +139,9 @@
      soft brown squares on pale beige, label over squares, three side by side
      under a hairline */
   .tpl-fcard__bars { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--tmh-hair); }
-  .tpl-tcard__bars { display: flex; margin-top: 2px; }
+  .tpl-tcard__bars { display: flex; margin-top: 6px; }
+  .tpl-tcard__s { margin-top: -2px; font-size: 12.5px; color: var(--tmh-muted); }
+  .tpl-tcard[aria-pressed="true"] .tpl-tcard__s { color: rgba(255, 255, 255, 0.78); }
   .tpl-m5 { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
   .tpl-m5__k { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tmh-muted); }
   .tpl-m5__q { display: inline-flex; gap: 2px; }
