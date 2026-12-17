@@ -63,24 +63,26 @@
      Names and feel words are the store's own (its "By the Fiber" cards
      and "Why it matters" text); photos are the homepage's "Find Your
      Fiber" set. From-prices and thread counts come from the data. */
+  // m: soft, cool, silky out of 5. Supima, Egyptian, cotton sateen and organic
+  // percale are the About page's guide (user OK'd 11 Dec); bamboo's is ours.
   var FIBRES = [
-    { k: "supima", name: "Supima Cotton", feel: "Velvety & heavyweight",
+    { k: "supima", m: [5, 2, 5], name: "Supima Cotton", feel: "Velvety & heavyweight",
       line: "Rare American cotton with extra-long fibres: the softest and strongest we make.",
       best: "A hotel-heavy bed that lasts for years",
       img: "fabric-1-supima-cotton-with-logo_d128737a-a65e-4d80-9253-72b89ffdbaaf.png", learn: "/pages/supima" },
-    { k: "egyptian", name: "Egyptian Cotton", feel: "Lustrous & supple",
+    { k: "egyptian", m: [4, 3, 5], name: "Egyptian Cotton", feel: "Lustrous & supple",
       line: "Long fibres in a sateen weave, with a soft sheen and a fluid drape.",
       best: "A silky feel at an everyday price",
       img: "fabric-3-egyptian-cotton-with-seal_af78529b-1933-4154-af93-010f228c2cd3.png", learn: "/pages/egyptian-cotton" },
-    { k: "bamboo", name: "Bamboo Viscose", feel: "Cool & buttery",
+    { k: "bamboo", m: [4, 5, 4], name: "Bamboo Viscose", feel: "Cool & buttery",
       line: "Naturally cooling and moisture-wicking, with a smooth, silky hand.",
       best: "Hot sleepers and warm rooms",
       img: "fabric-2-bamboo_76c0e13b-4618-45ac-9e09-c479eeb0ab67.png", learn: "/pages/bamboo-sheet-sets" },
-    { k: "cotton", name: "Long-Staple Cotton", feel: "Smooth everyday",
+    { k: "cotton", m: [3, 2, 4], name: "Long-Staple Cotton", feel: "Smooth everyday",
       line: "Soft, relaxed and breathable, in three weights from light to plush.",
       best: "Everyday comfort, every season",
       img: "fabric-5-100-percent-cotton_11e83ac2-5b3e-4251-8137-cc8dfed03932.png", learn: "/pages/cotton-sheets" },
-    { k: "organic", name: "Organic Cotton", feel: "Crisp & matte",
+    { k: "organic", m: [3, 5, 1], name: "Organic Cotton", feel: "Crisp & matte",
       line: "GOTS-certified organic cotton in a cool, crisp percale weave.",
       best: "Sensitive skin, and anyone who loves crisp sheets",
       img: "fabric-4-organic-with-gots-logo_95d0849f-fde9-440b-97b8-91d5f31b8db6.png", learn: "/pages/organic-cotton-sheet" }
@@ -92,26 +94,32 @@
   });
   function fibre(k) { return FIBRES.filter(function (f) { return f.k === k; })[0]; }
 
-  var WEIGHTS = ["", "Lightweight", "Midweight", "Heavyweight"];
-  // the store's own thread-count guidance, one line per weight
-  // One description per thread count the store sells, light to heavy.
-  // Built on the store's own guidance (lower = light, crisp, breathable;
-  // higher = denser, smoother, hotel-like) and on which sets carry each
-  // count; the wording is ours, for the user to confirm.
+  // Thread count in the store's own three words ("By the Thread" cards:
+  // weight, then two feel words). 600 is not on the store's cards, and 300
+  // and 400 each cover two sets, so those three are ours, to confirm.
+  // w: weight out of 5, light to heavy.
   var TC_INFO = {
-    300:  { w: 1, title: "Light & airy",      line: "Breathable and easy. Crisp as percale, smooth as sateen. Good for warm sleepers." },
-    400:  { w: 1, title: "Light & silky",     line: "A fine, fluid drape that stays cool to the touch." },
-    600:  { w: 2, title: "Soft all-rounder",  line: "The all-season middle: smooth and soft, never too warm." },
-    656:  { w: 2, title: "Smooth & strong",   line: "Supima at its lightest: silky, with long-fibre strength." },
-    800:  { w: 2, title: "Plush & smooth",    line: "A fuller, plusher sateen with a little more weight." },
-    1000: { w: 3, title: "Dense & velvety",   line: "Heavy and velvety, the feel of a five-star hotel bed." },
-    1200: { w: 3, title: "Our richest",       line: "Our densest weave: substantial, smooth and luxurious." }
+    300:  { w: 1, weight: "Lightweight", feel: "Crisp & Airy" },
+    400:  { w: 2, weight: "Lightweight", feel: "Silky & Buttery" },
+    600:  { w: 3, weight: "Midweight",   feel: "Soft & Relaxed" },
+    656:  { w: 3, weight: "Midweight",   feel: "Smooth & Silky" },
+    800:  { w: 4, weight: "Midweight",   feel: "Smooth & Plush" },
+    1000: { w: 5, weight: "Heavyweight", feel: "Velvety & Dense" },
+    1200: { w: 5, weight: "Heavyweight", feel: "Velvety & Luxurious" }
   };
-  var TCS = Object.keys(TC_INFO).map(Number).sort(function (a, b) { return a - b; });
+  var WEIGHTS = ["", "Lightweight", "Midweight", "Heavyweight"];   // product cards + finder
   function meter(w) {
     return '<span class="tpl-meter" aria-hidden="true">' + [1, 2, 3].map(function (i) {
       return '<i class="' + (i <= w ? "on" : "") + '"></i>';
     }).join("") + "</span>";
+  }
+  var TCS = Object.keys(TC_INFO).map(Number).sort(function (a, b) { return a - b; });
+  // a five-square bar: "Soft ■■■□□" (square, like the About page's feel guide)
+  function m5(label, n) {
+    var sq = "";
+    for (var i = 1; i <= 5; i++) sq += '<i class="' + (i <= n ? "on" : "") + '"></i>';
+    return '<span class="tpl-m5"><span class="tpl-m5__k">' + label + '</span><span class="tpl-m5__q" role="img" aria-label="' +
+      label + " " + n + ' out of 5">' + sq + "</span></span>";
   }
 
   // Square colour chips: the store's colour names, matched by eye to its
@@ -237,29 +245,30 @@
         '<span class="tpl-fcard__img"><img loading="lazy" alt="" src="' + cdn(f.img, 500) + '">' +
         '<span class="tpl-fcard__tag">' + esc(f.feel) + "</span></span>" +
         '<span class="tpl-fcard__name">' + esc(f.name) + "</span>" +
+        '<span class="tpl-fcard__bars">' + m5("Soft", f.m[0]) + m5("Cool", f.m[1]) + m5("Silky", f.m[2]) + "</span>" +
         '<span class="tpl-fcard__meta" data-meta></span></button></li>';
     }).join("");
     var tcs = TCS.map(function (n) {
       var t = TC_INFO[n];
       return '<li><button type="button" class="tpl-tcard" data-tc="' + n + '" aria-pressed="false">' +
         '<span class="tpl-tcard__n">' + n + "<small>TC</small></span>" +
-        '<span class="tpl-tcard__w">' + meter(t.w) + WEIGHTS[t.w] + "</span>" +
-        '<span class="tpl-tcard__t">' + esc(t.title) + "</span>" +
-        '<span class="tpl-tcard__l">' + esc(t.line) + "</span>" +
+        '<span class="tpl-tcard__t">' + esc(t.feel) + "</span>" +
+        '<span class="tpl-tcard__bars">' + m5(t.weight, t.w) + "</span>" +
         '<span class="tpl-tcard__meta" data-meta></span></button></li>';
     }).join("");
     var s = el(
-      '<section class="tpl tpl-feel" aria-label="Shop by feel">' +
-      '<div class="tpl-head"><h2 class="tpl-h2">Shop by Feel</h2>' +
-      '<p class="tpl-sub">Choose a fabric, a thread count, or both. The sets below update as you go.</p></div>' +
+      '<section class="tpl tpl-feel" aria-label="Find what fits you">' +
+      '<div class="tpl-head"><h2 class="tpl-h2">Find What Fits You</h2>' +
+      '<p class="tpl-sub">Pick a fabric, a thread count, or both.</p></div>' +
+      guide() +
       '<div class="tpl-axis">' +
         '<div class="tpl-axis__txt"><p class="tpl-axis__k"><b>1</b>Fabric</p>' +
-        '<p class="tpl-axis__d">What it’s made of: it decides how soft and how cool your sheets feel, and how they wear.</p></div>' +
+        '<p class="tpl-axis__d">Sets the feel.</p></div>' +
         '<ul class="tmh-row tpl-axis__row tpl-fabs" role="list">' + fabs + "</ul></div>" +
       '<div class="tpl-axis">' +
         '<div class="tpl-axis__txt"><p class="tpl-axis__k"><b>2</b>Thread count</p>' +
-        '<p class="tpl-axis__d">Threads in a square inch of cloth: higher feels denser and heavier, lower feels lighter and cooler.</p></div>' +
-        '<p class="tpl-scale2" aria-hidden="true"><span>Lighter &amp; cooler</span><i></i><span>Denser &amp; heavier</span></p>' +
+        '<p class="tpl-axis__d">Same care at every count. Only the feel changes.</p></div>' +
+        '<p class="tpl-scale2" aria-hidden="true"><span>Lighter · Breathable</span><i></i><span>Heavier · Warmer</span></p>' +
         '<ul class="tmh-row tpl-axis__row tpl-tcrow" role="list">' + tcs + "</ul></div>" +
       "</section>");
     s.addEventListener("click", function (e) {
@@ -404,7 +413,7 @@
         '<span class="tpl-trow__txt">' +
           '<span class="tpl-trow__w">' + meter(s.weight) + WEIGHTS[s.weight] + " · " + esc(s.weave) + "</span>" +
           '<span class="tpl-trow__t">' + esc(s.feel) + "</span>" +
-          '<span class="tpl-trow__l">' + esc(TC_INFO[s.tc].line) + "</span>" +
+          '<span class="tpl-trow__l">' + esc(TC_INFO[s.tc].weight + ", " + TC_INFO[s.tc].feel) + "</span>" +
           (diff ? '<span class="tpl-trow__d">' + esc(diff) + "</span>" : "") +
           '<span class="tpl-trow__p">From <b>' + money(s.from) + "</b></span>" +
         "</span>" +
@@ -538,7 +547,26 @@
     if (sel) { var b = FINDER.querySelector(sel); if (b) b.focus({ preventScroll: true }); }
   }
 
-  /* ---------------- how to choose (below the grid) -------------------- */
+  /* ---------------- guide (A: closed, above the choosers) -------------- */
+  function guide() {
+    var learn = FIBRES.map(function (f) {
+      return '<a class="tpl-link" href="' + esc(link(f.learn)) + '">' + esc(f.name.split(/[ -]/)[0].replace("Long", "Cotton")) + "</a>";
+    }).join("");
+    return '<details class="tpl-guide"><summary><span><b>Guide</b> How to choose</span></summary><div class="tpl-guide__in">' +
+      '<p class="tpl-guide__k">Fabric</p>' +
+      "<p>The fibre drives softness, temperature and how sheets wear, far more than thread count. " +
+      "Supima is the softest and strongest. Egyptian has a fluid drape and soft sheen. Bamboo runs cool. " +
+      "Organic cotton is crisp and gentle on sensitive skin.</p>" +
+      '<p class="tpl-learn"><span>Learn more:</span>' + learn + "</p>" +
+      '<p class="tpl-guide__k">Thread count</p>' +
+      "<p>Every set is woven to the same standard, so a higher count isn’t a better sheet, just a different one. " +
+      "Lower counts (300–400) sleep light, crisp and breathable. Higher counts (800–1200) feel heavier, " +
+      "denser and warmer, like a hotel bed.</p>" +
+      "<p><b>Sleep warm?</b> Start light. <b>Love a weighty bed?</b> Go higher. <b>Unsure?</b> 600–800 sits in the middle.</p>" +
+      "</div></details>";
+  }
+
+  /* ---------------- how to choose (B: below the grid) ----------------- */
   function howTo() {
     var learn = FIBRES.map(function (f) {
       return '<a class="tpl-link" href="' + esc(link(f.learn)) + '">Learn about ' + esc(f.name.replace(/ Cotton$/, "")) + "</a>";
@@ -585,9 +613,9 @@
       parts.push(chooser());
       parts.push(gridSection(null, null));
     }
-    parts.push(howTo());
+    if (MODE === "finder") parts.push(howTo());
     parts.forEach(function (p) { main.insertBefore(p, first); });
-    // the brand video, then the FAQs, after "How to choose"
+    // the brand video, then the FAQs, after the grid (B: after "How to choose")
     var after = parts[parts.length - 1].nextSibling;
     [video, faq].forEach(function (n) { if (n) main.insertBefore(n, after); });
     drawGrid();

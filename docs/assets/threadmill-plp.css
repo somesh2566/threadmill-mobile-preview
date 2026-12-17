@@ -133,6 +133,36 @@
   .tpl-tcard[aria-pressed="true"] .tpl-tcard__meta { border-top-color: rgba(255, 255, 255, 0.3); }
   .tpl-tcard[aria-pressed="true"] .tpl-meter i { background: rgba(255, 255, 255, 0.3); }
   .tpl-tcard[aria-pressed="true"] .tpl-meter i.on { background: #fff; }
+  /* five-square bars (17 Dec): soft / cool / silky on fabrics, weight on
+     thread counts. Square, like the About page's feel guide. */
+  .tpl-fcard__bars, .tpl-tcard__bars { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+  .tpl-tcard__bars { margin-top: 2px; }
+  .tpl-m5 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .tpl-m5__k { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tmh-muted); }
+  .tpl-m5__q { display: inline-flex; gap: 3px; }
+  .tpl-m5__q i { width: 8px; height: 8px; background: var(--tmh-hair); }
+  .tpl-m5__q i.on { background: var(--tmh-ink); }
+  .tpl-fcard__meta { margin-top: 10px; }
+  .tpl-tcard[aria-pressed="true"] .tpl-m5__k { color: rgba(255, 255, 255, 0.78); }
+  .tpl-tcard[aria-pressed="true"] .tpl-m5__q i { background: rgba(255, 255, 255, 0.28); }
+  .tpl-tcard[aria-pressed="true"] .tpl-m5__q i.on { background: #fff; }
+
+  /* the guide: one closed line above the choosers; + opens it */
+  .tpl-guide { margin: 4px 0 6px; border-top: 1px solid var(--tmh-hair); border-bottom: 1px solid var(--tmh-hair); }
+  .tpl-guide summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 0; font-size: 14px; cursor: pointer; list-style: none;
+  }
+  .tpl-guide summary::-webkit-details-marker { display: none; }
+  .tpl-guide summary b { margin-right: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+  .tpl-guide summary::after { content: "+"; flex: 0 0 auto; font-size: 20px; line-height: 1; }
+  .tpl-guide[open] summary::after { content: "–"; }
+  .tpl-guide__in { padding-bottom: 14px; }
+  .tpl-guide__in p { max-width: 68ch; margin-bottom: 10px !important; font-size: 14px; line-height: 1.6; color: var(--tmh-muted); }
+  .tpl-guide__in p b { color: var(--tmh-ink); }
+  .tpl-guide__in .tpl-guide__k { margin: 14px 0 4px !important; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tmh-ink); }
+  .tpl-guide__in .tpl-guide__k:first-child { margin-top: 2px !important; }
+
   /* an option that would leave nothing, given the other choice */
   .tpl-fcard.is-none, .tpl-tcard.is-none { opacity: 0.42; }
 
@@ -340,6 +370,7 @@
 
   /* the store's video and FAQ after "How to choose" get the same rhythm */
   html.tpl-on .tpl-how + .shopify-section { margin-top: 40px; }
+  html.tpl-feel .tpl-grid + .shopify-section { margin-top: 40px; }
   /* the video, moved below the grid, lost its height (the theme sizes it
      as a top-of-page banner): give it the store's own 1.775 shape */
   html.tpl-on [id$="__full_width_banner_NGWdz3"] > div { padding-block: 0 !important; }
@@ -402,6 +433,8 @@
   .tpl-tcard__t { font-size: 17px; }
   .tpl-tcard__l { font-size: 13px; }
   .tpl-tcard__meta { font-size: 12.5px; }
+  /* seven across is narrow: the weight bar sits under its word */
+  .tpl-tcard .tpl-m5 { flex-direction: column; align-items: flex-start; gap: 6px; }
 
   /* grid: count + what's on at the left, sort at the right; three across */
   .tpl-bar { gap: 16px; margin-bottom: 28px; padding-bottom: 16px; }
