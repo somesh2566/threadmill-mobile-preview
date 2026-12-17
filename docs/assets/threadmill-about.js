@@ -424,7 +424,8 @@
         '<p class="tms-line"><em>We tried fibre after fibre, and kept only the ones that sleep best.</em></p>' +
         // the research behind the range (user 17 Dec): not a table, not much text. A thread
         // of trials every fabric goes through, then one "sleep profile" chart where each fabric
-        // draws its own shape; the swatches below switch it (profile() wires them up).
+        // draws its own shape; the four fabric names below switch it (profile() wires them up).
+        // No images here (user 17 Dec).
         '<div class="tms-lab">' +
           '<p class="tms-lab__k">Thirty Years of Trials</p>' +
           '<ol class="tms-trial" role="list">' +
@@ -435,7 +436,6 @@
             '<p class="tms-prof__v" aria-live="polite">' + verdict(FIBRES[0]) + "</p></div>" +
           '<ul class="tms-sw" role="list">' + FIBRES.map(function (f, i) {
             return '<li><button type="button" class="tms-sw__b" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' +
-              '<span class="tms-sw__img"><img src="https://threadmillhomelinen.com/cdn/shop/files/' + f[8] + '?width=240" alt="" loading="lazy"></span>' +
               '<span class="tms-sw__n">' + f[0] + '</span><span class="tms-sw__t">' + f[1] + " TC</span></button></li>";
           }).join("") + "</ul>" +
         "</div>" +
