@@ -504,11 +504,11 @@
   .tms-lab__k { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tma-soft); }
   .tms-lab__k--2 { margin-top: 40px !important; }
 
-  /* trials: four turned-square knots on one thread */
+  /* trials: four short stitches across one thread (user 17 Dec: no diamonds) */
   .tms-trial { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: 18px 0 0 !important; padding: 0 !important; list-style: none; }
-  .tms-trial::before { content: ""; position: absolute; top: 5px; left: 12.5%; right: 12.5%; height: 1px; background: rgb(140, 104, 70); }
+  .tms-trial::before { content: ""; position: absolute; top: 7px; left: 12.5%; right: 12.5%; height: 1px; background: rgb(140, 104, 70); }
   .tms-trial li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .tms-trial i { display: block !important; width: 10px; height: 10px; background: var(--tma-brown); transform: rotate(45deg); }
+  .tms-trial i { display: block !important; width: 2px; height: 14px; background: var(--tma-brown); }
   .tms-trial span { font-family: var(--tma-serif); font-style: italic; font-size: 16px; color: var(--tma-brown); }
 
   /* the sleep profile chart */
