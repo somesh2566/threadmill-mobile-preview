@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Threadmill · New phone design preview</title>
+<title>Threadmill · New design preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -46,12 +46,15 @@
   }
   select { padding: 0 12px; background: var(--cream); color: var(--ink); max-width: 240px; }
   select:focus-visible, .seg button:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
-  .seg { display: none; background: var(--brown-2); padding: 3px; }   /* phones only */
+  .seg { display: flex; background: var(--brown-2); padding: 3px; }
   .seg button {
-    background: transparent; color: var(--cream); padding: 0 8px;
+    background: transparent; color: var(--cream); padding: 0 10px;
     letter-spacing: .04em; text-transform: uppercase; font-size: 11px; font-weight: 600;
   }
   .seg button[aria-pressed="true"] { background: var(--cream); color: var(--brown); }
+  /* the version switch: phones (one phone at a time) and desktop view */
+  #ver { display: none; }
+  body.is-desk #ver { display: flex; }
 
   main {
     flex: 1;
@@ -85,55 +88,90 @@
     width: 390px; height: 844px;
     border: 0; border-radius: 40px; background: #fff; display: block;
   }
+
+  /* Desktop: one browser window at a real 1440 x 900 laptop size, scaled
+     down evenly to fit, with the version chosen in the header. Square
+     corners and square window buttons, like the design itself. */
+  .desk { display: none; }
+  body.is-desk .ph { display: none; }
+  body.is-desk .desk { display: flex; }
+  .dslot { position: relative; }
+  .win {
+    position: absolute; top: 0; left: 0;
+    width: 1440px;
+    background: #1d1410;
+    box-shadow: 0 30px 60px -30px rgba(64,33,18,.55), 0 2px 6px rgba(0,0,0,.15);
+    transform: scale(var(--s, 1));
+    transform-origin: 0 0;
+  }
+  .win__bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+  .win__sq { width: 11px; height: 11px; background: rgba(240,240,237,.25); }
+  .win__url {
+    margin: 0 auto; width: 520px; height: 24px; padding: 0 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(240,240,237,.08); color: rgba(240,240,237,.7);
+    font-size: 12px; letter-spacing: .02em;
+  }
+  .win__url b { font-weight: 600; color: rgba(240,240,237,.92); margin-left: 6px; }
+  .win iframe { width: 1440px; height: 900px; border: 0; background: #fff; display: block; }
+
   footer {
     text-align: center; font-size: 12px; color: var(--muted); padding: 0 16px 12px; line-height: 1.6;
   }
+  .f-desk, body.is-desk .f-phone { display: none; }
+  body.is-desk .f-desk { display: inline; }
 
   /* On a phone: one version at a time, full-screen, with a switch */
   @media (max-width: 749px) {
-    header { padding: 8px 10px; gap: 8px; }
+    header { padding: 8px 10px; gap: 6px 8px; flex-wrap: wrap; }
     .brand, footer { display: none; }
-    .seg { display: flex; }
-    select { flex: 1; min-width: 0; max-width: none; height: 34px; }
-    .seg button { height: 34px; }
+    #ver { display: flex; }
+    select { flex: 1 1 100%; min-width: 0; max-width: none; height: 34px; }
+    .seg button { height: 32px; padding: 0 8px; }
+    #ver { flex: 1; }
+    #ver button { flex: 1; }
     main { padding: 0; gap: 0; }
-    figure { flex: 1; height: 100%; gap: 0; }
-    figure:not(.on) { display: none; }
+    .ph { flex: 1; height: 100%; gap: 0; }
+    .ph:not(.on) { display: none; }
+    body.is-desk .ph { display: none; }
     figcaption { display: none; }
-    .slot { width: 100% !important; height: 100% !important; }
+    .ph .slot { width: 100% !important; height: 100% !important; }
     .phone { position: static; width: 100%; height: 100%; padding: 0; border-radius: 0; box-shadow: none; transform: none; }
     .phone iframe { width: 100%; height: 100%; border-radius: 0; }
+    body.is-desk main { padding: 12px 0 0; }
   }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><b>Threadmill</b><span>New phone design · preview</span></div>
+  <div class="brand"><b>Threadmill</b><span>New design · Improved</span></div>
   <select id="page" aria-label="Page"></select>
-  <div class="seg" role="group" aria-label="Version">
-    <button data-i="0" aria-pressed="false">Before</button>
-    <button data-i="1" aria-pressed="false">Framework change</button>
-    <button data-i="2" aria-pressed="true">Improved</button>
+  <div class="seg" id="dev" role="group" aria-label="Device">
+    <button data-d="phone" aria-pressed="true">Phone</button>
+    <button data-d="desktop" aria-pressed="false">Desktop</button>
   </div>
 </header>
 
 <main id="stage">
-  <figure>
-    <figcaption>Before</figcaption>
-    <div class="slot"><div class="phone"><iframe title="Before"></iframe></div></div>
-  </figure>
-  <figure>
-    <figcaption>Framework change</figcaption>
-    <div class="slot"><div class="phone"><iframe title="Framework change"></iframe></div></div>
-  </figure>
-  <figure class="on">
+  <figure class="ph on">
     <figcaption>Improved</figcaption>
     <div class="slot"><div class="phone"><iframe title="Improved"></iframe></div></div>
+  </figure>
+  <figure class="desk">
+    <figcaption id="deskcap">Desktop · Improved</figcaption>
+    <div class="dslot"><div class="win">
+      <div class="win__bar" aria-hidden="true">
+        <span class="win__sq"></span><span class="win__sq"></span><span class="win__sq"></span>
+        <span class="win__url">threadmillhomelinen.com<b id="deskurl">· Improved</b></span>
+      </div>
+      <iframe title="Desktop"></iframe>
+    </div></div>
   </figure>
 </main>
 
 <footer>
-  A working copy of threadmillhomelinen.com, shown at real iPhone size (390 × 844) and scaled to fit your screen. Scroll, swipe and tap inside each phone.<br>
+  <span class="f-phone">A working copy of threadmillhomelinen.com, shown at real iPhone size (390 × 844) and scaled to fit your screen. Scroll, swipe and tap inside the phone.</span>
+  <span class="f-desk">The same design on a desktop, shown at a real 1440 × 900 laptop window and scaled to fit your screen. The new design covers the homepage; other pages take the new colours, type and menu and keep the store's desktop layout.</span><br>
   Homepage copied from the live store on 8 Dec 2026, other pages on 2 Dec. Buying, cart and search go to the real store. Nothing on the live site has changed.
 </footer>
 
@@ -142,49 +180,89 @@
   const pages = window.TM_PAGES || [];
   const sel = document.getElementById('page');
   const stage = document.getElementById('stage');
-  const figs = [...stage.querySelectorAll('figure')];
+  const figs = [...stage.querySelectorAll('figure.ph')];
   const frames = figs.map(f => f.querySelector('iframe'));
   const slots = figs.map(f => f.querySelector('.slot'));
-  const suffix = ['?v=before', '', '?v=pro'];
+  const desk = stage.querySelector('figure.desk');
+  const deskFrame = desk.querySelector('iframe');
+  const dslot = desk.querySelector('.dslot');
+  const NAMES = ['Improved'];
+  // A token per opening of this page, so the browser can't show a page
+  // it kept from an earlier build (10 Dec: an old copy still showed
+  // the cut video banner after the fix).
+  const FRESH = 'r=' + Date.now().toString(36);
+  const suffix = ['?v=pro&' + FRESH];
+  const WIN_W = 1440, WIN_H = 900 + 40;           // window + its title bar
   const phoneView = matchMedia('(max-width: 749px)');
   const params = new URLSearchParams(location.search);
+  let device = params.get('device') === 'desktop' ? 'desktop' : 'phone';
+  let ver = 0;                                     // Improved only
 
   pages.forEach((p, i) => sel.add(new Option(p.label, i)));
   sel.value = Math.max(0, pages.findIndex(p => p.label === params.get('page')));
 
-  // One scale for all three phones: as large as the window allows in
-  // both height and width, never above true size.
+  // One scale for all three phones (or for the desktop window): as large
+  // as the window allows in both height and width, never above true size.
   function fit() {
-    if (phoneView.matches) return;
     const cs = getComputedStyle(stage);
     const h = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 23;
-    const w = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2 * parseFloat(cs.columnGap);
-    const s = Math.max(.35, Math.min(1, h / 868, w / (3 * 414)));
+    const wAll = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (device === 'desktop') {
+      const s = Math.max(.2, Math.min(1, h / WIN_H, wAll / WIN_W));
+      dslot.firstElementChild.style.setProperty('--s', s);
+      dslot.style.width = Math.round(WIN_W * s) + 'px';
+      dslot.style.height = Math.round(WIN_H * s) + 'px';
+      return;
+    }
+    if (phoneView.matches) return;
+    const w = wAll;
+    const s = Math.max(.35, Math.min(1, h / 868, w / 414));
     slots.forEach(sl => {
       sl.firstElementChild.style.setProperty('--s', s);
       sl.style.width = Math.round(414 * s) + 'px';
       sl.style.height = Math.round(868 * s) + 'px';
     });
   }
-  // On a phone only the chosen version loads; on a computer all three.
+  // Phones: on a computer all three load, on a phone only the chosen one.
+  // Desktop: only the chosen version, in the one window.
   function load() {
-    const url = pages[sel.value].url;
+    // a page entry may carry a #part (the sheets finder, 13 Dec): the
+    // version and fresh-copy token go before it, the #part stays last
+    const [base, part] = pages[sel.value].url.split('#');
+    const at = s => base + s + (part ? '#' + part : '');
+    if (device === 'desktop') {
+      const src = at(suffix[ver]);
+      if (deskFrame.getAttribute('src') !== src) deskFrame.src = src;
+      document.getElementById('deskcap').textContent = 'Desktop · ' + NAMES[ver];
+      document.getElementById('deskurl').textContent = '· ' + NAMES[ver];
+      deskFrame.title = 'Desktop · ' + NAMES[ver];
+      return;
+    }
     frames.forEach((f, i) => {
       if (phoneView.matches && !figs[i].classList.contains('on')) return;
-      const src = url + suffix[i];
+      const src = at(suffix[i]);
       if (f.getAttribute('src') !== src) f.src = src;
     });
   }
-  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
-    const i = +b.dataset.i;
-    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    figs.forEach((f, k) => f.classList.toggle('on', k === i));
+  function setDevice(d) {
+    device = d;
+    document.body.classList.toggle('is-desk', d === 'desktop');
+    document.querySelectorAll('#dev button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === d));
+    const u = new URL(location.href);
+    if (d === 'desktop') u.searchParams.set('device', 'desktop'); else u.searchParams.delete('device');
+    history.replaceState(null, '', u);
+    fit(); load();
+  }
+  document.querySelectorAll('#dev button').forEach(b => b.onclick = () => setDevice(b.dataset.d));
+  document.querySelectorAll('#ver button').forEach(b => b.onclick = () => {
+    ver = +b.dataset.i;
+    document.querySelectorAll('#ver button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    figs.forEach((f, k) => f.classList.toggle('on', k === ver));
     load();
   });
   sel.onchange = load;
   addEventListener('resize', () => { fit(); load(); });
-  fit();
-  load();
+  setDevice(device);
 </script>
 </body>
 </html>

@@ -1,0 +1,469 @@
+/* =====================================================================
+   THREADMILL — sheets collection page (mockup, 13 Dec 2026)
+   File: assets/threadmill-plp.css        Markup: threadmill-plp.js
+   ---------------------------------------------------------------------
+   Phone first, desktop layer at the end. Uses the homepage's tokens
+   (threadmill-home.css: --tmh-ink, --tmh-gut, --tmh-sale, --tmh-panel …)
+   so the page reads as the same design. Square corners only.
+   ===================================================================== */
+@media screen {
+
+  /* the store sections this page replaces stay out of the way (the
+     theme's desktop CSS can beat the hidden attribute) */
+  html.tpl-on main > .shopify-section[hidden] { display: none !important; }
+  /* no newsletter pop-up on arrival, as on the Improved homepage */
+  html.tpl-on :is(newsletter-popup, .newsletter-popup, .section-newsletter-popup) { display: none !important; }
+
+  .tpl {
+    --tpl-space: 40px;
+    padding: var(--tpl-space) var(--tmh-gut, 16px) 0;
+    color: var(--tmh-ink);
+  }
+  .tpl a { color: inherit; }
+  .tpl ul, .tpl ol { list-style: none; margin: 0; padding: 0; }
+  .tpl button { font: inherit; color: inherit; border-radius: 0; }
+  .tpl p { margin: 0; }
+  .tpl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .tpl-head { margin-bottom: 18px; }
+  .tpl-h1, .tpl-h2, .tpl-q {
+    margin: 0;
+    font-family: var(--tm-heading-font, Georgia, serif);
+    font-weight: 400;
+    color: var(--tmh-ink);
+    text-wrap: balance;
+  }
+  .tpl-h1 { font-size: 34px; line-height: 1.1; }
+  .tpl-h2 { font-size: 26px; line-height: 1.18; }
+  .tpl-q { font-size: 21px; line-height: 1.25; margin-bottom: 14px; }
+  .tpl-sub { margin-top: 6px !important; font-size: 14.5px; line-height: 1.5; color: var(--tmh-muted); }
+
+  .tpl-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  /* -- page head ------------------------------------------------------ */
+  .tpl-top { --tpl-space: 18px; }
+  .tpl-crumb { display: flex; gap: 8px; font-size: 12px; color: var(--tmh-muted); margin-bottom: 14px; }
+  .tpl-crumb a { text-decoration: none; }
+  .tpl-lede { margin-top: 10px !important; font-size: 15px; line-height: 1.5; color: var(--tmh-muted); max-width: 36ch; }
+  .tpl-meta { margin-top: 12px !important; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .tpl-meta b { color: rgb(var(--tmh-sale)); font-weight: 600; }
+
+  /* weight: three small squares, filled up to the weight */
+  .tpl-meter { display: inline-flex; gap: 2px; margin-right: 6px; vertical-align: 1px; }
+  .tpl-meter i { width: 7px; height: 7px; background: var(--tmh-hair); }
+  .tpl-meter i.on { background: var(--tmh-ink); }
+
+  /* -- A: shop by feel = two numbered choosers ----------------------------
+     1 Fabric (photo cards) and 2 Thread count (described cards), each a
+     swipe row on phones with the homepage's drag + progress line. */
+  .tpl-feel { --tpl-space: 28px; }
+  .tpl-axis { margin-top: 26px; }
+  .tpl-axis + .tpl-axis { margin-top: 30px; }
+  .tpl-axis__txt { margin-bottom: 14px; }
+  .tpl-axis__k {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .tpl-axis__k b {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px;
+    background: var(--tmh-ink); color: #fff;
+    font-size: 11px; letter-spacing: 0;
+  }
+  .tpl-axis__d { margin-top: 6px !important; font-size: 13.5px; line-height: 1.5; color: var(--tmh-muted); max-width: 46ch; }
+  /* the rows run to the screen edges (tmh-row pads them by the gutter) */
+  .tpl .tpl-axis__row { margin: 0 calc(-1 * var(--tmh-gut, 16px)) !important; padding-bottom: 2px !important; }
+  .tpl-axis__row + .bb-progress { margin-top: 14px !important; }
+  .tpl-fabs > li { flex: 0 0 46%; scroll-snap-align: start; }
+  .tpl-tcrow > li { flex: 0 0 52%; scroll-snap-align: start; }
+
+  /* fabric card: the store's fabric photo, feel tag, name, sets + from */
+  .tpl-fcard {
+    display: flex; flex-direction: column;
+    width: 100%; height: 100%;
+    padding: 0; border: 0; background: none;
+    text-align: left; cursor: pointer;
+  }
+  .tpl-fcard__img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: rgb(var(--tmh-panel)); }
+  .tpl-fcard__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .tpl-fcard__img::after { content: ""; position: absolute; inset: 0; border: 3px solid transparent; transition: border-color .2s; }
+  .tpl-fcard__tag {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+    padding: 7px 8px;
+    background: rgb(236, 228, 214);
+    font-size: 10.5px; font-weight: 600; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase;
+    text-align: center;
+  }
+  .tpl-fcard__name { margin-top: 10px; font-family: var(--tm-heading-font, Georgia, serif); font-size: 17px; line-height: 1.2; }
+  .tpl-fcard__meta { margin-top: 3px; font-size: 12px; color: var(--tmh-muted); }
+  .tpl-fcard[aria-pressed="true"] .tpl-fcard__img::after { border-color: var(--tmh-ink); }
+  .tpl-fcard[aria-pressed="true"] .tpl-fcard__tag { background: var(--tmh-ink); color: #fff; }
+  .tpl-fcard[aria-pressed="true"] .tpl-fcard__meta { color: var(--tmh-ink); font-weight: 600; }
+
+  /* thread-count card: number, weight, feel, what it's like, sets + from */
+  .tpl-scale2 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px !important; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tmh-muted); }
+  .tpl-scale2 i { position: relative; flex: 1; height: 1px; background: var(--tmh-ink); }
+  .tpl-scale2 i::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 1px solid var(--tmh-ink); border-right: 1px solid var(--tmh-ink); transform: rotate(45deg); }
+  .tpl-tcard {
+    display: flex; flex-direction: column; gap: 6px;
+    width: 100%; height: 100%;
+    padding: 16px 14px 14px;
+    border: 1px solid var(--tmh-hair);
+    background: transparent;
+    text-align: left; cursor: pointer;
+    transition: border-color .2s, background-color .2s;
+  }
+  .tpl-tcard__n { font-family: var(--tm-heading-font, Georgia, serif); font-size: 32px; line-height: 1; }
+  .tpl-tcard__n small { margin-left: 5px; font-family: inherit; font-size: 12px; letter-spacing: 0.1em; }
+  .tpl-tcard__w { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .tpl-tcard__t { margin-top: 6px; font-family: var(--tm-heading-font, Georgia, serif); font-size: 16px; line-height: 1.2; }
+  .tpl-tcard__l { font-size: 12.5px; line-height: 1.45; color: var(--tmh-muted); }
+  .tpl-tcard__meta { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--tmh-hair); font-size: 12px; }
+  .tpl-tcard__meta:empty { display: none; }
+  .tpl-tcard[aria-pressed="true"] { background: var(--tmh-ink); border-color: var(--tmh-ink); color: #fff; }
+  .tpl-tcard[aria-pressed="true"] .tpl-tcard__l { color: rgba(255, 255, 255, 0.78); }
+  .tpl-tcard[aria-pressed="true"] .tpl-tcard__meta { border-top-color: rgba(255, 255, 255, 0.3); }
+  .tpl-tcard[aria-pressed="true"] .tpl-meter i { background: rgba(255, 255, 255, 0.3); }
+  .tpl-tcard[aria-pressed="true"] .tpl-meter i.on { background: #fff; }
+  /* an option that would leave nothing, given the other choice */
+  .tpl-fcard.is-none, .tpl-tcard.is-none { opacity: 0.42; }
+
+  /* -- grid: count + what's on, sort, then the cards --------------------- */
+  .tpl-grid { --tpl-space: 30px; }
+  .tpl-bar { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--tmh-hair); }
+  .tpl-bar__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .tpl-count { font-size: 14px; }
+  .tpl-on { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; }
+  .tpl-on:empty { display: none; }
+  .tpl-chip-on {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 32px; padding: 0 10px;
+    border: 1px solid var(--tmh-ink); background: none;
+    font-size: 12px !important; cursor: pointer;
+  }
+  .tpl-chip-on i { font-style: normal; font-size: 10px; }
+  .tpl-sel { flex: 0 0 auto; display: block; min-width: 0; }
+  .tpl-sel span { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tmh-muted); }
+  .tpl-sel select {
+    width: 100%;
+    height: 44px;
+    padding: 0 30px 0 12px;
+    border: 1px solid var(--tmh-hair);
+    border-radius: 0;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23402112' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 12px center;
+    color: var(--tmh-ink);
+    font: inherit;
+    font-size: 13px;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+  .tpl-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+  .tpl-card a { display: block; text-decoration: none; }
+  .tpl-card__media { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: rgb(var(--tmh-panel)); }
+  .tpl-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+  .tpl-badge {
+    position: absolute; left: 8px; top: 8px;
+    padding: 4px 7px;
+    background: rgb(var(--tmh-sale));
+    color: #fff;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .tpl-badge--new { background: var(--tmh-ink); }
+  .tpl-card__fibre { display: block; margin-top: 10px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tmh-muted); }
+  .tpl-card__name { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.3; }
+  .tpl-card__spec { display: block; margin-top: 6px; font-size: 12px; color: var(--tmh-muted); }
+  .tpl-card__weight { display: block; margin-top: 3px; font-size: 12px; color: var(--tmh-muted); }
+  .tpl-card__cols { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--tmh-muted); }
+  .tpl-chips { display: inline-flex; gap: 2px; }
+  .tpl-chips i { width: 10px; height: 10px; box-shadow: inset 0 0 0 1px rgba(64, 33, 18, 0.15); }
+  .tpl-card__price { display: block; margin-top: 8px; font-size: 14px; }
+  .tpl-card__price b { font-weight: 600; }
+  .tpl-card__promo { display: block; margin-top: 2px; font-size: 12px; color: rgb(var(--tmh-sale)); }
+  .tpl-empty { padding: 32px 0; text-align: center; font-size: 15px; }
+  .tpl-empty .tpl-link { margin-top: 8px; }
+
+  /* -- B: the finder (clean: hairlines, no boxes) -------------------------- */
+  .tpl-finder { --tpl-space: 28px; }
+  .tpl-prog { margin-bottom: 26px; }
+  .tpl-prog__k { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+  .tpl-prog__k span { margin-left: 6px; font-weight: 400; color: var(--tmh-muted); }
+  .tpl-prog__bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 10px; }
+  .tpl-prog__bar i { height: 2px; background: var(--tmh-hair); }
+  .tpl-prog__bar i.on { background: var(--tmh-ink); }
+  .tpl-prog__sel { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px !important; font-size: 13.5px; }
+  .tpl-prog__sel .tpl-link { margin-left: 4px; font-size: 12px; color: var(--tmh-muted); }
+  .tpl-stage:focus { outline: none; }
+
+  /* the arrow at the end of a choice row: a drawn chevron, square ends */
+  .tpl-go { flex: 0 0 auto; width: 9px; height: 9px; margin-right: 4px; border-top: 1.5px solid var(--tmh-ink); border-right: 1.5px solid var(--tmh-ink); transform: rotate(45deg); transition: transform .2s; }
+
+  /* step 1: fabric rows */
+  .tpl-frows { border-top: 1px solid var(--tmh-hair); }
+  .tpl-frows > li { border-bottom: 1px solid var(--tmh-hair); }
+  .tpl-frow {
+    display: flex; align-items: center; gap: 16px;
+    width: 100%; padding: 16px 0;
+    border: 0; background: none;
+    text-align: left; cursor: pointer;
+  }
+  .tpl-frow__img { flex: 0 0 96px; aspect-ratio: 4 / 5; overflow: hidden; background: rgb(var(--tmh-panel)); }
+  .tpl-frow__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tpl-frow__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .tpl-frow__feel { font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tmh-muted); }
+  .tpl-frow__name { font-family: var(--tm-heading-font, Georgia, serif); font-size: 20px; line-height: 1.15; }
+  .tpl-frow__line { font-size: 13px; line-height: 1.45; color: var(--tmh-muted); }
+  .tpl-frow__foot { margin-top: 2px; font-size: 13px; }
+  .tpl-frow__foot b { font-weight: 600; }
+  .tpl-frow__foot span { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--tmh-hair); color: var(--tmh-muted); }
+  .tpl-frow[aria-pressed="true"] .tpl-frow__name { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* step 2: light-to-heavy line, then thread-count rows */
+  .tpl-note { font-size: 13.5px; line-height: 1.55; color: var(--tmh-muted); max-width: 62ch; }
+  .tpl-scale { margin: 20px 0 22px; }
+  .tpl-scale__ends { display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tmh-muted); margin-bottom: 10px; }
+  .tpl-scale__line { position: relative; height: 30px; margin: 0 10px !important; border-top: 1px solid var(--tmh-ink); }
+  .tpl-scale__line li { position: absolute; top: -5px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .tpl-scale__line i { width: 9px; height: 9px; background: var(--tmh-ink); }
+  .tpl-scale__line span { font-size: 12px; font-weight: 600; }
+  .tpl-trows { border-top: 1px solid var(--tmh-hair); }
+  .tpl-trows > li { border-bottom: 1px solid var(--tmh-hair); }
+  .tpl-trow {
+    display: flex; align-items: center; gap: 16px;
+    width: 100%; padding: 18px 0;
+    border: 0; background: none;
+    text-align: left; cursor: pointer;
+  }
+  .tpl-trow__n { flex: 0 0 84px; align-self: flex-start; font-family: var(--tm-heading-font, Georgia, serif); font-size: 34px; line-height: 1; }
+  .tpl-trow__n small { display: block; margin-top: 4px; font-family: inherit; font-size: 11px; letter-spacing: 0.12em; }
+  .tpl-trow__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .tpl-trow__w { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tmh-muted); }
+  .tpl-trow__t { font-family: var(--tm-heading-font, Georgia, serif); font-size: 18px; line-height: 1.2; }
+  .tpl-trow__l { font-size: 13px; line-height: 1.45; color: var(--tmh-muted); }
+  .tpl-trow__d { font-size: 12.5px; line-height: 1.45; font-style: italic; }
+  .tpl-trow__p { margin-top: 2px; font-size: 13px; }
+  .tpl-trow__p b { font-weight: 600; }
+  .tpl-trow[aria-pressed="true"] .tpl-trow__t { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* step 3: photo, size, pattern, colour, then your set */
+  .tpl-sc { display: grid; gap: 18px; }
+  .tpl-sc__photo { aspect-ratio: 4 / 3; overflow: hidden; background: rgb(var(--tmh-panel)); }
+  .tpl-sc__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tpl-sc__set { font-family: var(--tm-heading-font, Georgia, serif); font-size: 20px; line-height: 1.2; margin-bottom: 16px !important; }
+  .tpl-pick { margin-bottom: 18px; }
+  .tpl-pick__l { font-size: 13px; margin-bottom: 8px !important; }
+  .tpl-pick__l b { font-weight: 600; }
+  .tpl-sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tpl-size {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    width: 100%; min-height: 56px; padding: 6px 4px;
+    border: 1px solid var(--tmh-hair);
+    background: transparent;
+    cursor: pointer;
+  }
+  .tpl-size b { font-size: 13px; font-weight: 600; }
+  .tpl-size span { font-size: 11.5px; color: var(--tmh-muted); }
+  .tpl-size[aria-pressed="true"] { border-color: var(--tmh-ink); box-shadow: inset 0 0 0 1px var(--tmh-ink); }
+  .tpl-size.is-out { opacity: 0.55; }
+  .tpl-size.is-out b { text-decoration: line-through; }
+  .tpl-size.is-out span { font-size: 10px; }
+  .tpl-styles { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tpl-style {
+    display: flex; align-items: center; gap: 8px;
+    height: 44px; padding: 0 12px 0 0;
+    border: 1px solid var(--tmh-hair);
+    background: transparent;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .tpl-style img { width: 42px; height: 42px; object-fit: cover; }
+  .tpl-style[aria-pressed="true"] { border-color: var(--tmh-ink); box-shadow: inset 0 0 0 1px var(--tmh-ink); }
+  .tpl-colours { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tpl-colour {
+    width: 36px; height: 36px; padding: 0;
+    border: 1px solid rgba(64, 33, 18, 0.2) !important;
+    cursor: pointer;
+  }
+  .tpl-colour[aria-pressed="true"] { outline: 2px solid var(--tmh-ink); outline-offset: 2px; }
+
+  .tpl-result { margin-top: 8px; padding: 18px 0 0; border-top: 1px solid var(--tmh-hair); }
+  .tpl-result--wait p { font-size: 13.5px; color: var(--tmh-muted); }
+  .tpl-result__eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tmh-muted); margin-bottom: 10px !important; }
+  .tpl-result__row { display: block; }
+  .tpl-result__row img { width: 84px; height: 84px; object-fit: cover; display: block; }
+  .tpl-result__name { font-family: var(--tm-heading-font, Georgia, serif); font-size: 17px; line-height: 1.2; }
+  .tpl-result__opts { font-size: 15px; }
+  .tpl-result__spec { margin-top: 4px !important; font-size: 12px; color: var(--tmh-muted); }
+  .tpl-result__price { margin-top: 8px !important; font-size: 13px; }
+  .tpl-result__price b { font-size: 18px; font-weight: 600; margin-right: 6px; }
+  .tpl-result__price span { color: rgb(var(--tmh-sale)); }
+  .tpl-result__btns { display: grid; gap: 10px; margin-top: 14px; justify-items: center; }
+  .tpl-add {
+    width: 100%; min-height: 50px;
+    border: 0;
+    background: var(--tmh-ink);
+    color: #fff !important;
+    font-size: 13px !important; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer;
+  }
+  .tpl-add.is-done { background: rgb(var(--tmh-sale)); }
+  .tpl-add:disabled { opacity: 0.45; cursor: default; }
+  .tpl-more { font-size: 13px; text-underline-offset: 3px; }
+
+  /* -- how to choose ------------------------------------------------------ */
+  .tpl-acc { border-top: 1px solid var(--tmh-hair); }
+  .tpl-acc details { border-bottom: 1px solid var(--tmh-hair); }
+  .tpl-acc summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 16px 0;
+    font-size: 14.5px; line-height: 1.45;
+    cursor: pointer;
+    list-style: none;
+  }
+  .tpl-acc summary::-webkit-details-marker { display: none; }
+  .tpl-acc summary b { font-weight: 600; }
+  .tpl-acc summary::after { content: "+"; flex: 0 0 auto; font-size: 20px; line-height: 1; }
+  .tpl-acc details[open] summary::after { content: "–"; }
+  .tpl-acc details p { max-width: 68ch; padding-bottom: 14px; font-size: 14px; line-height: 1.6; color: var(--tmh-muted); }
+  .tpl-acc details p b { color: var(--tmh-ink); }
+  .tpl-learn { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+  /* the store's video and FAQ after "How to choose" get the same rhythm */
+  html.tpl-on .tpl-how + .shopify-section { margin-top: 40px; }
+  /* the video, moved below the grid, lost its height (the theme sizes it
+     as a top-of-page banner): give it the store's own 1.775 shape */
+  html.tpl-on [id$="__full_width_banner_NGWdz3"] > div { padding-block: 0 !important; }
+  html.tpl-on [id$="__full_width_banner_NGWdz3"] .section-full-width-banner__container { height: auto !important; }
+  html.tpl-on [id$="__full_width_banner_NGWdz3"] .section-full-width-banner__media {
+    position: relative !important;
+    height: auto !important;
+    aspect-ratio: 1.775;
+  }
+  html.tpl-on [id$="__full_width_banner_NGWdz3"] .section-full-width-banner__media video {
+    position: absolute; inset: 0;
+    width: 100% !important; height: 100% !important;
+    object-fit: cover;
+  }
+}
+
+/* =====================================================================
+   DESKTOP (750px and up)
+   ===================================================================== */
+@media screen and (min-width: 750px) {
+  .tpl { --tpl-space: 72px; }
+  .tpl-top { --tpl-space: 40px; }
+  .tpl-feel, .tpl-finder { --tpl-space: 48px; }
+  .tpl-grid { --tpl-space: 56px; }
+  .tpl-crumb { margin-bottom: 18px; }
+  .tpl-h1 { font-size: 48px; }
+  .tpl-h2 { font-size: 34px; }
+  .tpl-q { font-size: 26px; margin-bottom: 20px; }
+  .tpl-lede { font-size: 17px; max-width: 60ch; }
+  .tpl-sub { font-size: 16px; }
+  .tpl-head { margin-bottom: 26px; }
+  .tpl-link:hover { color: rgb(var(--tmh-sale)); }
+
+  /* A: each chooser = label and its line across the top, then the row as
+     a grid (5 fabrics, 7 thread counts), no scrolling */
+  .tpl-axis { margin-top: 36px; }
+  .tpl-axis + .tpl-axis { margin-top: 44px; }
+  .tpl-axis__txt { display: flex; align-items: baseline; gap: 24px; margin-bottom: 18px; }
+  .tpl-axis__k { flex: 0 0 auto; font-size: 13px; }
+  .tpl-axis__d { margin-top: 0 !important; font-size: 15px; max-width: none; }
+  .tpl .tpl-axis__row.tmh-row {
+    display: grid; gap: 16px;
+    margin: 0 !important; padding: 0 !important;
+    overflow: visible; scroll-snap-type: none; cursor: auto;
+  }
+  .tpl-fabs.tmh-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tpl-tcrow.tmh-row { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .tpl-axis__row + .bb-progress { display: none !important; }
+  .tpl-fcard__img { aspect-ratio: 5 / 4; }
+  .tpl-fcard:hover .tpl-fcard__img img { transform: scale(1.04); }
+  .tpl-fcard:hover .tpl-fcard__img::after { border-color: rgba(64, 33, 18, 0.35); }
+  .tpl-fcard[aria-pressed="true"]:hover .tpl-fcard__img::after { border-color: var(--tmh-ink); }
+  .tpl-fcard__tag { font-size: 11px; padding: 8px; }
+  .tpl-fcard__name { margin-top: 12px; font-size: 19px; }
+  .tpl-fcard__meta { font-size: 13px; }
+  .tpl-scale2 { margin-bottom: 14px !important; font-size: 11px; }
+  .tpl-tcard { padding: 18px 16px 16px; }
+  .tpl-tcard:hover:not([aria-pressed="true"]) { border-color: var(--tmh-ink); }
+  .tpl-tcard__n { font-size: 36px; }
+  .tpl-tcard__t { font-size: 17px; }
+  .tpl-tcard__l { font-size: 13px; }
+  .tpl-tcard__meta { font-size: 12.5px; }
+
+  /* grid: count + what's on at the left, sort at the right; three across */
+  .tpl-bar { gap: 16px; margin-bottom: 28px; padding-bottom: 16px; }
+  .tpl-count { font-size: 15px; }
+  .tpl-sel { flex: 0 0 240px; }
+  .tpl-sel select { height: 46px; font-size: 14px; }
+  .tpl-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; }
+  .tpl-card a:hover .tpl-card__media img { transform: scale(1.03); }
+  .tpl-card a:hover .tpl-card__name { text-decoration: underline; text-underline-offset: 3px; }
+  .tpl-badge { left: 14px; top: 14px; padding: 6px 10px; font-size: 11.5px; }
+  .tpl-card__fibre { margin-top: 16px; font-size: 11px; }
+  .tpl-card__name { font-size: 18px; }
+  .tpl-card__spec, .tpl-card__weight, .tpl-card__cols { font-size: 13.5px; margin-top: 6px; }
+  .tpl-chips i { width: 12px; height: 12px; }
+  .tpl-card__price { margin-top: 10px; font-size: 16px; }
+  .tpl-card__promo { font-size: 13.5px; }
+
+  /* B: progress at a readable width; rows become a light grid */
+  .tpl-prog { max-width: 620px; margin-bottom: 36px; }
+  .tpl-frows { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; border-top: 0; }
+  .tpl-frows > li { border-bottom: 0; }
+  .tpl-frow { flex-direction: column; align-items: stretch; gap: 14px; height: 100%; padding: 0; }
+  .tpl-frow__img { flex: none; width: 100%; aspect-ratio: 4 / 5; }
+  .tpl-frow__img img { transition: transform .6s ease; }
+  .tpl-frow:hover .tpl-frow__img img { transform: scale(1.03); }
+  .tpl-frow:hover .tpl-frow__name { text-decoration: underline; text-underline-offset: 4px; }
+  .tpl-frow__name { font-size: 22px; }
+  .tpl-frow__line { font-size: 14px; }
+  .tpl-frow__foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--tmh-hair); font-size: 14px; }
+  .tpl-frow .tpl-go { display: none; }
+
+  .tpl-note { font-size: 15px; }
+  .tpl-scale { max-width: 980px; margin: 28px 0 30px; }
+  .tpl-trows { max-width: 980px; }
+  .tpl-trow { gap: 32px; padding: 24px 0; }
+  .tpl-trow__n { flex-basis: 140px; font-size: 46px; }
+  .tpl-trow__txt { display: grid; grid-template-columns: minmax(0, 1fr) 180px; column-gap: 32px; row-gap: 4px; }
+  .tpl-trow__txt > * { grid-column: 1; }
+  .tpl-trow__p { grid-column: 2; grid-row: 1 / span 4; align-self: center; text-align: right; font-size: 15px; }
+  .tpl-trow__t { font-size: 21px; }
+  .tpl-trow__l, .tpl-trow__d { font-size: 14px; }
+  .tpl-trow:hover .tpl-trow__t { text-decoration: underline; text-underline-offset: 4px; }
+  .tpl-trow:hover .tpl-go { transform: translateX(4px) rotate(45deg); }
+
+  /* step 3: photo left, choices and your set right */
+  .tpl-sc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; max-width: 1180px; }
+  .tpl-sc__photo { position: sticky; top: 110px; }
+  .tpl-sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tpl-size { min-height: 62px; }
+  .tpl-size:hover:not([aria-pressed="true"]) { border-color: var(--tmh-ink); }
+  .tpl-colour { width: 40px; height: 40px; }
+  .tpl-result { padding-top: 22px; }
+  .tpl-sc__photo { aspect-ratio: 1; }
+  .tpl-sc__set { font-size: 26px; }
+  .tpl-result__name { font-size: 20px; }
+  .tpl-result__btns { grid-template-columns: 1fr auto; align-items: center; gap: 20px; }
+  .tpl-add:hover:not(:disabled):not(.is-done) { background: rgb(var(--tmh-sale)); }
+
+  /* how to choose: two accordions side by side, readable line length */
+  .tpl-acc { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; border-top: 0; }
+  .tpl-acc details { border-top: 1px solid var(--tmh-hair); align-self: start; }
+  .tpl-acc summary { padding: 20px 0; font-size: 16px; }
+  .tpl-acc details p { font-size: 15px; }
+  html.tpl-on .tpl-how + .shopify-section { margin-top: 72px; }
+}

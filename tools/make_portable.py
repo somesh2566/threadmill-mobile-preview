@@ -79,7 +79,7 @@ def main(out):
             elif f == "pages.js":
                 js = open(p, encoding="utf-8").read()
                 js = js.replace(LONG + "/", SHORT + "/")
-                js = re.sub(r'("url": ")([^"]*/)(")', r"\1\2index.html\3", js)
+                js = re.sub(r'("url": ")([^"#]*/)((?:#[^"]*)?")', r"\1\2index.html\3", js)
                 open(p, "w", encoding="utf-8").write(js)
             elif f.endswith(".css"):
                 css = open(p, encoding="utf-8").read()

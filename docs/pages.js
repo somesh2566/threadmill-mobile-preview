@@ -4,8 +4,12 @@ window.TM_PAGES = [
   "url": "store/"
  },
  {
-  "label": "Sheets collection",
+  "label": "Sheets \u00b7 A: shop by feel",
   "url": "store/collections/sheets/"
+ },
+ {
+  "label": "Sheets \u00b7 B: guided finder",
+  "url": "store/collections/sheets/#finder"
  },
  {
   "label": "Blankets & coverlets",

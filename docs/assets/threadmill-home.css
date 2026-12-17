@@ -1,13 +1,16 @@
 /* =====================================================================
-   THREADMILL — new phone homepage sections (mockup)
+   THREADMILL — new homepage sections (mockup)
    File: assets/threadmill-home.css       Markup: threadmill-home.js
    ---------------------------------------------------------------------
-   Phones only (<=749px). Uses the settings from threadmill-mobile.css
+   Written for phones first; since 9 Dec the same sections also show on
+   desktop, with a desktop layer at the end of this file (DESKTOP).
+   Rules for the new sections apply at every width; rules that reshape
+   the store's own sections stay phone-only. Uses the settings from threadmill-mobile.css
    (--tm-heading-color, --tm-heading-font, --bb-gutter, --bb-card …) so
    the new sections match the rest of the page. Square corners only:
    no circles or rounded shapes on anything in this file.
    ===================================================================== */
-@media screen and (max-width: 749px) {
+@media screen {
 
   :root {
     --tmh-ink: rgb(var(--tm-heading-color, 64, 33, 18));
@@ -72,7 +75,7 @@
     --tmh-band-bg: 64, 33, 18;          /* = the announcement bar */
     --tmh-band-fg: 240, 240, 237;
     --tmh-band-hi: 233, 205, 160;      /* warm sand: the numbers */
-    padding: 20px var(--tmh-gut);        /* same above and below */
+    padding: 26px var(--tmh-gut);        /* same above and below; roomier (9 Dec) */
     background: rgb(var(--tmh-band-bg));
     color: rgb(var(--tmh-band-fg));
   }
@@ -88,8 +91,8 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 3px;
-    padding: 0 4px;
+    gap: 6px;
+    padding: 0 6px;
   }
   .tmh-band__offers li + li { border-left: 1px solid rgba(var(--tmh-band-fg), 0.22); }
   .tmh-band__offers b {
@@ -98,45 +101,45 @@
     gap: 6px;
     font-family: var(--tm-heading-font, Georgia, serif);
     font-weight: 400;
-    font-size: 23px;
+    font-size: 20px;
     line-height: 1.1;
     color: rgb(var(--tmh-band-hi));
     white-space: nowrap;
   }
   .tmh-band__offers span {
-    font-size: 11px;
-    letter-spacing: 0.1em;
+    font-size: 10px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     opacity: 0.85;
   }
-  /* code box takes the space left; both boxes 42px tall, 8px apart, and
+  /* code box takes the space left; both boxes 40px tall, 10px apart, and
      the pair spans exactly the 16px side margins (min-width:0 lets the
      code box shrink instead of pushing Shop now past the edge) */
   .tmh-band__actions {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px;
-    margin-top: 18px;
+    gap: 10px;
+    margin-top: 24px;
   }
   .tmh-band__code {
     display: flex;
     align-items: center;
     min-width: 0;
-    height: 42px;
-    padding-left: 10px;
+    height: 40px;
+    padding-left: 12px;
     border: 1px dashed rgba(var(--tmh-band-fg), 0.6);
   }
   .tmh-band__code-l {
-    font-size: 10px;
+    font-size: 9px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     opacity: 0.75;
-    margin-right: 6px;
+    margin-right: 8px;
   }
   .tmh-band__code-v {
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     color: rgb(var(--tmh-band-hi));
   }
   .tmh-band__copy {
@@ -150,7 +153,7 @@
     color: rgb(var(--tmh-band-fg)) !important;
     font-family: inherit;
     font-weight: 600;
-    font-size: 11px !important;
+    font-size: 10px !important;
     line-height: 1;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -159,9 +162,9 @@
     cursor: pointer;
   }
   .tmh-band__note {
-    margin: 10px 0 0 !important;
-    font-size: 12px;
-    line-height: 1.4;
+    margin: 14px 0 0 !important;
+    font-size: 11px;
+    line-height: 1.45;
     color: rgba(var(--tmh-band-fg), 0.8);
   }
   .tmh-band__note b { font-weight: 600; letter-spacing: 0.06em; color: rgb(var(--tmh-band-fg)); }
@@ -170,11 +173,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 42px;
-    padding: 0 16px;
+    height: 40px;
+    padding: 0 18px;
     background: rgb(var(--tmh-band-fg));
     color: rgb(var(--tmh-band-bg)) !important;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -488,7 +491,7 @@
    Requested 8 Dec: no circles or rounded corners anywhere, only
    rectangles and squares (colour swatches, arrows, dots, badges too).
    ===================================================================== */
-@media screen and (max-width: 749px) {
+@media screen {
   html.tmh-on body * {
     border-radius: 0 !important;
   }
@@ -520,6 +523,8 @@
     justify-content: center !important;
   }
 
+}
+@media screen {
   /* P8  No newsletter pop-up on arrival.
      Why: it darkened the whole first screen with no offer attached. */
   html.tmh-pro :is(newsletter-popup, .newsletter-popup, .section-newsletter-popup) {
@@ -597,7 +602,7 @@
    Tapping a blanket in the stack opens it in a bottom sheet on the same
    page, instead of leaving the homepage. Square corners like the rest.
    ===================================================================== */
-@media screen and (max-width: 749px) {
+@media screen {
   html.tmh-qv-open, html.tmh-qv-open body { overflow: hidden !important; }
   .tmh-qv { position: fixed; inset: 0; z-index: 3000; }
   .tmh-qv[hidden] { display: none; }
@@ -673,7 +678,7 @@
    one at a time. Here all four sit in one line: white line icons and
    white text straight on the brand brown, no card backgrounds.
    ===================================================================== */
-@media screen and (max-width: 749px) {
+@media screen {
   .tmh-trust {
     background: rgb(64, 33, 18);
     color: #fff;
@@ -717,7 +722,7 @@
    line, no scrolling, and the chosen colour named underneath.
    (32px squares, 5px apart: all eight fit the 358px content width.)
    ===================================================================== */
-@media screen and (max-width: 749px) {
+@media screen {
   .holiday-colors__tabs.tmh-swatches {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -816,4 +821,289 @@
     hyphens: auto;
     -webkit-hyphens: auto;
   }
+}
+
+/* the desktop-only extras are hidden on phones */
+@media screen and (max-width: 749px) {
+  .tmh-stack__all, .tmh-arrows { display: none !important; }
+}
+
+/* =====================================================================
+   DESKTOP (750px and up) — added 9 Dec 2026
+   The phone mockup's language carried to the desktop homepage: the same
+   warm off-white page, brand-brown serif titles, square corners, the
+   sale band in the announcement-bar brown, and the same new sections.
+   Desktop standards: titles on the left with square arrows on the right
+   of each swipe row, 4 products / 3 fabrics / 3 articles across, 24px
+   gutters between cards, 96px between sections, hover states for a
+   mouse, and the theme's own side margins so the new sections line up
+   with the store's.
+   ===================================================================== */
+@media screen and (min-width: 750px) {
+
+  /* sections the script cut stay cut: the theme's desktop CSS gives the
+     brand-video banner display:flex, which beat the hidden attribute and
+     put it under the "Hotel-Like Comfort" banner (10 Dec) */
+  html.tmh-on main > .shopify-section[hidden] { display: none !important; }
+
+  /* -- the page: one tone, brown serif titles (same tokens as phones) -- */
+  :root {
+    --tm-page-bg: 248, 246, 241;
+    --tm-heading-color: 64, 33, 18;
+    --tm-heading-font: "Iowan Old Style", "New York", "Newsreader", Georgia, serif;
+    --font-heading-family: var(--tm-heading-font);
+    --tmh-gut: var(--container-gutter, 4.8vw);
+    --tmh-gap: 24px;
+    --tmh-space: 96px;
+  }
+  :root,
+  .color-scheme-1,
+  .color-scheme-4,
+  .color-scheme-5feba9b2-8d8e-4d85-9187-2bdedbf6b16e {
+    --color-background: var(--tm-page-bg);
+    --gradient-background: rgb(var(--tm-page-bg));
+  }
+  :root,
+  .color-scheme-1,
+  .color-scheme-4,
+  .color-scheme-5,
+  .color-scheme-5feba9b2-8d8e-4d85-9187-2bdedbf6b16e {
+    --color-heading-text: var(--tm-heading-color);
+  }
+  body { background-color: rgb(var(--tm-page-bg)); }
+  .header__logo-image { mix-blend-mode: multiply; }   /* white JPG box on cream */
+  .header__logo { z-index: auto !important; }
+  html.tmh-pro .tmh { --tmh-space: 96px; }
+
+  /* Improved: a shorter hero, as on phones (P2), so the sale band sits on
+     the first screen of a 1440 x 900 laptop instead of under the fold. */
+  html.tmh-pro .section-hero-banner :is(.hero-banner, .hero__inner) {
+    min-height: 0 !important;
+    height: 66vh !important;
+  }
+  html.tmh-pro .section-hero-banner :is(.hero__media, .hero__content) {
+    min-height: 0 !important;
+    height: 100% !important;
+  }
+
+  /* -- titles: left, with the row's arrows on the right -------------- */
+  .tmh-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 32px;
+    align-items: end;
+    margin-bottom: 32px;
+    text-align: left;
+  }
+  .tmh-head > :not(.tmh-arrows) { grid-column: 1; }
+  .tmh-title { font-size: 38px; line-height: 1.15; }
+  .tmh-sub { margin: 10px 0 0; max-width: 60ch; font-size: 16px; }
+  .tmh-arrows { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 8px; }
+  .tmh-arrow {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid var(--tmh-hair-strong, rgba(64, 33, 18, 0.4));
+    border-radius: 0;
+    background: transparent;
+    color: var(--tmh-ink);
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+  }
+  .tmh-arrow:hover:not(:disabled) { background: var(--tmh-ink); color: #fff; }
+  .tmh-arrow:disabled { opacity: 0.3; cursor: default; }
+  .tmh-arrow:focus-visible { outline: 2px solid var(--tmh-ink); outline-offset: 2px; }
+
+  .tmh-foot { padding-top: 40px; text-align: center; }
+  .tmh-btn {
+    display: inline-flex;
+    width: auto;
+    min-width: 280px;
+    min-height: 52px;
+    transition: background-color .2s, color .2s;
+  }
+  .tmh-btn:hover { background: var(--tmh-ink); color: #fff !important; border-color: var(--tmh-ink); }
+
+  /* -- swipe rows: N across, scroll by arrow or trackpad ------------- */
+  .tmh-row { padding: 0 var(--tmh-gut) !important; scroll-behavior: smooth; }
+  .tmh-row.tmh-drag { cursor: grab; }
+  .tmh-row.tmh-dragging { cursor: grabbing; user-select: none; }
+  .tmh-row.tmh-dragging a { cursor: grabbing; }
+  .tmh-card { flex: 0 0 calc((100% - 3 * var(--tmh-gap)) / 4); }     /* 4 bundles */
+  .tmh-card__media img { transition: transform .6s ease; }
+  .tmh-card a:hover .tmh-card__media img,
+  .tmh-fab a:hover img,
+  .tmh-cats__grid a:hover img,
+  .tmh-jr a:hover img { transform: scale(1.03); }
+  .tmh-fab__media img, .tmh-cats__img img, .tmh-jr__img img { transition: transform .6s ease; }
+  .tmh-card__name { margin-top: 16px; font-size: 16px; }
+  .tmh-card__price { margin-top: 6px; font-size: 15px; }
+  .tmh-badge { left: 14px; top: 14px; padding: 6px 10px; }
+
+  /* -- sale band: offers left, code and button right ----------------- */
+  .tmh-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "offers actions" "offers note";
+    column-gap: 64px;
+    align-items: center;
+    padding: 36px var(--tmh-gut);
+  }
+  .tmh-band__offers { grid-area: offers; max-width: 760px; }
+  .tmh-band__offers li { gap: 8px; padding: 4px 20px; }
+  .tmh-band__offers b { font-size: 30px; }
+  .tmh-band__offers span { font-size: 11px; letter-spacing: 0.14em; }
+  .tmh-band__actions {
+    grid-area: actions;
+    grid-template-columns: 300px auto;
+    gap: 12px;
+    margin-top: 0;
+    align-self: end;
+  }
+  .tmh-band__code { height: 48px; padding-left: 16px; }
+  .tmh-band__code-l { font-size: 10px; margin-right: 10px; }
+  .tmh-band__code-v { font-size: 15px; }
+  .tmh-band__copy { padding: 0 16px !important; font-size: 11px !important; min-width: 96px; }
+  .tmh-band__copy:hover { color: rgb(var(--tmh-band-hi)) !important; }
+  .tmh-band__shop { height: 48px; padding: 0 32px; font-size: 12px; transition: background-color .2s; }
+  .tmh-band__shop:hover { background: rgb(var(--tmh-band-hi)); }
+  .tmh-band__note { grid-area: note; align-self: start; margin: 12px 0 0 !important; font-size: 13px; }
+
+  /* -- find your bedding: switch, 3 fabrics across ------------------- */
+  .tmh-seg { width: 440px; margin: 0 var(--tmh-gut) 32px; }
+  .tmh-seg button { min-height: 48px; }
+  .tmh-seg button:not([aria-selected="true"]):hover { color: var(--tmh-ink); }
+  .tmh-switch:has([data-panel="fabric"][hidden]) .tmh-arrows { visibility: hidden; }
+  .tmh-row--fab .tmh-fab { flex: 0 0 calc((100% - 2 * var(--tmh-gap)) / 3); }
+  .tmh-fab__name { margin-top: 18px; font-size: 24px; }
+  .tmh-fab__text { font-size: 15px; }
+  .tmh-fab__tag { padding: 8px 16px; }
+
+  /* the colour tab: bigger squares, on the left under the switch */
+  .holiday-colors__tabs.tmh-swatches {
+    justify-content: flex-start;
+    gap: 10px !important;
+    padding: 8px 0 0 !important;
+  }
+  .tmh-swatches .tmh-sw { flex: 0 0 40px; width: 40px !important; height: 40px !important; }
+  .tmh-swatches .tmh-sw-chip { height: 40px !important; padding: 0 14px !important; font-size: 12px !important; }
+  .tmh-swatches .tmh-sw-chip .tmh-sw-gift { flex-basis: 16px; width: 16px; height: 16px; }
+  .tmh-sw-cap { margin: 16px 0 8px !important; font-size: 14px; }
+
+  /* -- jacquard: the film beside a 2 x 2 of products ------------------ */
+  .tmh-jacquard {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: var(--tmh-gap);
+    padding-inline: var(--tmh-gut);
+  }
+  .tmh-jacquard > .tmh-head { grid-column: 1 / -1; padding: 0; }
+  .tmh-film { margin: 0; aspect-ratio: auto; min-height: 520px; }
+  .tmh-film__play { width: 76px; height: 76px; margin: -38px 0 0 -38px; transition: background-color .2s; }
+  .tmh-film__play::before { left: 30px; top: 24px; border-left-width: 22px; border-top-width: 14px; border-bottom-width: 14px; }
+  .tmh-film:hover .tmh-film__play { background: #fff; }
+  .tmh-film__tag { left: 20px; top: 20px; }
+  .tmh-film__cta { left: 24px; bottom: 24px; font-size: 14px; }
+  .tmh-row--jac {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px var(--tmh-gap);
+    overflow: visible;
+    padding: 0 !important;
+  }
+  .tmh-row--jac .tmh-card { flex: none; }
+
+  /* -- blankets: words on the left, the stack photo on the right ------ */
+  .tmh-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    column-gap: 64px;
+    align-items: center;
+    padding-inline: var(--tmh-gut);
+  }
+  .tmh-stack .tmh-head { display: block; padding: 0; margin: 0; }
+  .tmh-stack .tmh-sub { margin-bottom: 32px; }
+  .tmh-stack__all { display: inline-flex; }
+  .tmh-hit { cursor: pointer; }
+  .tmh-hit__label { margin-left: 24px; padding: 10px 16px; font-size: 12px; transition: background-color .2s, color .2s; }
+  .tmh-hit:hover .tmh-hit__label { background: var(--tmh-ink); color: #fff; }
+  .tmh-hit:hover { background: rgba(255, 255, 255, .12); }
+
+  /* -- shop by category (Improved): 4 across ------------------------- */
+  .tmh-cats__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px var(--tmh-gap); }
+  .tmh-cats__name { margin-top: 16px; font-size: 22px; }
+
+  /* -- journal: each set of three is a row of three cards ------------ */
+  .tmh-jr {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--tmh-gap);
+    border-top: 0;
+  }
+  .tmh-jr li { border-bottom: 0; }
+  .tmh-jr a { grid-template-columns: 1fr; gap: 16px; padding: 0; align-items: start; }
+  .tmh-jr__img { aspect-ratio: 3 / 2; }
+  .tmh-jr__t { font-size: 21px; line-height: 1.3; }
+
+  /* -- promises: one line, icon beside its words --------------------- */
+  .tmh-trust { padding: 40px var(--tmh-gut) !important; }
+  .tmh-trust__row { max-width: 1120px; margin: 0 auto !important; gap: 24px; }
+  .tmh-trust__row li { flex-direction: row; justify-content: center; gap: 14px; }
+  .tmh-trust__icon { width: 30px; height: 30px; }
+  .tmh-trust__t { font-size: 15px; }
+
+  /* -- instagram strip: bigger squares ------------------------------- */
+  .tmh-ig__track { gap: 8px; animation-duration: 60s; }
+  .tmh-ig:hover .tmh-ig__track { animation-play-state: paused; }
+  .tmh-ig__track li { flex-basis: 240px; }
+  .tmh-ig__track img { width: 240px; height: 240px; }
+
+  /* -- customer reviews: three per view, none peeking, text justified */
+  .swiper.tmh-rv-desk { overflow: hidden !important; }
+  /* the theme set the reviews 36px further in than every other section */
+  html.tmh-on .section-testimonials .testimonials__content { padding-inline: 0 !important; }
+  .swiper.tmh-rv-desk .testimonial__quote,
+  .swiper.tmh-rv-desk .testimonial__quote p {
+    text-align: justify !important;
+    text-align-last: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  /* -- blanket quick view: a centred window, photos beside details ---- */
+  .tmh-qv__sheet {
+    left: 50%;
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    width: min(1040px, 92vw);
+    max-height: 86vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    padding-bottom: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translate(-50%, -46%);
+    transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .2s ease;
+  }
+  .tmh-qv.is-open .tmh-qv__sheet { transform: translate(-50%, -50%); opacity: 1; }
+  .tmh-qv__pics {
+    display: flex !important;
+    flex-direction: column;
+    max-height: 86vh;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scroll-snap-type: none;
+    padding: 0 !important;             /* not the page margins of a row */
+    gap: 4px !important;
+  }
+  .tmh-qv__pics li { flex: none; }
+  .tmh-qv__body { max-height: 86vh; overflow-y: auto; padding: 48px 44px 36px; }
+  .tmh-qv__title { font-size: 30px; }
+  .tmh-qv__sw { width: 44px; height: 44px; }
+  .tmh-qv__sz { height: 48px; }
+  .tmh-qv__sz:not(:disabled):hover { border-color: var(--tmh-ink); }
+  .tmh-qv__add:hover { background: rgb(var(--tmh-sale)); }
 }

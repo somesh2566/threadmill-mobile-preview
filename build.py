@@ -149,9 +149,18 @@ def head_block(me):
     js_href = posixpath.relpath("assets/threadmill-bb.js", posixpath.dirname(me))
     home_css = posixpath.relpath("assets/threadmill-home.css", posixpath.dirname(me))
     home_js = posixpath.relpath("assets/threadmill-home.js", posixpath.dirname(me))
+    about_css = posixpath.relpath("assets/threadmill-about.css", posixpath.dirname(me))
+    about_js = posixpath.relpath("assets/threadmill-about.js", posixpath.dirname(me))
+    # The sheets page mockup (13 Dec): its own styles, data and script, on
+    # the sheets collection only.
+    plp = me.startswith("store/collections/sheets/")
+    plp_css = posixpath.relpath("assets/threadmill-plp.css", posixpath.dirname(me))
+    plp_data = posixpath.relpath("assets/threadmill-plp-data.js", posixpath.dirname(me))
+    plp_js = posixpath.relpath("assets/threadmill-plp.js", posixpath.dirname(me))
     # Build stamp on asset links, so browsers fetch the new files after a rebuild.
     stamp = f"?b={BUILD}"
-    css_href, js_href, home_css, home_js = (h + stamp for h in (css_href, js_href, home_css, home_js))
+    css_href, js_href, home_css, home_js, about_css, about_js, plp_css, plp_data, plp_js = (
+        h + stamp for h in (css_href, js_href, home_css, home_js, about_css, about_js, plp_css, plp_data, plp_js))
     head_add = (
         '<meta name="robots" content="noindex,nofollow">\n'
         '<!-- preview: inside the viewer\'s phone frame, hide the desktop scrollbar\n'
@@ -160,18 +169,23 @@ def head_block(me):
         '<script>if(window.top!==window)document.documentElement.classList.add("tm-framed");</script>\n'
         f'<link id="tm-mobile-css" rel="stylesheet" href="{css_href}">\n'
         f'<link id="tm-home-css" rel="stylesheet" href="{home_css}">\n'
+        f'<link id="tm-about-css" rel="stylesheet" href="{about_css}">\n'
+        + (f'<link id="tm-plp-css" rel="stylesheet" href="{plp_css}">\n' if plp else '') +
         '<script>/* preview: ?v=before = live design (new CSS off); ?v=pro = the\n'
         '   "Improved" version. Either one is carried along on links to other\n'
         '   mockup pages, so browsing stays in the same version. */\n'
         '(function(){var m=(location.search.match(/[?&]v=(before|pro)\\b/)||[])[1];if(!m)return;\n'
         'document.documentElement.classList.add("tm-v-"+m);\n'
-        'if(m==="before")["tm-mobile-css","tm-home-css"].forEach(function(i){var l=document.getElementById(i);if(l)l.disabled=true;});\n'
+        'if(m==="before")["tm-mobile-css","tm-home-css","tm-about-css","tm-plp-css"].forEach(function(i){var l=document.getElementById(i);if(l)l.disabled=true;});\n'
         'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");\n'
         'if(!a||a.origin!==location.origin)return;var u=new URL(a.href);\n'
         'u.searchParams.set("v",m);a.href=u.toString();},true);})();</script>\n'
         f'<script src="{js_href}" defer></script>\n'
         f'<script>window.TM_LOCAL = {json.dumps(sorted(MIRRORED))};</script>\n'
         f'<script src="{home_js}" defer></script>\n'
+        f'<script src="{about_js}" defer></script>\n'
+        + (f'<script src="{plp_data}" defer></script>\n'
+           f'<script src="{plp_js}" defer></script>\n' if plp else '')
     )
     return head_add
 
@@ -253,13 +267,25 @@ def main():
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "threadmill-mobile.css"),
                 os.path.join(OUT, "assets", "threadmill-mobile.css"))
-    for f in ("threadmill-bb.js", "threadmill-home.css", "threadmill-home.js"):
+    for f in ("threadmill-bb.js", "threadmill-home.css", "threadmill-home.js",
+              "threadmill-about.css", "threadmill-about.js",
+              "threadmill-plp.css", "threadmill-plp-data.js", "threadmill-plp.js"):
         shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, "assets", f))
 
     # Page list for the viewer.
     import json
-    picker = [{"label": lab, "url": rel("index.html", out_file(p))}
-              for p, lab in PAGES if lab and p in MIRRORED]
+    picker = []
+    for p, lab in PAGES:
+        if not lab or p not in MIRRORED:
+            continue
+        url = rel("index.html", out_file(p))
+        if p == "/collections/sheets":
+            # two designs of the sheets page to compare (13 Dec): A is
+            # Claude's, B the user's step-by-step finder (#finder)
+            picker.append({"label": "Sheets · A: shop by feel", "url": url})
+            picker.append({"label": "Sheets · B: guided finder", "url": url + "#finder"})
+        else:
+            picker.append({"label": lab, "url": url})
     open(os.path.join(OUT, "pages.js"), "w", encoding="utf-8").write(
         "window.TM_PAGES = " + json.dumps(picker, indent=1) + ";\n")
     open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nDisallow: /\n")

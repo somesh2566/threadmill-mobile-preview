@@ -119,6 +119,21 @@
   /* Touch screens swipe these rows natively. A mouse can't, so let a
      click-and-drag move the row; a drag never counts as a tap, so it
      doesn't open the product under the pointer. */
+  // Where a mouse drag that began at scrollLeft s0 should come to rest:
+  // the first card start past the current spot, in the drag's direction
+  // (a pull of 20px or less goes back to the start).
+  function dragTarget(el, s0) {
+    var x = el.scrollLeft, max = el.scrollWidth - el.clientWidth, kids = el.children;
+    if (!kids.length || Math.abs(x - s0) <= 20) return s0;
+    var base = kids[0].offsetLeft, fwd = x > s0, best = fwd ? max : 0;
+    for (var i = 0; i < kids.length; i++) {
+      var p = Math.max(0, Math.min(kids[i].offsetLeft - base, max));
+      if (fwd && p >= x - 1 && p < best) best = p;
+      if (!fwd && p <= x + 1 && p > best) best = p;
+    }
+    return best;
+  }
+
   function dragToScroll(el) {
     var x0 = 0, s0 = 0, down = false, moved = false;
     el.addEventListener("pointerdown", function (e) {
@@ -142,7 +157,12 @@
       if (!moved) return;
       el.classList.remove("bb-dragging");
       el.style.scrollBehavior = "";
-      el.style.scrollSnapType = "";           // settle on the nearest card
+      // Go on to the next card in the direction of the drag (10 Dec): left
+      // to snap, a short pull fell back to where it started, so a mouse
+      // drag looked like it did nothing. Snap comes back once it lands.
+      var to = dragTarget(el, s0);
+      el.scrollTo({ left: to, behavior: "smooth" });
+      setTimeout(function () { el.style.scrollSnapType = ""; }, 450);
       setTimeout(function () { moved = false; }, 0);
     });
     el.addEventListener("click", function (e) {

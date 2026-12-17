@@ -18,14 +18,17 @@
      …  the remaining live sections, in their live order, minus the
         brand video and "Shop The Look"; Instagram as an endless strip
 
-   Runs on the homepage only, on phones only (<=749px), and never in the
-   "Before" view (?v=before). Prices and names were read from the live
+   Runs on the homepage only, and never in the "Before" view
+   (?v=before). Phones and desktop get the same sections (desktop added
+   9 Dec); desktop lays them out wider, with arrows on the swipe rows. Prices and names were read from the live
    store on 8 Dec 2026; links to bundles and products go to the store.
    ===================================================================== */
 (function () {
   "use strict";
   if (/[?&]v=before/.test(location.search)) return;
-  if (!matchMedia("(max-width: 749px)").matches) return;
+  // Desktop (750px and up) builds the same sections; a few phone-only
+  // fixes (slider widths, the one-review slider) are skipped there.
+  var DESK = !matchMedia("(max-width: 749px)").matches;
 
   // ?v=pro = the "Improved" version: your layout plus Claude's
   // recommendations (see improve() below and the viewer's notes panel).
@@ -442,7 +445,10 @@
     }).join("");
     var s = el(
       '<section class="tmh tmh-stack">' +
-      head("All Season Blankets", "100% cotton herringbone. Tap a colour to shop it.") +
+      // (desktop: the title block also carries a "Shop all" button, shown
+      // beside the photo; phones hide it)
+      head("All Season Blankets", "100% cotton herringbone. " + (DESK ? "Choose" : "Tap") + " a colour to shop it.")
+        .replace(/<\/div>$/, '<a class="tmh-btn tmh-stack__all" href="' + link("/collections/blankets-coverlets") + '">Shop all blankets</a></div>') +
       '<div class="tmh-stack__pic"><img class="tmh-stack__photo" alt="Herringbone blankets stacked in four colours" src="' + STACK_PHOTO + '">' +
       '<span class="tmh-stack__bands" hidden>' + bands + "</span>" + hits + "</div></section>");
     // A tap opens that blanket in a quick view on this page; the link
@@ -526,7 +532,7 @@
             h = c.querySelector("h3, h2, .card__title, .h4, .h5");
         if (!a || !h || seen[a.href]) return;
         seen[a.href] = 1;
-        var s = im ? (im.getAttribute("src") || "").replace(/^\/\//, "https://").replace(/width=\d+/, "width=300") : "";
+        var s = im ? (im.getAttribute("src") || "").replace(/^\/\//, "https://").replace(/width=\d+/, "width=" + (DESK ? 700 : 300)) : "";
         rows.push('<li><a href="' + esc(a.getAttribute("href")) + '"><span class="tmh-jr__img">' +
           (s ? '<img loading="lazy" alt="" src="' + esc(s) + '">' : "") + "</span>" +
           '<span class="tmh-jr__t">' + esc(h.textContent.trim()) + '</span></a></li>');
@@ -585,6 +591,33 @@
     row.addEventListener("wheel", function (e) {
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) quietUntil = Date.now() + ms * 2;
     }, { passive: true });
+    settle(row);
+  }
+
+  // A smooth turn cut short (the page scrolled away mid-turn) could leave
+  // a row resting between two pages, half a set showing (user, 10 Dec):
+  // scroll-snap did not pull it back. Once the row has been still for a
+  // moment, glide it to the nearest page or card start.
+  function settle(row) {
+    if (!row || row.tmhSettle) return;
+    row.tmhSettle = true;
+    var t = 0, down = false;                            // never pull it from under a finger
+    ["pointerdown", "touchstart"].forEach(function (e) { row.addEventListener(e, function () { down = true; }, { passive: true }); });
+    // on the window: a drag often ends with the pointer outside the row
+    ["pointerup", "pointercancel", "touchend", "touchcancel"].forEach(function (e) {
+      window.addEventListener(e, function () { down = false; }, { passive: true });
+    });
+    function fix() {
+      var kids = row.children; if (down || kids.length < 2) return;
+      var x = row.scrollLeft, max = row.scrollWidth - row.clientWidth, base = kids[0].offsetLeft, best = 0, d = Infinity;
+      if (x > max - 2) return;                           // at the end: already square
+      [].forEach.call(kids, function (k) {
+        var p = Math.min(k.offsetLeft - base, max), dd = Math.abs(p - x);
+        if (dd < d) { d = dd; best = p; }
+      });
+      if (d > 2) row.scrollTo({ left: best, behavior: "smooth" });
+    }
+    row.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(fix, 250); }, { passive: true });
   }
 
 
@@ -649,7 +682,7 @@
      sets every gap to the same 64px (the user chose space, not colour or
      rules, to separate sections). Re-runs when sizes change, e.g. on the
      fabric / colour switch. Idempotent: it only adds the difference. */
-  var GAP = 64;
+  var GAP = DESK ? 96 : 64;           // desktop: the usual wider rhythm
   function contentBox(s) {
     var t = Infinity, b = -Infinity;
     s.querySelectorAll("img,svg,video,h1,h2,h3,h4,h5,p,a,span,button,li,.bb-progress").forEach(function (e) {
@@ -709,6 +742,100 @@
     if (/pages\/about-us/.test(location.pathname)) li.firstChild.setAttribute("aria-current", "page");
     list.appendChild(li);
   }
+  // Desktop header: the same "About Us" after "Saving Bundles" (9 Dec).
+  function navAbout() {
+    var last = document.querySelector('.header__nav-item[data-menu-item="Saving Bundles"]');
+    if (!last || document.querySelector(".tmh-nav-about")) return;
+    var root = location.pathname.split("/store/")[0] + "/store/";
+    var href = LOCAL.indexOf("/pages/about-us") >= 0 ? root + "pages/about-us/" : STORE + "/pages/about-us";
+    var li = el('<li class="header__nav-item tmh-nav-about" data-menu-item="About Us"><a href="' + esc(href) +
+      '" class="header__nav-link text--link" title="About Us">About Us</a></li>');
+    if (/pages\/about-us/.test(location.pathname)) li.firstChild.setAttribute("aria-current", "page");
+    last.parentNode.insertBefore(li, last.nextSibling);
+  }
+
+  // Desktop: a mouse can't swipe, so each swipe row gets a square pair of
+  // arrows at the right of its title. One click moves one screenful (the
+  // row's visible width plus one gap), so it lands on the next card.
+  function arrowSvg(d) {
+    return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="' +
+      (d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7") + '"/></svg>';
+  }
+  function rowArrows(s) {
+    var head = s.querySelector(".tmh-head"), row = s.querySelector(".tmh-row");
+    if (!head || !row || head.querySelector(".tmh-arrows")) return;
+    var box = el('<div class="tmh-arrows"><button type="button" class="tmh-arrow" aria-label="Previous">' + arrowSvg(-1) +
+      '</button><button type="button" class="tmh-arrow" aria-label="Next">' + arrowSvg(1) + "</button></div>");
+    var prev = box.children[0], next = box.children[1];
+    function step(dir) {
+      var cs = getComputedStyle(row);
+      var w = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + (parseFloat(cs.columnGap) || 0);
+      row.scrollBy({ left: dir * w, behavior: "smooth" });
+      row.dispatchEvent(new Event("pointerup"));     // counts as the shopper taking over (journal autoplay)
+    }
+    function sync() {
+      var max = row.scrollWidth - row.clientWidth;
+      prev.disabled = row.scrollLeft < 4;
+      next.disabled = row.scrollLeft > max - 4;
+    }
+    prev.addEventListener("click", function () { step(-1); });
+    next.addEventListener("click", function () { step(1); });
+    row.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    head.appendChild(box);
+    dragRow(row);
+    settle(row);
+    sync(); setTimeout(sync, 600);
+  }
+
+  // Desktop rows (10 Dec): click and drag moves the row like a swipe, and
+  // on release it goes on to the next card (or set of three) in the
+  // direction of the drag; a drag never opens the card under the pointer.
+  // Trackpads and shift + wheel already scroll the row natively.
+  function dragRow(row) {
+    var x0 = 0, s0 = 0, down = false, moved = false;
+    row.classList.add("tmh-drag");
+    row.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true; moved = false; x0 = e.clientX; s0 = row.scrollLeft;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 5) {
+        moved = true;
+        row.style.scrollSnapType = "none";               // follow the pointer exactly
+        row.style.scrollBehavior = "auto";
+        row.classList.add("tmh-dragging");
+      }
+      if (moved) row.scrollLeft = s0 - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      if (!down) return;
+      down = false;
+      if (!moved) return;
+      row.classList.remove("tmh-dragging");
+      row.style.scrollBehavior = "";
+      var x = row.scrollLeft, max = row.scrollWidth - row.clientWidth, kids = row.children, to = s0;
+      if (Math.abs(x - s0) > 20 && kids.length) {
+        var base = kids[0].offsetLeft, fwd = x > s0;
+        to = fwd ? max : 0;
+        [].forEach.call(kids, function (k) {
+          var p = Math.max(0, Math.min(k.offsetLeft - base, max));
+          if (fwd && p >= x - 1 && p < to) to = p;
+          if (!fwd && p <= x + 1 && p > to) to = p;
+        });
+      }
+      row.scrollTo({ left: to, behavior: "smooth" });
+      setTimeout(function () { row.style.scrollSnapType = ""; }, 450);
+      row.dispatchEvent(new Event("pointerup"));         // the journal autoplay waits a while
+      setTimeout(function () { moved = false; }, 0);
+    });
+    row.addEventListener("click", function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    row.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  }
 
   // Customer reviews (the store's own slider): one review per screen,
   // nothing of its neighbours showing (user, 8 Dec). Each slide is the
@@ -732,6 +859,35 @@
       if (s.slideToLoop) s.slideToLoop(0, 0); else s.slideTo(0, 0);
       window.dispatchEvent(new Event("resize"));     // let the scroll line re-measure
     })();
+  }
+
+  // Desktop reviews (9 Dec): the theme showed 3.2 reviews, so a sliver of
+  // a fourth hung off the edge, the thing the phone fix removed. Exactly
+  // three per view with a 40px gap, nothing peeking, text as on phones.
+  function deskReviews() {
+    var sw = document.querySelector('[id*="testimonials_CMyt3F"] .swiper');
+    if (!sw) return;
+    // The theme builds (and on resize rebuilds) this slider after us, so
+    // look again a few times and after each resize; only a slider whose
+    // settings have drifted is touched.
+    function apply() {
+      var s = sw.swiper;
+      if (!s || s.destroyed || (s.params.slidesPerView === 3 && s.params.spaceBetween === 40)) return;
+      sw.classList.add("tmh-rv-desk");
+      // set on the saved copy too: Swiper re-applies its breakpoints from
+      // originalParams on every resize, which put 3.2 back
+      [s.params, s.originalParams].forEach(function (p) {
+        if (!p) return;
+        p.slidesPerView = 3; p.slidesPerGroup = 1; p.spaceBetween = 40; p.breakpoints = undefined;
+      });
+      s.currentBreakpoint = null;
+      s.slides.forEach(function (sl) { sl.style.marginRight = ""; sl.style.width = ""; });
+      if (s.params.loop && s.loopDestroy) { s.loopDestroy(); s.loopCreate(); }
+      s.update();
+      if (s.slideToLoop) s.slideToLoop(0, 0); else s.slideTo(0, 0);
+    }
+    [0, 300, 1000, 2500, 5000].forEach(function (t) { setTimeout(apply, t); });
+    window.addEventListener("resize", function () { setTimeout(apply, 50); });
   }
 
   // Every card carousel from the theme (8 Dec). The mockup fixes each
@@ -766,7 +922,8 @@
 
   function run() {
     menuAbout();
-    fitSlidersSoon();
+    navAbout();
+    if (!DESK) fitSlidersSoon();
     var hero = sec("1658995208ad05f95f");
     if (!hero) return;                       // not the homepage
     var main = hero.parentNode;
@@ -792,9 +949,10 @@
       if (n) n.hidden = true;
     });
     instagram(sec("social_media_highlights_EF7xqV"));
-    centreReviews();
+    if (DESK) deskReviews(); else centreReviews();
     shared();
     if (PRO) improve(main);
+    if (DESK) [].forEach.call(document.querySelectorAll(".tmh-bundles, .tmh-switch, .tmh-journal"), rowArrows);
     document.documentElement.classList.add("tmh-on");
     keepGapsEven(main);
   }
