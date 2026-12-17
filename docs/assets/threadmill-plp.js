@@ -267,11 +267,11 @@
       guide() +
       '<div class="tpl-axis">' +
         '<div class="tpl-axis__txt"><p class="tpl-axis__k"><b>1</b>Fabric</p>' +
-        '<p class="tpl-axis__d">Sets the feel.</p></div>' +
+        "</div>" +
         '<ul class="tmh-row tpl-axis__row tpl-fabs" role="list">' + fabs + "</ul></div>" +
       '<div class="tpl-axis">' +
         '<div class="tpl-axis__txt"><p class="tpl-axis__k"><b>2</b>Thread count</p>' +
-        '<p class="tpl-axis__d">Same care at every count. Only the feel changes.</p></div>' +
+        "</div>" +
         '<p class="tpl-scale2" aria-hidden="true"><span>Cool · Breathable</span><i></i><span>Cozy · Warm</span></p>' +
         '<ul class="tmh-row tpl-axis__row tpl-tcrow" role="list">' + tcs + "</ul></div>" +
       "</section>");
@@ -556,18 +556,19 @@
     var learn = FIBRES.map(function (f) {
       return '<a class="tpl-link" href="' + esc(link(f.learn)) + '">' + esc(f.name.split(/[ -]/)[0].replace("Long", "Cotton")) + "</a>";
     }).join("");
-    return '<details class="tpl-guide"><summary><span><b>Guide</b> How to choose</span></summary><div class="tpl-guide__in">' +
-      '<p class="tpl-guide__k">Fabric</p>' +
+    // two separate rows, Fabric and Thread count (user 17 Dec), each closed until tapped
+    return '<div class="tpl-guide">' +
+      '<details><summary><span><b>Guide</b> Fabric</span></summary><div class="tpl-guide__in">' +
       "<p>The fibre drives softness, temperature and how sheets wear, far more than thread count. " +
       "Supima is the softest and strongest. Egyptian has a fluid drape and soft sheen. Bamboo runs cool. " +
       "Organic cotton is crisp and gentle on sensitive skin.</p>" +
-      '<p class="tpl-learn"><span>Learn more:</span>' + learn + "</p>" +
-      '<p class="tpl-guide__k">Thread count</p>' +
+      '<p class="tpl-learn"><span>Learn more:</span>' + learn + "</p></div></details>" +
+      '<details><summary><span><b>Guide</b> Thread count</span></summary><div class="tpl-guide__in">' +
       "<p>Every set is woven to the same standard, so a higher count isn’t a better sheet, just a different one. " +
       "Lower counts (300–400) sleep light, crisp and breathable. Higher counts (800–1200) are denser " +
       "and sleep cozy and warm, like a hotel bed.</p>" +
       "<p><b>Sleep warm?</b> Start light. <b>Love a cozy bed?</b> Go higher. <b>Unsure?</b> 600–800 sits in the middle.</p>" +
-      "</div></details>";
+      "</div></details></div>";
   }
 
   /* ---------------- how to choose (B: below the grid) ----------------- */
