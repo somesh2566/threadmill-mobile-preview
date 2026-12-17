@@ -66,7 +66,7 @@
   // m: soft, cool, silky out of 5. Supima, Egyptian, cotton sateen and organic
   // percale are the About page's guide (user OK'd 11 Dec); bamboo's is ours.
   var FIBRES = [
-    { k: "supima", m: [5, 2, 5], name: "Supima Cotton", feel: "Velvety & heavyweight",
+    { k: "supima", m: [5, 2, 5], name: "Supima Cotton", feel: "Velvety & Refined",
       line: "Rare American cotton with extra-long fibres: the softest and strongest we make.",
       best: "A hotel-heavy bed that lasts for years",
       img: "fabric-1-supima-cotton-with-logo_d128737a-a65e-4d80-9253-72b89ffdbaaf.png", learn: "/pages/supima" },
@@ -99,15 +99,16 @@
   // and 400 each cover two sets, so those three are ours, to confirm.
   // w: weight out of 5, light to heavy.
   var TC_INFO = {
-    300:  { w: 1, weight: "Lightweight", feel: "Crisp & Airy" },
-    400:  { w: 2, weight: "Lightweight", feel: "Silky & Buttery" },
-    600:  { w: 3, weight: "Midweight",   feel: "Soft & Relaxed" },
-    656:  { w: 3, weight: "Midweight",   feel: "Smooth & Silky" },
-    800:  { w: 4, weight: "Midweight",   feel: "Smooth & Plush" },
-    1000: { w: 5, weight: "Heavyweight", feel: "Velvety & Dense" },
-    1200: { w: 5, weight: "Heavyweight", feel: "Velvety & Luxurious" }
+    300:  { w: 1, weight: "Sleeps Cool", feel: "Crisp & Airy" },
+    400:  { w: 2, weight: "Sleeps Cool", feel: "Silky & Buttery" },
+    600:  { w: 3, weight: "All-Season",  feel: "Soft & Relaxed" },
+    656:  { w: 3, weight: "All-Season",  feel: "Smooth & Silky" },
+    800:  { w: 4, weight: "All-Season",  feel: "Smooth & Plush" },
+    1000: { w: 5, weight: "Sleeps Warm", feel: "Velvety & Dense" },
+    1200: { w: 5, weight: "Sleeps Warm", feel: "Velvety & Luxurious" }
   };
-  var WEIGHTS = ["", "Lightweight", "Midweight", "Heavyweight"];   // product cards + finder
+  // how each weight sleeps (user 17 Dec: no "heavyweight", say it in sleep terms)
+  var WEIGHTS = ["", "Sleeps cool", "All-season", "Sleeps warm"];   // product cards + finder
   function meter(w) {
     return '<span class="tpl-meter" aria-hidden="true">' + [1, 2, 3].map(function (i) {
       return '<i class="' + (i <= w ? "on" : "") + '"></i>';
@@ -268,7 +269,7 @@
       '<div class="tpl-axis">' +
         '<div class="tpl-axis__txt"><p class="tpl-axis__k"><b>2</b>Thread count</p>' +
         '<p class="tpl-axis__d">Same care at every count. Only the feel changes.</p></div>' +
-        '<p class="tpl-scale2" aria-hidden="true"><span>Lighter · Breathable</span><i></i><span>Heavier · Warmer</span></p>' +
+        '<p class="tpl-scale2" aria-hidden="true"><span>Cool · Breathable</span><i></i><span>Cozy · Warm</span></p>' +
         '<ul class="tmh-row tpl-axis__row tpl-tcrow" role="list">' + tcs + "</ul></div>" +
       "</section>");
     s.addEventListener("click", function (e) {
@@ -404,7 +405,7 @@
       var diff = "";
       if (!one) {
         var lighter = sets[i - 1], heavier = sets[i + 1];
-        diff = heavier && lighter ? "Between " + lighter.tc + " and " + heavier.tc + " TC in weight and drape."
+        diff = heavier && lighter ? "Between " + lighter.tc + " and " + heavier.tc + " TC in warmth and drape."
           : heavier ? "Lighter and more breathable than " + heavier.tc + " TC."
           : "Denser and smoother than " + lighter.tc + " TC.";
       }
@@ -422,8 +423,8 @@
     }).join("");
     return '<h3 class="tpl-q">' + (one ? esc(f.name) + " comes in one weight" : "Which thread count?") + "</h3>" +
       '<p class="tpl-note">Thread count is the number of threads in a square inch of cloth. ' +
-      "Higher counts feel denser and heavier; lower counts feel lighter and more breathable.</p>" +
-      '<div class="tpl-scale" aria-hidden="true"><div class="tpl-scale__ends"><span>Lighter &amp; cooler</span><span>Denser &amp; heavier</span></div>' +
+      "Higher counts sleep cozier and warmer; lower counts sleep cooler and more breathable.</p>" +
+      '<div class="tpl-scale" aria-hidden="true"><div class="tpl-scale__ends"><span>Cool &amp; breathable</span><span>Cozy &amp; warm</span></div>' +
       '<ol class="tpl-scale__line">' + marks + "</ol></div>" +
       '<ul class="tpl-trows" role="list">' + rows + "</ul>";
   }
@@ -560,9 +561,9 @@
       '<p class="tpl-learn"><span>Learn more:</span>' + learn + "</p>" +
       '<p class="tpl-guide__k">Thread count</p>' +
       "<p>Every set is woven to the same standard, so a higher count isn’t a better sheet, just a different one. " +
-      "Lower counts (300–400) sleep light, crisp and breathable. Higher counts (800–1200) feel heavier, " +
-      "denser and warmer, like a hotel bed.</p>" +
-      "<p><b>Sleep warm?</b> Start light. <b>Love a weighty bed?</b> Go higher. <b>Unsure?</b> 600–800 sits in the middle.</p>" +
+      "Lower counts (300–400) sleep light, crisp and breathable. Higher counts (800–1200) are denser " +
+      "and sleep cozy and warm, like a hotel bed.</p>" +
+      "<p><b>Sleep warm?</b> Start light. <b>Love a cozy bed?</b> Go higher. <b>Unsure?</b> 600–800 sits in the middle.</p>" +
       "</div></details>";
   }
 
