@@ -33,6 +33,16 @@
   var SET = m && SETS.filter(function (d) { return d.handle === m[1]; })[0];
   if (!SET) return;                                  // not a sheet set
 
+  // Two designs (25 Dec). A: the editorial page, from Boll & Branch, Lane
+  // Linen and Brooklinen (feel / temperature / weight facts, a code box, a
+  // fact strip, a customer's words, two sheets side by side). B: the first
+  // design (#b). The page picker or the address's ending (#a / #b) picks;
+  // on the store the snippet does (TM_CHOICE.pdp).
+  var OPT = location.hash === "#b" ? "b" : location.hash === "#a" ? "a" : ((window.TM_CHOICE || {}).pdp || "a");
+  window.addEventListener("hashchange", function () {
+    if (/^#[ab]$/.test(location.hash)) location.reload();
+  });
+
   var STORE = "https://threadmillhomelinen.com";
   var LOCAL = window.TM_LOCAL || [];
   var BASE = location.pathname.split("/store/")[0];
@@ -167,7 +177,7 @@
     });
     var si = d.sizes.indexOf(s);
     var v = ci >= 0 && si >= 0 && d.v.filter(function (x) { return x[1] === ci && x[0] === si; })[0];
-    return page("/products/" + d.handle + (v ? "?variant=" + v[2] : ""));
+    return page("/products/" + d.handle + (v ? "?variant=" + v[2] : "")) + (/^#[ab]$/.test(location.hash) ? location.hash : "");
   }
 
   function box() {
@@ -245,9 +255,167 @@
     return h;
   }
 
-  var BOX = el('<div class="tpp" id="tpp"></div>');
+  /* ---------------- option A ----------------------------------------- */
+  // One line on how it feels, from the Sheet Sets page's own feel words.
+  var LEDE = {
+    300: "Crisp and airy, for nights you want to sleep cool.",
+    400: "Silky and buttery, and light enough to sleep cool.",
+    600: "Soft and relaxed, comfortable in every season.",
+    656: "Smooth and silky, comfortable in every season.",
+    800: "Smooth and plush, for every season of the year.",
+    1000: "Velvety and dense, for nights you want to sink in.",
+    1200: "Velvety and luxurious, a cocooning weight for nights you want to sink in."
+  };
+  // Thin square-line icons (no curves, as everywhere in the design).
+  function ico(d) {
+    return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter"><path d="' + d + '"/></svg>';
+  }
+  var ICON = {
+    truck: ico("M2 7h12v9H2zM14 10h4l3 3v3h-7M6 19h1M17 19h1"),
+    ret: ico("M4 9h12v9H4zM8 5 4 9l4 4M12 13h4"),
+    box: ico("M3 7h18v13H3zM3 7l3-3h12l3 3M10 11h4"),
+    weave: ico("M4 4h16v16H4zM4 9h16M4 15h16M9 4v16M15 4v16"),
+    cert: ico("M5 3h14v18l-7-4-7 4zM9 10l2 2 4-4"),
+    pocket: ico("M3 8h18v8H3zM7 8V5M17 8V5M7 16v3M17 16v3"),
+    wash: ico("M4 4h16v16H4zM4 8h16M7 14l2-2 2 2 2-2 2 2 2-2")
+  };
+  function wbar(w) { return '<i class="tpa-wbar" aria-hidden="true"><i style="width:' + (w * 20) + '%"></i></i>'; }
+
+  function boxA() {
+    var v = cur(), c = SET.colours[state.c];
+    var styles = SET.styles;
+    var shown = SET.colours.map(function (x, i) { return [x, i]; })
+      .filter(function (p) { return styles.length < 2 || p[0].style === state.style; });
+    var h = "";
+    if (COUNT) {
+      h += '<a class="tpa-rate" href="#tpp-reviews"><span class="tpa-stars" aria-hidden="true">★★★★★</span>' +
+        "<b>" + RATING + "</b><span>" + COUNT + " reviews</span></a>";
+    }
+    h += '<p class="tpa-price">' + money(v[3]) + "</p>";
+    // the code box (Lane Linen): the code, the price with it, Copy
+    h += '<div class="tpa-code"><span class="tpa-code__t">' + sale(v[3]) + " with code <b>" + PROMO + "</b></span>" +
+      '<button type="button" data-copy>Copy code</button></div>';
+    h += '<p class="tpa-lede">' + LEDE[SET.tc] + "</p>";
+    // the feel, the temperature, the weight (Boll & Branch, Brooklinen)
+    h += '<dl class="tpa-facts"><div><dt>The Feel</dt><dd>' + INFO.feel + "</dd></div>" +
+      "<div><dt>Temperature</dt><dd>" + INFO.sleep + "</dd></div>" +
+      "<div><dt>Weight</dt><dd>" + INFO.weight + wbar(INFO.w) + "</dd></div></dl>";
+    // thread count: our own, no competitor has it in the buy box
+    var groups = [];
+    TCS.forEach(function (t) {
+      var w = TC_INFO[t].sleep, g = groups[groups.length - 1];
+      if (g && g.w === w) g.n++; else groups.push({ w: w, n: 1 });
+    });
+    h += '<div class="tpa-opt" style="--tpp-n:' + TCS.length + '"><p class="tpa-k">Thread Count <b>' + SET.tc + "</b></p>" +
+      '<div class="tpp-tcg" aria-hidden="true">' + groups.map(function (g) {
+        return '<span style="grid-column:span ' + g.n + '">' + g.w + "</span>";
+      }).join("") + "</div>" +
+      '<ul class="tpp-tcs" role="list">' + TCS.map(function (t) {
+        var d = BY_TC[t], on = d === SET;
+        return "<li><a" + (on ? ' class="is-on" aria-current="page"' : "") + ' href="' + esc(link(d)) + '" aria-label="' +
+          t + " thread count, " + TC_INFO[t].sleep + '">' + t + "</a></li>";
+      }).join("") + "</ul></div>";
+    // colour: the store's photos, zoomed into the cloth, as square chips
+    h += '<div class="tpa-opt"><p class="tpa-k">Colour <b>' + esc(c.name) + "</b></p>";
+    if (styles.length > 1) {
+      h += '<div class="tpp-styles" role="tablist">' + styles.map(function (st) {
+        var n = SET.colours.filter(function (x) { return x.style === st; }).length;
+        return '<button type="button" role="tab" data-style="' + esc(st) + '" aria-selected="' + (st === state.style) + '">' +
+          esc(STYLE_LABEL[st] || st) + " <span>" + n + "</span></button>";
+      }).join("") + "</div>";
+    }
+    h += '<ul class="tpa-sw" role="list">' + shown.map(function (p) {
+      var x = p[0], i = p[1], vv = variant(i, state.s);
+      return '<li><button type="button" data-c="' + i + '" aria-pressed="' + (i === state.c) + '"' +
+        (vv && !vv[4] ? ' class="is-out"' : "") + ' title="' + esc(x.name) + '"><img src="' +
+        esc(x.img.replace(/width=\d+/, "width=200")) + '" alt="' + esc(x.name) + '" loading="lazy"></button></li>';
+    }).join("") + "</ul></div>";
+    // size
+    h += '<div class="tpa-opt"><p class="tpa-k">Size <b>' + esc(SET.sizes[state.s]) + "</b></p>" +
+      '<ul class="tpa-sizes" role="list">' + SET.sizes.map(function (sz, i) {
+        var vv = variant(state.c, i);
+        return '<li><button type="button" data-s="' + i + '" aria-pressed="' + (i === state.s) + '"' +
+          (!vv || !vv[4] ? ' class="is-out"' : "") + ">" + esc(sz) + "</button></li>";
+      }).join("") + "</ul>" +
+      (POCKET ? '<p class="tpa-note">Deep pocket: fits mattresses up to ' + POCKET + "\".</p>" : "") + "</div>";
+    // the add-on, one checkbox line (Boll & Branch)
+    var bs = blanketSize(), acs = addonColours();
+    if (state.ac >= acs.length) state.ac = 0;
+    var a = acs[state.ac];
+    if (a) {
+      h += '<div class="tpa-addon"><label><input type="checkbox"' + (state.addon ? " checked" : "") + ">" +
+        "<span>Add the <b>Herringbone Blanket</b>, " + bs + "</span><em>+" + money(a.sizes[bs][1]) + "</em></label>" +
+        (state.addon ? '<span class="tpp-addon__c">' + acs.map(function (x, i) {
+          return '<button type="button" data-ac="' + i + '" aria-pressed="' + (i === state.ac) + '" title="' + x.color +
+            '" style="background:' + x.hex + '"><span class="visually-hidden">' + x.color + "</span></button>";
+        }).join("") + "<span>" + esc(a.color) + "</span></span>" : "") + "</div>";
+    }
+    var out = !v[4];
+    h += '<div class="tpp-buy tpa-buy"><span class="tpp-qty"><button type="button" data-q="-1" aria-label="One fewer">−</button>' +
+      "<b>" + state.qty + '</b><button type="button" data-q="1" aria-label="One more">+</button></span>' +
+      '<button type="button" class="tpp-add"' + (out ? " disabled" : "") + ">" +
+      (out ? "Sold Out" : "Add to Cart · " + money(v[3] * state.qty + (state.addon && a ? a.sizes[bs][1] : 0))) + "</button></div>";
+    h += '<ul class="tpa-trust" role="list"><li>' + ICON.truck + "Free US shipping</li><li>" + ICON.ret +
+      "30-day returns</li><li>" + ICON.box + "Ships in 1–2 days</li></ul>" +
+      '<p class="visually-hidden" role="status" aria-live="polite"></p>';
+    return h;
+  }
+
+  // Why you'll love it: the page's own facts as a quiet strip of four
+  // (Lane Linen's icon trio, Boll & Branch's "Started It All").
+  function whyA() {
+    var f = [[ICON.weave, fibre, SET.weave + " weave · " + SET.tc + " thread count"]];
+    if (/OEKO/i.test(FEATURES)) f.push([ICON.cert, "OEKO-TEX® Certified", "Tested for harmful substances."]);
+    if (POCKET) f.push([ICON.pocket, "Deep Pocket", "Fits mattresses up to " + POCKET + '".']);
+    if (WASH) f.push([ICON.wash, "Softer Every Wash", /pilling/i.test(WASH) ? "Resists pilling and fading." : ""]);
+    return el('<section class="tpa-why" aria-label="Why you will love it"><div class="tpp-wrap">' +
+      '<p class="tpa-eye">Why You’ll Love It</p>' +
+      '<h2 class="tpp-h2">' + INFO.feel + ", Night After Night</h2>" +
+      '<ul class="tpa-why__list" role="list">' + f.map(function (x) {
+        return "<li>" + x[0] + "<b>" + esc(x[1]) + "</b>" + (x[2] ? "<span>" + esc(x[2]) + "</span>" : "") + "</li>";
+      }).join("") + "</ul></div></section>");
+  }
+
+  // A customer's words, large, on an oat panel (Boll & Branch's quote
+  // band, without a photo that might show another fabric). Five-star
+  // reviews only, a whole sentence unchanged; hidden until one is found.
+  function voiceA() {
+    return el('<section class="tpa-voice" aria-label="From our customers" hidden><div class="tpp-wrap">' +
+      '<p class="tpa-eye">From Our Customers</p>' +
+      '<blockquote class="tpa-voice__q"></blockquote>' +
+      '<p class="tpa-voice__by"></p>' +
+      (COUNT ? '<a class="tpa-link" href="#tpp-reviews">Read all ' + COUNT + " reviews</a>" : "") +
+      "</div></section>");
+  }
+
+  // Which is right for you: this set and its neighbour side by side
+  // (Boll & Branch "Signature or Percale", Brooklinen "Compare our sheets").
+  function pickA() {
+    var t = SET.tc >= 1000 ? 800 : SET.tc >= 600 ? 1200 : 800;
+    var d = BY_TC[t];
+    var two = [[SET, "This One"]];
+    if (d && d !== SET) two.push([d, SET.tc >= 1000 ? "Lighter" : SET.tc >= 600 ? "Warmer" : "More Weight"]);
+    return el('<section class="tpa-pick" aria-label="Which is right for you"><div class="tpp-wrap">' +
+      '<h2 class="tpp-h2">Which Is Right for You?</h2>' +
+      '<p class="tpp-sub">Two of our sheets, side by side.</p>' +
+      '<ul class="tpa-pick__list" role="list">' + two.map(function (p) {
+        var x = p[0], i = TC_INFO[x.tc], on = x === SET;
+        return "<li" + (on ? ' class="is-on"' : "") + '><p class="tpa-pick__tag">' + p[1] + "</p>" +
+          '<p class="tpa-pick__n"><b>' + x.tc + "</b> TC</p>" +
+          '<p class="tpa-pick__f">' + esc(on ? fibre : FIBRE[x.fibre]) + " · " + esc(x.weave) + "</p>" +
+          "<dl><div><dt>The Feel</dt><dd>" + i.feel + "</dd></div><div><dt>Temperature</dt><dd>" + i.sleep +
+          "</dd></div><div><dt>Weight</dt><dd>" + i.weight + wbar(i.w) + "</dd></div></dl>" +
+          '<p class="tpa-pick__p">From ' + money(x.from) + "</p>" +
+          (on ? '<span class="tpa-pick__btn is-on">You’re Here</span>'
+              : '<a class="tpa-pick__btn" href="' + esc(link(x)) + '">See ' + x.tc + " TC</a>") + "</li>";
+      }).join("") + "</ul>" +
+      '<a class="tpa-link" href="' + esc(page("/collections/sheets")) + '">Compare all ' + TCS.length + " thread counts</a>" +
+      "</div></section>");
+  }
+
+  var BOX = el('<div class="tpp' + (OPT === "a" ? " tpa" : "") + '" id="tpp"></div>');
   function draw() {
-    BOX.innerHTML = box();
+    BOX.innerHTML = OPT === "a" ? boxA() : box();
     fillQuote();
     sticky();
     var v = cur();
@@ -321,6 +489,12 @@
     return best && best.score > 1 ? best : null;
   }
   function fillQuote() {
+    var vo = document.querySelector(".tpa-voice");
+    if (vo && QUOTE) {
+      vo.querySelector(".tpa-voice__q").textContent = "“" + QUOTE.s + "”";
+      vo.querySelector(".tpa-voice__by").textContent = (QUOTE.name ? QUOTE.name.charAt(0).toUpperCase() + QUOTE.name.slice(1) + " · " : "") + "★★★★★";
+      vo.hidden = false;
+    }
     var p = BOX.querySelector(".tpp-quote");
     if (!p || !QUOTE) return;
     p.innerHTML = "“" + esc(QUOTE.s) + "”" + (QUOTE.name ? " <span>" + esc(QUOTE.name.charAt(0).toUpperCase() + QUOTE.name.slice(1)) + "</span>" : "");
@@ -330,6 +504,15 @@
     QUOTE = pickQuote();
     if (QUOTE) fillQuote();
     else if (n > 0) setTimeout(function () { waitQuote(n - 1); }, 500);
+  }
+
+  function copyCode(btn) {
+    var ok = function () { btn.textContent = "Copied ✓"; setTimeout(function () { btn.textContent = "Copy code"; }, 2000); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(PROMO).then(ok, ok);
+    else {
+      var ta = document.createElement("textarea"); ta.value = PROMO; ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); ok();
+    }
   }
 
   /* ---------------- cart ----------------------------------------- */
@@ -392,6 +575,8 @@
       draw();
     } else if (t.classList.contains("tpp-add")) {
       addToCart(t);
+    } else if (t.hasAttribute("data-copy")) {
+      copyCode(t);
     }
   });
 
@@ -490,9 +675,18 @@
     // ‹ Sheet Sets, instead of category pills
     var grid = document.querySelector(".product-grid");
     if (grid) grid.parentNode.insertBefore(el('<a class="tpp-back" href="' + esc(page("/collections/sheets")) + '">‹ Sheet Sets</a>'), grid);
-    // compare, after the details
+    // A: the fibre above the title; then, after the details, why, a
+    // customer's words and two sheets side by side. B: compare all seven.
     var main = content.closest('[id^="shopify-section-"]');
-    if (main) main.insertAdjacentElement("afterend", compare());
+    if (OPT === "a") {
+      if (title) title.insertAdjacentElement("beforebegin", el('<p class="tpa-eye tpa-eye--t">' + esc(fibre) + " · " + esc(SET.weave) + "</p>"));
+      if (main) {
+        var pk = pickA(), vo = voiceA(), wy = whyA();
+        main.insertAdjacentElement("afterend", pk);
+        main.insertAdjacentElement("afterend", vo);
+        main.insertAdjacentElement("afterend", wy);
+      }
+    } else if (main) main.insertAdjacentElement("afterend", compare());
     // Made To Match: matching pieces only, not this set again
     var mine = document.querySelector(".meet-our-sheets-featured__card--highlight");
     if (mine) mine.classList.add("tpp-gone");
@@ -505,10 +699,11 @@
       rvSec.insertBefore(a, rvSec.firstChild);
       rvSec.insertAdjacentElement("afterend", faq());
     } else if (main) {
-      document.querySelector(".tpp-compare").insertAdjacentElement("afterend", faq());
+      var lastSec = document.querySelector(".tpp-compare, .tpa-pick");
+      if (lastSec) lastSec.insertAdjacentElement("afterend", faq());
     }
     document.body.appendChild(STICKY);
-    document.documentElement.classList.add("tpp-on");
+    document.documentElement.classList.add("tpp-on", "tpp-" + OPT);
     draw();
     waitQuote(16);
     addEventListener("scroll", placeSticky, { passive: true });

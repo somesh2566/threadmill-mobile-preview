@@ -318,6 +318,12 @@ def main():
             # two options (25 Dec): A pentagon chart + sustainability tiles, B circle + list (#b)
             picker.append({"label": "About us · A: pentagon, eco tiles", "url": url})
             picker.append({"label": "About us · B: circle, eco list", "url": url + "#b"})
+        elif lab and lab.startswith("Product:") and "sheets" in lab:
+            # two product page designs (25 Dec): A editorial (Boll & Branch /
+            # Lane Linen style), B the first, compact design (#b)
+            short = lab[len("Product: "):].replace(" sheets", "")
+            picker.append({"label": "Product · " + short + " · A: editorial", "url": url})
+            picker.append({"label": "Product · " + short + " · B: compact", "url": url + "#b"})
         else:
             picker.append({"label": lab, "url": url})
     open(os.path.join(OUT, "pages.js"), "w", encoding="utf-8").write(

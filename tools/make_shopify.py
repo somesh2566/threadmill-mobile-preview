@@ -129,9 +129,10 @@ SNIPPET = r"""{%- comment -%}
   /* The two open choices. Change a word, save, done.
      about: "a" = five-sided chart + sustainability tiles,  "b" = round chart + sustainability list
      bars:  "line" = thin line bars,  "squares" = small square bars (Sheet Sets page)
+     pdp:   "a" = editorial sheet set page,  "b" = compact sheet set page
      season: "newyear" = the New Year Sale,  "holiday" = the holiday sale
      code:   the discount code every page shows (create it in Shopify > Discounts) */
-  window.TM_CHOICE = { about: "a", bars: "line", season: "newyear", code: "NEWYEAR20" };
+  window.TM_CHOICE = { about: "a", bars: "line", pdp: "a", season: "newyear", code: "NEWYEAR20" };
   window.TM_SEASON = window.TM_CHOICE.season;
   window.TM_PROMO = window.TM_CHOICE.code;
   window.TM_BEFORE = /[?&]v=before\b/.test(location.search);
@@ -301,10 +302,10 @@ IF SOMETHING LOOKS WRONG
 
 OPTIONAL
  - Design choices: the top of the threadmill-design snippet has this line:
-       window.TM_CHOICE = { about: "a", bars: "line", season: "newyear", code: "NEWYEAR20" };
+       window.TM_CHOICE = { about: "a", bars: "line", pdp: "a", season: "newyear", code: "NEWYEAR20" };
    about:  "a" = five-sided chart and tiles   |  "b" = round chart and list
    bars:   "line" = thin lines                |  "squares" = small squares
-   The full line also has:  season: "newyear", code: "NEWYEAR20"
+   pdp:    "a" = editorial product page       |  "b" = compact product page
    season: "newyear" = New Year Sale          |  "holiday" = holiday sale
    code:   the code every page shows. Use HOLIDAY20 with "holiday".
    Change the word inside the quotes and click Save.

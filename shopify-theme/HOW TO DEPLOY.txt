@@ -100,10 +100,10 @@ IF SOMETHING LOOKS WRONG
 
 OPTIONAL
  - Design choices: the top of the threadmill-design snippet has this line:
-       window.TM_CHOICE = { about: "a", bars: "line", season: "newyear", code: "NEWYEAR20" };
+       window.TM_CHOICE = { about: "a", bars: "line", pdp: "a", season: "newyear", code: "NEWYEAR20" };
    about:  "a" = five-sided chart and tiles   |  "b" = round chart and list
    bars:   "line" = thin lines                |  "squares" = small squares
-   The full line also has:  season: "newyear", code: "NEWYEAR20"
+   pdp:    "a" = editorial product page       |  "b" = compact product page
    season: "newyear" = New Year Sale          |  "holiday" = holiday sale
    code:   the code every page shows. Use HOLIDAY20 with "holiday".
    Change the word inside the quotes and click Save.
