@@ -54,7 +54,7 @@
 
   var STORE = location.origin;          // the store or its theme preview
   var LOCAL = window.TM_LOCAL || [];
-  var PROMO = "HOLIDAY20", PROMO_OFF = 0.2;   // 20% sitewide with the code
+  var PROMO = window.TM_PROMO || "HOLIDAY20", PROMO_OFF = 0.2;   // 20% sitewide with the code (the season's)
 
   /* ---------------- helpers ---------------------------------------- */
   function link(path) {               // this page is store/collections/sheets/

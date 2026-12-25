@@ -26,6 +26,11 @@
 (function () {
   "use strict";
   if (/[?&]v=before/.test(location.search)) return;
+  // The page picker switches the season by the address's ending
+  // (#newyear / #holiday); a new ending alone doesn't reload the page.
+  window.addEventListener("hashchange", function () {
+    if (/^#(newyear|holiday)$/.test(location.hash)) location.reload();
+  });
   // Desktop (750px and up) builds the same sections; a few phone-only
   // fixes (slider widths, the one-review slider) are skipped there.
   var DESK = !matchMedia("(max-width: 749px)").matches;
@@ -150,7 +155,13 @@
   /* ---------------- 3. sale band ------------------------------------ */
   // Gift box: square lines and a two-triangle bow (no curves, per the brand).
   var GIFT_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8 8.5 4.5 7 7.5zM12 8l3.5-3.5L17 7.5z"/></svg>';
-  var PROMO = "HOLIDAY20";             // the code in the store's announcement bar
+  // The season (25 Dec): "newyear" = the New Year Sale option (user: from
+  // 26 Dec). The mockup's head script sets it from the page picker; on the
+  // store the snippet does (TM_CHOICE.season). Every page uses one code.
+  var NY = window.TM_SEASON === "newyear";
+  var PROMO = window.TM_PROMO || "HOLIDAY20";
+  // A spark of four short straight rays (no curves), for the New Year chip.
+  var SPARK_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>';
 
   // Sale band (8 Dec): the same dark brown as the announcement bar. Three
   // real offers side by side (20% sitewide, up to 25% on bundles, free US
@@ -158,7 +169,7 @@
   // a Copy button and a Shop now button. No "limited time" line.
   function saleBand() {
     var band = el(
-      '<section class="tmh-band" aria-label="Holiday sale">' +
+      '<section class="tmh-band" aria-label="' + (NY ? "New Year sale" : "Holiday sale") + '">' +
       '<ul class="tmh-band__offers" role="list">' +
         // 20% needs the code (store: "20% off sitewide, use code HOLIDAY20
         // at check out"), so the cell says so and the fine print repeats it.
@@ -205,6 +216,76 @@
     return Promise.resolve(legacy());
   }
 
+  /* ---------------- New Year (25 Dec) ------------------------------
+     From the competitor research: their January sales are calm, one
+     named event and one offer, with "fresh start" and "comfort" stories
+     (Boll & Branch's Winter Event, Brooklinen's Comfort Sale); none uses
+     confetti. Ours: "The New Year Sale", 20% off with NEWYEAR20, no end
+     date (user 25 Dec), a sunlit bed in the hero, and "Rest Is the
+     Resolution": the year's one promise, shopped by how you sleep. */
+  var NY_PHOTO = "../assets/about/life-sunbed.jpg";   // the store's own sunlit bed
+  var NY_BAR = "The New Year Sale | 20% off sitewide with code " + PROMO;
+
+  // Every page: the announcement bar tells the same sale.
+  function seasonBar() {
+    if (!NY) return;
+    [].forEach.call(document.querySelectorAll(".announcement-bar p"), function (p) {
+      if (/HOLIDAY|sale/i.test(p.textContent)) p.textContent = NY_BAR;
+    });
+  }
+
+  // The theme's own hero, kept (its sizes and overlay), with the New
+  // Year photo and words. The button goes to the sheets.
+  function nyHero(hero) {
+    var im = hero.querySelector("img");
+    if (im) {
+      im.removeAttribute("srcset"); im.removeAttribute("sizes");
+      im.src = NY_PHOTO;
+      im.alt = "A freshly made white bed in morning sunlight";
+      im.style.objectPosition = DESK ? "50% 62%" : "38% 70%";
+    }
+    var set = function (q, t) { var n = hero.querySelector(q); if (n) n.textContent = t; };
+    set(".holiday-hero-badge", "20% off with code " + PROMO);
+    set(".hero__subheading", "Start the year softer.");
+    set(".hero__heading-line", "New Year, New Sheets");
+    var b = hero.querySelector("a.button");
+    if (b) { b.textContent = "Shop Sheets"; b.href = link("/collections/sheets"); }
+    hero.classList.add("tmh-ny-hero");
+  }
+
+  // Rest Is the Resolution: the three ways to sleep, as on the Sheet Sets
+  // page (sleep word, feel, weight), each with its thread counts as
+  // squares that open that set. Feel words and weights are the sheets
+  // page's own (TC_INFO); never "Heavyweight".
+  var REST = [
+    { w: "Sleeps cool", f: "Crisp, silky, breathable", wt: "Lightweight", n: 1,
+      tc: [[300, "/products/threadmill-100-cotton-sheets-for-king-size-bed-300-thread-count-king-bed-sheets-set-with-16-deep-pocket-sateen-weave-4-piece-bedding-set-with-cooling-effect-white"],
+           [400, PEGY]] },
+    { w: "All-season", f: "Soft, smooth, plush", wt: "Midweight", n: 2,
+      tc: [[600, "/products/threadmill-600-thread-count-sheets"],
+           [656, "/products/threadmill-american-supima-king-size-sheets-set-656-thread-count-4-piece-luxury-bed-sheets-for-king-size-mattress-5-star-hotel-quality-sheets-with-elasticized-extra-deep-pocket-white-sheets"],
+           [800, P800]] },
+    { w: "Sleeps warm", f: "Velvety, dense, cocooning", wt: "Cocooning", n: 3,
+      tc: [[1000, P1000], [1200, P1200]] }
+  ];
+  function resolution() {
+    var rows = REST.map(function (r) {
+      return '<li class="tmh-rest__row"><div class="tmh-rest__txt"><b class="tmh-rest__w">' + r.w + "</b>" +
+        '<span class="tmh-rest__f">' + r.f + "</span>" +
+        '<span class="tmh-rest__wt"><span>' + r.wt + '</span><i style="--n:' + r.n + '"></i></span></div>' +
+        '<ul class="tmh-rest__tcs" role="list">' + r.tc.map(function (t) {
+          return '<li><a href="' + link(t[1]) + '" aria-label="' + t[0] + " thread count, " + r.w + '">' + t[0] + "</a></li>";
+        }).join("") + "</ul></li>";
+    }).join("");
+    return el(
+      '<section class="tmh tmh-rest">' +
+      '<p class="tmh-rest__eye">The New Year Sale</p>' +
+      head("Rest Is the Resolution", "The one promise worth keeping. Start with how you sleep.") +
+      '<ul class="tmh-rest__list" role="list">' + rows + "</ul>" +
+      '<div class="tmh-foot"><a class="tmh-btn" href="' + link("/collections/sheets") + '">Shop all sheet sets</a></div>' +
+      "</section>");
+  }
+
   /* ---------------- 4. bundles row --------------------------------- */
   function bundles() {
     var cards = BUNDLES.map(function (b) {
@@ -218,7 +299,7 @@
     }).join("");
     return el(
       '<section class="tmh tmh-bundles">' +
-      head("Limited-Time Bundles", "Sheets plus a blanket or coverlet, for less than buying them apart.") +
+      head(NY ? "New Year Bundles" : "Limited-Time Bundles", "Sheets plus a blanket or coverlet, for less than buying them apart.") +
       '<ul class="tmh-row" role="list">' + cards + "</ul>" +
       '<div class="tmh-foot"><a class="tmh-btn" href="' + link("/pages/bundles") + '">Shop all bundles</a></div>' +
       "</section>");
@@ -246,10 +327,10 @@
         // a gift-box icon instead of a colour dot (it is not a colour),
         // and a shorter label so all eight fit one line
         var dot = t.querySelector(".holiday-colors__dot");
-        var gift = el(GIFT_ICON); gift.setAttribute("class", "tmh-sw-gift");
+        var gift = el(NY ? SPARK_ICON : GIFT_ICON); gift.setAttribute("class", "tmh-sw-gift");
         if (dot) dot.parentNode.replaceChild(gift, dot); else t.insertBefore(gift, t.firstChild);
         [].forEach.call(t.childNodes, function (n) {
-          if (n.nodeType === 3 && n.textContent.trim()) n.textContent = "Holiday";
+          if (n.nodeType === 3 && n.textContent.trim()) n.textContent = NY ? "New Year" : "Holiday";
         });
       } else {
         t.classList.add("tmh-sw");
@@ -260,7 +341,7 @@
     bar.parentNode.insertBefore(cap, bar.nextSibling);
     var update = function () {
       var on = bar.querySelector('[role="tab"][aria-selected="true"]') || tabs[0];
-      cap.innerHTML = on === tabs[0] ? "<b>Holiday Picks</b>" : "Colour: <b>" + esc(on.getAttribute("aria-label")) + "</b>";
+      cap.innerHTML = on === tabs[0] ? (NY ? "<b>New Year Picks</b>" : "<b>Holiday Picks</b>") : "Colour: <b>" + esc(on.getAttribute("aria-label")) + "</b>";
     };
     bar.addEventListener("click", function () { setTimeout(update, 0); });
     bar.addEventListener("keyup", function () { setTimeout(update, 0); });
@@ -921,6 +1002,7 @@
   }
 
   function run() {
+    seasonBar();
     menuAbout();
     navAbout();
     if (!DESK) fitSlidersSoon();
@@ -931,7 +1013,8 @@
     var bestsellers = sec("featured_products_4eL4yE");
     var colours = sec("holiday_shop_by_color_mjha39");
 
-    var order = [hero, saleBand(), bundles(), categories, bestsellers,
+    if (NY) nyHero(hero);
+    var order = [hero, saleBand(), NY ? resolution() : null, bundles(), categories, bestsellers,
       fabricColour(colours), jacquard(), blankets()];
     // A fixed marker after the hero: the section that follows the hero is
     // itself one of the sections being moved, so it can't be the anchor.

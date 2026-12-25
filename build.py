@@ -177,6 +177,12 @@ def head_block(me):
         f'<link id="tm-about-css" rel="stylesheet" href="{about_css}">\n'
         + (f'<link id="tm-plp-css" rel="stylesheet" href="{plp_css}">\n' if plp else '')
         + (f'<link id="tm-pdp-css" rel="stylesheet" href="{pdp_css}">\n' if pdp else '') +
+        '<script>/* season (25 Dec): #newyear on any page = the New Year Sale option,\n'
+        '   #holiday = back to the holiday one. Kept for the visit (sessionStorage), so\n'
+        '   every page then shows the same sale and code. The store sets it in the snippet. */\n'
+        '(function(){var k="tmSeason",s=null;try{if(location.hash==="#newyear")sessionStorage.setItem(k,"newyear");\n'
+        'if(location.hash==="#holiday")sessionStorage.removeItem(k);s=sessionStorage.getItem(k);}catch(e){}\n'
+        'window.TM_SEASON=s||"holiday";window.TM_PROMO=s==="newyear"?"NEWYEAR20":"HOLIDAY20";})();</script>\n'
         '<script>/* preview: ?v=before = live design (new CSS off); ?v=pro = the\n'
         '   "Improved" version. Either one is carried along on links to other\n'
         '   mockup pages, so browsing stays in the same version. */\n'
@@ -297,7 +303,11 @@ def main():
         if not lab or p not in MIRRORED:
             continue
         url = rel("index.html", out_file(p))
-        if p == "/collections/sheets":
+        if p == "/":
+            # the season (25 Dec): today's holiday homepage, or the New Year Sale
+            picker.append({"label": "Homepage · Holiday sale", "url": url + "#holiday"})
+            picker.append({"label": "Homepage · New Year sale", "url": url + "#newyear"})
+        elif p == "/collections/sheets":
             # two designs of the sheets page to compare (13 Dec): A is
             # Claude's, B the user's step-by-step finder (#finder)
             # A's feel bars in two styles (25 Dec): thin lines, or small squares (#squares)

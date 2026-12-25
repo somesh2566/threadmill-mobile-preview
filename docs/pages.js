@@ -1,7 +1,11 @@
 window.TM_PAGES = [
  {
-  "label": "Homepage",
-  "url": "store/"
+  "label": "Homepage \u00b7 Holiday sale",
+  "url": "store/#holiday"
+ },
+ {
+  "label": "Homepage \u00b7 New Year sale",
+  "url": "store/#newyear"
  },
  {
   "label": "Sheets \u00b7 A: shop by feel (line bars)",

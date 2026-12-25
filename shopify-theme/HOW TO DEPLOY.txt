@@ -1,85 +1,128 @@
-THREADMILL: PUT THE NEW DESIGN ON YOUR SHOPIFY STORE
-=====================================================
-
-What is in this folder
-  assets/    11 code files + 19 photos, all for the theme's Assets folder
-  snippets/  threadmill-design.liquid (switches the design on)
-
-Time: about 20 minutes. The live store stays untouched until the last step,
-and the old theme stays in your library as a one-click way back.
+THREADMILL: HOW TO PUT THE NEW DESIGN ON YOUR SHOPIFY STORE
+===========================================================
+Time: about 30 minutes, on a computer (not a phone).
+Your live store does not change until Step 9, and you can undo it in one click.
 
 
-1. MAKE A COPY OF THE LIVE THEME
-   Shopify admin > Online Store > Themes
-   Current theme (festive_dev) > "..." > Duplicate
-   A "Copy of festive_dev" appears under Theme library. Work only on the copy.
-
-2. OPEN THE COPY'S CODE
-   Copy of festive_dev > "..." > Edit code
-
-3. UPLOAD THE FILES
-   Left panel > Assets folder > "Add a new asset" (the + / upload icon)
-   > Upload file > pick a file from this package's assets folder > Upload.
-   Repeat for every file in assets (30 files). Keep the names exactly as they are.
-
-4. ADD THE SNIPPET
-   Left panel > Snippets > "Add a new snippet" > name it:  threadmill-design
-   Open snippets/threadmill-design.liquid from this package in Notepad,
-   copy everything, paste it in, Save.
-
-5. SWITCH IT ON
-   Left panel > Layout > theme.liquid
-   Ctrl+F, search for:  </head>
-   On a new line just above it, paste:
-       {% render 'threadmill-design' %}
-   Save.
-
-6. PREVIEW (nothing is live yet)
-   Top of the code editor > Preview  (or Themes > copy > "..." > Preview)
-   Check on a phone and on a computer:
-     Home, Sheets > Sheet Sets, About Us, a sheet set (800 TC, 1200 TC),
-     another product page, add to cart.
-   For your phone: Themes > copy > "..." > Preview > "Share preview" gives a link.
-   To compare with today's look, add ?v=before to the page address.
-
-7. PUBLISH
-   Themes > Copy of festive_dev > Publish.
-   Anything wrong later: Theme library > festive_dev > Publish brings the old one back.
+BEFORE YOU START
+ - Unzip this package: right-click the zip > Extract All > Extract.
+   Use the unzipped folder in every step below.
+ - Do all the steps in one sitting. Changes made to the live theme after
+   Step 2 are not carried into the copy.
 
 
-YOUR TWO OPEN CHOICES (in the snippet, top lines)
-   window.TM_CHOICE = { about: "a", bars: "line" };
-   about:  "a" five-sided chart + sustainability tiles   |  "b" round chart + list
-   bars:   "line" thin lines                              |  "squares" small squares
-   Change the word, Save. Live in seconds.
+STEP 1 - OPEN YOUR THEMES
+ 1. Go to admin.shopify.com and log in.
+ 2. Left menu > Online Store > Themes.
 
-THE RESEARCH DESK PHOTO (when you have it)
-   Assets > Add a new asset > upload it named exactly:  tm-about-research-desk.jpg
-   Until then the mill photo shows in its place.
+STEP 2 - MAKE A COPY (your safety net)
+ 1. Next to your current theme, click "..." > Duplicate.
+ 2. Wait a few seconds. "Copy of festive_dev" appears under Theme library.
+ 3. Work ONLY on this copy from now on.
+ Note: your live theme is linked to GitHub. The copy is not, and that is fine.
+
+STEP 3 - OPEN THE COPY'S CODE
+ 1. On "Copy of festive_dev", click "..." > Edit code.
+ 2. A code editor opens with folders on the left: layout, sections, snippets,
+    assets and others.
+
+STEP 4 - UPLOAD THE 31 FILES
+ 1. On the left, find the "assets" folder.
+ 2. Hover over it and click the upload option ("Upload files" or
+    "Add a new asset" > Upload file).
+ 3. Open the package's "assets" folder, press Ctrl+A to select all 31 files,
+    and click Open. If it takes only one file at a time, repeat for each file.
+    You can also drag the files onto the assets folder.
+ 4. Check that all 31 are there, with the names exactly as in the package.
+    No "(1)" or "copy" added to a name.
+
+STEP 5 - ADD THE SNIPPET
+ 1. On the left, hover over the "snippets" folder > "Add a new file"
+    (or "Add a new snippet").
+ 2. Name it:  threadmill-design.liquid
+    (if the box already shows .liquid, type only: threadmill-design)
+ 3. On your computer, open snippets	hreadmill-design.liquid from the package:
+    right-click > Open with > Notepad.
+ 4. In Notepad, press Ctrl+A, then Ctrl+C.
+ 5. In Shopify, click inside the new empty file, press Ctrl+V, and click Save.
+
+STEP 6 - SWITCH IT ON
+ 1. On the left, open layout > theme.liquid.
+ 2. Click inside the code and press Ctrl+F. Search for:  </head>
+ 3. Click just before </head>, press Enter, and press the Up arrow once.
+ 4. Paste this line on the new empty line:
+        {% render 'threadmill-design' %}
+ 5. Click Save. Change nothing else in this file.
+
+STEP 7 - CREATE THE NEWYEAR20 CODE (the design shows it, so it must work)
+ 1. Shopify admin > Discounts > Create discount > "Amount off order".
+ 2. Method: Discount code. Code:  NEWYEAR20
+ 3. Value: Percentage, 20.
+ 4. Minimum purchase: none. Customer eligibility: all customers.
+ 5. Active dates: start today. Leave "Set end date" off.
+ 6. Save. Then end HOLIDAY20 (Discounts > HOLIDAY20 > set an end date),
+    if the holiday sale is over.
+
+STEP 8 - PREVIEW AND CHECK (still not live)
+ 1. Click "Preview" at the top of the code editor. Your store opens with
+    the new design. Only you can see it.
+ 2. Check these pages:
+      [ ] Home
+      [ ] Sheets > Sheet Sets
+      [ ] About Us
+      [ ] One sheet set: 800 TC and 1200 TC
+      [ ] One other product, for example a blanket (it should look as before)
+      [ ] The bar at the top says "The New Year Sale ... NEWYEAR20"
+      [ ] Add a sheet set to the cart, open the cart, then remove it again
+ 3. On your phone: Themes > Copy of festive_dev > "..." > Preview >
+    "Share preview". Open that link on your phone and check the same pages.
+ 4. To compare with today's look, add  &v=before  to the end of the page
+    address and press Enter.
+
+STEP 9 - GO LIVE
+ 1. Online Store > Themes > on "Copy of festive_dev" click "..." > Publish
+    (or the Publish button) > confirm.
+ 2. Open your store on your phone and on a computer to check it once more.
+
+
+IF YOU NEED TO UNDO
+ Online Store > Themes > Theme library > festive_dev > "..." > Publish.
+ The old design is back in seconds.
+
+
+IF SOMETHING LOOKS WRONG
+ - Nothing changed at all: in theme.liquid, check that the line from Step 6
+   is there, spelled exactly, and saved. Check the snippet's name too.
+ - Some parts are missing or look broken: a file in Step 4 is missing or
+   has a changed name. Upload it again.
+ - It still shows the old version: refresh the page with Ctrl+F5.
+
+
+OPTIONAL
+ - Design choices: the top of the threadmill-design snippet has this line:
+       window.TM_CHOICE = { about: "a", bars: "line", season: "newyear", code: "NEWYEAR20" };
+   about:  "a" = five-sided chart and tiles   |  "b" = round chart and list
+   bars:   "line" = thin lines                |  "squares" = small squares
+   The full line also has:  season: "newyear", code: "NEWYEAR20"
+   season: "newyear" = New Year Sale          |  "holiday" = holiday sale
+   code:   the code every page shows. Use HOLIDAY20 with "holiday".
+   Change the word inside the quotes and click Save.
+ - Research desk photo (when you have it): in Step 4's assets folder, upload
+   it named exactly:  tm-about-research-desk.jpg
+   Until then, the mill photo shows in its place.
+
+
+CONFIRM BEFORE GOING LIVE (these are on the new pages)
+ - "2 Million+ happy customers", "30+ years", the founder's note.
+ - "Lower carbon emissions" and "water reused in our finishing".
+ - Product page add-on: King and California King sheets suggest a King
+   blanket, Full and Queen a Queen, Twin and Twin XL a Twin.
 
 
 GOOD TO KNOW
- - Sheet Sets page: prices and stock come live from your store. It shows the
-   nine sets it was designed with. A brand-new set needs one update to the
-   data file (threadmill-plp-data.js). Ask Claude to regenerate it.
- - Sheet set product pages: the new buy box, Compare Our Sheets and the
-   questions show on every set in your Sheets collection. Prices, stock and
-   the blanket add-on come live from your store. Other products (blankets,
-   coverlets, pillows) keep the theme's own page.
- - Product page add-on: the Herringbone Blanket in its four colours. King and
-   California King sheets suggest a King blanket, Full and Queen a Queen,
-   Twin and Twin XL a Twin. Check that this is how you want it.
- - The review line under the stars is picked from your 5-star Judge.me
-   reviews on that page.
- - Homepage: the design works on top of the sections your homepage has today.
-   If you delete or rebuild one of those sections in the theme editor, that
-   part goes back to the theme's own look.
- - The newsletter pop-up is off in this design (as in the mockup).
- - "Add to cart" in the new sections really adds to the cart. The cart icon
-   may only show the new count on the next page.
- - Changes made to the live theme after you duplicate it are not in the copy.
-   Duplicate just before you start.
- - Before publishing, confirm these words are right for your brand:
-   2 Million+ happy customers, lower carbon emissions, water reused in our
-   finishing, 30+ years, and the founder's note.
- - Built for your current theme (Release 1.1.0) as of December 2026.
+ - Prices and stock on Sheet Sets and on sheet set product pages come live
+   from your store.
+ - A brand-new sheet set needs one data update. Ask Claude.
+ - If you later delete or rebuild a homepage section, that part goes back to
+   the theme's own look.
+ - Built for your current theme (Release 1.1.0), December 2026.

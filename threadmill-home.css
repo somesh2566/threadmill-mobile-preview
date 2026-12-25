@@ -1107,3 +1107,29 @@
   .tmh-qv__sz:not(:disabled):hover { border-color: var(--tmh-ink); }
   .tmh-qv__add:hover { background: rgb(var(--tmh-sale)); }
 }
+
+/* ===== 25 Dec: the New Year option (#newyear / TM_CHOICE.season).
+   "Rest Is the Resolution": three ways to sleep, hairlines between them,
+   the thread counts as square links. No confetti, no new colours. ===== */
+@media screen {
+  .tmh-rest__eye { margin: 0 0 8px; padding: 0 var(--tmh-gut); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tmh-muted); }
+  .tmh-rest__list { margin: 18px var(--tmh-gut) 0 !important; padding: 0 !important; list-style: none; border-top: 1px solid var(--tmh-hair); }
+  .tmh-rest__row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--tmh-hair); }
+  .tmh-rest__txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .tmh-rest__w { font-family: var(--tm-heading-font, Georgia, serif); font-weight: 400; font-size: 23px; line-height: 1.1; color: var(--tmh-ink); }
+  .tmh-rest__f { font-size: 13.5px; line-height: 1.35; color: var(--tmh-muted); }
+  .tmh-rest__wt { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tmh-ink); }
+  .tmh-rest__wt i { position: relative; display: block; width: 60px; height: 2px; background: var(--tmh-hair); }
+  .tmh-rest__wt i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--n) * 33.34%); background: rgb(140, 104, 70); }
+  .tmh-rest__tcs { display: flex; gap: 4px; margin: 0 !important; padding: 0 !important; list-style: none; }
+  .tmh-rest__tcs a { display: flex; align-items: center; justify-content: center; width: 52px; height: 44px; font-family: var(--tm-heading-font, Georgia, serif); font-size: 16px; text-decoration: none; color: var(--tmh-ink); border: 1px solid var(--tmh-hair); }
+  .tmh-rest__tcs a:hover, .tmh-rest__tcs a:focus-visible { border-color: var(--tmh-ink); }
+}
+@media screen and (min-width: 750px) {
+  .tmh-rest__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin-top: 28px !important; border-top: 0; }
+  .tmh-rest__row { grid-template-columns: 1fr; align-items: start; gap: 18px; padding: 24px 0 0; border-top: 1px solid var(--tmh-hair); border-bottom: 0; }
+  .tmh-rest__w { font-size: 30px; }
+  .tmh-rest__f { font-size: 15px; }
+  .tmh-rest__wt i { width: 80px; }
+  .tmh-rest__tcs a { width: 64px; height: 48px; font-size: 18px; }
+}

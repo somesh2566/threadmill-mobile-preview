@@ -63,7 +63,8 @@
     });
   }
   function money(n) { return "$" + n.toFixed(2); }
-  function sale(n) { return money(Math.round(n * 80) / 100); }        // HOLIDAY20: 20% off
+  function sale(n) { return money(Math.round(n * 80) / 100); }        // the code: 20% off
+  var PROMO = window.TM_PROMO || "HOLIDAY20";                        // the season's code
   function el(html) {
     var t = document.createElement("template");
     t.innerHTML = html.trim();
@@ -205,7 +206,7 @@
         "<b>" + RATING + "</b> · " + COUNT + " reviews</a>" +
         '<p class="tpp-quote" hidden></p>';
     }
-    h += '<p class="tpp-price"><b>' + money(v[3]) + "</b><span>" + sale(v[3]) + " with HOLIDAY20</span></p>";
+    h += '<p class="tpp-price"><b>' + money(v[3]) + "</b><span>" + sale(v[3]) + " with " + PROMO + "</span></p>";
     // what you get, always visible
     h += '<div class="tpp-get">' +
       '<p class="tpp-get__top"><span class="tpp-get__feel">' + INFO.feel + "</span><b>" + INFO.sleep + "</b></p>" +
@@ -427,7 +428,7 @@
       '<img src="' + esc(c.img.replace(/width=\d+/, "width=160")) + '" alt="">' +
       '<span class="tpp-sticky__t"><b>' + esc(SET.tc + " TC " + FIBRE[SET.fibre] + " Sheet Set") + "</b>" +
       "<span>" + esc(SET.sizes[state.s] + " · " + c.name) + "</span></span>" +
-      '<span class="tpp-sticky__p"><b>' + money(v[3]) + "</b><span>" + sale(v[3]) + " with HOLIDAY20</span></span>" +
+      '<span class="tpp-sticky__p"><b>' + money(v[3]) + "</b><span>" + sale(v[3]) + " with " + PROMO + "</span></span>" +
       '<button type="button" class="tpp-add" tabindex="-1"' + (v[4] ? "" : " disabled") + ">" +
       (v[4] ? "Add to Cart" : "Sold Out") + "</button>";
   }
