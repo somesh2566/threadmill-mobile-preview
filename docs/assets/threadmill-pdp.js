@@ -35,7 +35,7 @@
 
   // Two designs (25 Dec). A: the editorial page, from Boll & Branch, Lane
   // Linen and Brooklinen (feel / temperature / weight facts, a code box, a
-  // fact strip, two sheets side by side, the reviews first). B: the first
+  // fact strip, the reviews first, then C's tabs and range). B: the first
   // design (#b). The page picker or the address's ending (#a / #b) picks;
   // on the store the snippet does (TM_CHOICE.pdp).
   // C (25 Dec, the user's "full freedom" option): structured. Four numbered
@@ -303,11 +303,9 @@
       var w = TC_INFO[t].sleep, g = groups[groups.length - 1];
       if (g && g.w === w) g.n++; else groups.push({ w: w, n: 1 });
     });
-    // heatmap (25 Dec): the side-by-side sat unseen below the reviews, so
-    // the thread count line points to it
-    var nb = neighbourA();
+    // heatmap (25 Dec): the thread count line points down to the whole range
     h += '<div class="tpa-opt" style="--tpp-n:' + TCS.length + '"><p class="tpa-k">Thread Count <b>' + SET.tc + "</b>" +
-      (nb ? '<a class="tpa-k__r tpa-k__a" href="#tpa-pick">Not sure? Compare with ' + nb.tc + " TC</a>" : "") + "</p>" +
+      '<a class="tpa-k__r tpa-k__a" href="#tpc-range">Not sure? Compare all ' + TCS.length + "</a></p>" +
       '<div class="tpp-tcg" aria-hidden="true">' + groups.map(function (g) {
         return '<span style="grid-column:span ' + g.n + '">' + g.w + "</span>";
       }).join("") + "</div>" +
@@ -384,34 +382,6 @@
       '<ul class="tpa-why__list" role="list">' + f.map(function (x) {
         return "<li>" + x[0] + "<b>" + esc(x[1]) + "</b>" + (x[2] ? "<span>" + esc(x[2]) + "</span>" : "") + "</li>";
       }).join("") + "</ul></div></section>");
-  }
-
-  // Which is right for you: this set and its neighbour side by side
-  // (Boll & Branch "Signature or Percale", Brooklinen "Compare our sheets").
-  function neighbourA() {
-    var d = BY_TC[SET.tc >= 1000 ? 800 : SET.tc >= 600 ? 1200 : 800];
-    return d && d !== SET ? d : null;
-  }
-  function pickA() {
-    var d = neighbourA();
-    var two = [[SET, "This One"]];
-    if (d && d !== SET) two.push([d, SET.tc >= 1000 ? "Lighter" : SET.tc >= 600 ? "Warmer" : "More Weight"]);
-    return el('<section class="tpa-pick" id="tpa-pick" aria-label="Which is right for you"><div class="tpp-wrap">' +
-      '<h2 class="tpp-h2">Which Is Right for You?</h2>' +
-      '<p class="tpp-sub">Two of our sheets, side by side.</p>' +
-      '<ul class="tpa-pick__list" role="list">' + two.map(function (p) {
-        var x = p[0], i = TC_INFO[x.tc], on = x === SET;
-        return "<li" + (on ? ' class="is-on"' : "") + '><p class="tpa-pick__tag">' + p[1] + "</p>" +
-          '<p class="tpa-pick__n"><b>' + x.tc + "</b> TC</p>" +
-          '<p class="tpa-pick__f">' + esc(on ? fibre : FIBRE[x.fibre]) + " · " + esc(x.weave) + "</p>" +
-          "<dl><div><dt>The Feel</dt><dd>" + i.feel + "</dd></div><div><dt>Temperature</dt><dd>" + i.sleep +
-          "</dd></div><div><dt>Weight</dt><dd>" + i.weight + wbar(i.w) + "</dd></div></dl>" +
-          '<p class="tpa-pick__p">From ' + money(x.from) + "</p>" +
-          (on ? '<span class="tpa-pick__btn is-on">You’re Here</span>'
-              : '<a class="tpa-pick__btn" href="' + esc(link(x)) + '">See ' + x.tc + " TC</a>") + "</li>";
-      }).join("") + "</ul>" +
-      '<a class="tpa-link" href="' + esc(page("/collections/sheets")) + '">Compare all ' + TCS.length + " thread counts</a>" +
-      "</div></section>");
   }
 
   /* ---------------- option C: structured -------------------------- */
@@ -539,7 +509,7 @@
 
   // The whole range on one line, cool to warm (a column on a phone).
   function scaleC() {
-    return el('<section class="tpc-range" aria-label="The range"><div class="tpp-wrap">' +
+    return el('<section class="tpc-range" id="tpc-range" aria-label="The range"><div class="tpp-wrap">' +
       '<p class="tpa-eye">The Range</p><h2 class="tpp-h2">From Cool to Cocooning</h2>' +
       '<p class="tpp-sub">Pick by how you sleep.</p>' +
       '<ol class="tpc-scale" role="list" style="--tpp-n:' + TCS.length + '">' + TCS.map(function (t) {
@@ -808,7 +778,8 @@
     var main = content.closest('[id^="shopify-section-"]');
     if (OPT !== "b") {
       if (title) title.insertAdjacentElement("beforebegin", el('<p class="tpa-eye tpa-eye--t">' + esc(fibre) + " · " + esc(SET.weave) + "</p>"));
-      if (OPT === "c") { var tb = tabsC(); if (tb) BOX.insertAdjacentElement("afterend", tb); }
+      // A and C: the store's details as tabs (heatmap: more used than the accordions)
+      var tb = tabsC(); if (tb) BOX.insertAdjacentElement("afterend", tb);
     } else if (main) main.insertAdjacentElement("afterend", compare());
     // Made To Match: matching pieces only, not this set again
     var mine = document.querySelector(".meet-our-sheets-featured__card--highlight");
@@ -822,16 +793,13 @@
       rvSec.insertBefore(a, rvSec.firstChild);
       rvSec.insertAdjacentElement("afterend", faq());
       // A (heatmap, 25 Dec): the reviews come first, then why and two sheets
-      if (OPT === "a") {
-        rvSec.insertAdjacentElement("afterend", pickA());
-        rvSec.insertAdjacentElement("afterend", whyA());
-      } else if (OPT === "c") rvSec.insertAdjacentElement("afterend", scaleC());
+      // A (heatmap, 25 Dec): why, then the whole range in place of two side by side
+      if (OPT !== "b") rvSec.insertAdjacentElement("afterend", scaleC());
+      if (OPT === "a") rvSec.insertAdjacentElement("afterend", whyA());
     } else if (main) {
-      if (OPT === "a") {
-        main.insertAdjacentElement("afterend", pickA());
-        main.insertAdjacentElement("afterend", whyA());
-      } else if (OPT === "c") main.insertAdjacentElement("afterend", scaleC());
-      var lastSec = document.querySelector(".tpp-compare, .tpa-pick, .tpc-range");
+      if (OPT !== "b") main.insertAdjacentElement("afterend", scaleC());
+      if (OPT === "a") main.insertAdjacentElement("afterend", whyA());
+      var lastSec = document.querySelector(".tpp-compare, .tpc-range");
       if (lastSec) lastSec.insertAdjacentElement("afterend", faq());
     }
     document.body.appendChild(STICKY);
