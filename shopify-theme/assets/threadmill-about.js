@@ -443,10 +443,21 @@
       '<section class="tms-block">' + '<span class="tms-media is-past">' + img("weaving", "Looms at work in our mill", "", "14% 70%", 1.2) + "</span>" +
         // thirty years shown big, then the years along one thread (user 25 Dec)
         '<div class="tms-text tma-rv"><p class="tma-eye">Our Story</p><h2 class="tma-h2 tms-yrs"><b>30+</b>Years at the Loom</h2>' +
-        '<ol class="tms-years" role="list">' +
-          "<li><i></i><b>1990s</b><span>Our mill begins</span></li>" +
-          "<li><i></i><b>2017</b><span>Threadmill is born</span></li>" +
-          "<li><i></i><b>Today</b><span>Mill to your bed</span></li></ol></div></section>" +
+        (OPT === "b"
+          ? '<ol class="tms-years" role="list">' +
+              "<li><i></i><b>1990s</b><span>Our mill begins</span></li>" +
+              "<li><i></i><b>2017</b><span>Threadmill is born</span></li>" +
+              "<li><i></i><b>Today</b><span>Mill to your bed</span></li></ol>"
+          // option A (user 25 Dec: a better timeline): one thread running down, its length
+          // true to time. The long stitched stretch is the mill's years at the loom, the
+          // short solid one the years under our own name.
+          : '<ol class="tms-tl" role="list">' +
+              '<li class="tms-tl__y is-a"><b>1990s</b><span>Our mill begins</span></li>' +
+              '<li class="tms-tl__run is-long" aria-hidden="true"><em>Spinning · Weaving · Finishing</em></li>' +
+              '<li class="tms-tl__y is-b"><b>2017</b><span>Threadmill is born</span></li>' +
+              '<li class="tms-tl__run is-ours" aria-hidden="true"><em>Under our own name</em></li>' +
+              '<li class="tms-tl__y is-now"><b>Today</b><span>Mill to your bed</span></li></ol>') +
+        "</div></section>" +
 
       // 4 Fibres chosen for the best sleep
       '<section class="tms-block">' + '<span class="tms-media">' + img("weave-closeup", "Close-up of soft, breathable cotton", "", "50% 50%") + "</span>" +

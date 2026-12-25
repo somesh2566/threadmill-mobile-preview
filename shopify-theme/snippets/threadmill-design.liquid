@@ -7,6 +7,8 @@
 {%- assign tm_assets = 'threadmill-bb.js' | asset_url | split: 'threadmill-bb.js' | first -%}
 {%- assign tm_sheets = false -%}
 {%- if template.name == 'collection' and collection.handle == 'sheets' -%}{%- assign tm_sheets = true -%}{%- endif -%}
+{%- assign tm_pdp = false -%}
+{%- if template.name == 'product' -%}{%- for c in product.collections -%}{%- if c.handle == 'sheets' -%}{%- assign tm_pdp = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}
 <script>
   window.TM_ASSETS = {{ tm_assets | json }};
   /* The two open choices. Change a word, save, done.
@@ -22,10 +24,13 @@
 {%- if tm_sheets %}
 <link id="tm-plp-css" rel="stylesheet" href="{{ 'threadmill-plp.css' | asset_url }}">
 {%- endif %}
+{%- if tm_pdp %}
+<link id="tm-pdp-css" rel="stylesheet" href="{{ 'threadmill-pdp.css' | asset_url }}">
+{%- endif %}
 <script>
 (function () {
   if (window.TM_BEFORE) {
-    ["tm-mobile-css", "tm-home-css", "tm-about-css", "tm-plp-css"].forEach(function (i) {
+    ["tm-mobile-css", "tm-home-css", "tm-about-css", "tm-plp-css", "tm-pdp-css"].forEach(function (i) {
       var l = document.getElementById(i); if (l) l.disabled = true;
     });
     return;
@@ -45,7 +50,7 @@
 <script src="{{ 'threadmill-bb.js' | asset_url }}" defer></script>
 <script src="{{ 'threadmill-home.js' | asset_url }}" defer></script>
 <script src="{{ 'threadmill-about.js' | asset_url }}" defer></script>
-{%- if tm_sheets %}
+{%- if tm_sheets or tm_pdp %}
 <script>
   window.TM_LIVE = {
   {%- for p in collections['sheets'].products -%}
@@ -58,5 +63,18 @@
   };
 </script>
 <script src="{{ 'threadmill-plp-data.js' | asset_url }}" defer></script>
+{%- endif %}
+{%- if tm_sheets %}
 <script src="{{ 'threadmill-plp.js' | asset_url }}" defer></script>
+{%- endif %}
+{%- if tm_pdp %}
+{%- assign tm_blanket = all_products['threadmill-100-cotton-blankets'] -%}
+<script>
+  window.TM_ADDON = {
+  {%- for v in tm_blanket.variants -%}
+    "{{ v.id }}": [{{ v.price | divided_by: 100.0 }}, {% if v.available %}1{% else %}0{% endif %}]{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  };
+</script>
+<script src="{{ 'threadmill-pdp.js' | asset_url }}" defer></script>
 {%- endif %}

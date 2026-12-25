@@ -68,7 +68,16 @@ def convert(name, s):
         s = rep(s, 'var BARS = location.hash === "#squares" ? "sq" : "line";',
                 'var BARS = location.hash === "#squares" ? "sq" : location.hash === "#lines" ? "line" :\n'
                 '    ((window.TM_CHOICE || {}).bars === "squares" ? "sq" : "line");', 1, name)
-        s = rep(s, "  var SETS = window.TM_SHEETS;\n", """  var SETS = window.TM_SHEETS;
+        s = rep(s, "  var SETS = window.TM_SHEETS;\n", LIVE_MERGE, 1, name)
+    if name == "threadmill-pdp.js":
+        s = rep(s, "  var SETS = window.TM_SHEETS;\n", LIVE_MERGE, 1, name)
+        s = rep(s, "  function blanketSize() {\n", ADDON_LIVE + "  function blanketSize() {\n", 1, name)
+    for leftover in ("/assets/about/", "../assets/", "v=pro"):
+        assert leftover not in s.replace("?v=pro", ""), "%s still has %s" % (name, leftover)
+    return s
+
+
+LIVE_MERGE = """  var SETS = window.TM_SHEETS;
   // Live prices and stock: the snippet writes window.TM_LIVE from the store
   // ({handle: [[variant id, price, in stock], ...]}). A set the store no
   // longer has is left out, so no card leads to a missing page.
@@ -85,10 +94,21 @@ def convert(name, s):
     });
     window.TM_SHEETS = SETS;
   }
-""", 1, name)
-    for leftover in ("/assets/about/", "../assets/", "v=pro"):
-        assert leftover not in s.replace("?v=pro", ""), "%s still has %s" % (name, leftover)
-    return s
+"""
+
+# The blanket add-on on the product page: the design's four colours, with each
+# size's price and stock from the store (window.TM_ADDON: {variant id: [price,
+# in stock]}). A sold-out size drops out; with none left the line is not shown.
+ADDON_LIVE = """  var AL = window.TM_ADDON;
+  if (AL) ADDON = ADDON.map(function (a) {
+    var sz = {};
+    Object.keys(a.sizes).forEach(function (k) {
+      var l = AL[a.sizes[k][0]];
+      if (l && l[1]) sz[k] = [a.sizes[k][0], l[0]];
+    });
+    return { color: a.color, hex: a.hex, sizes: sz };
+  });
+"""
 
 
 SNIPPET = r"""{%- comment -%}
@@ -100,6 +120,8 @@ SNIPPET = r"""{%- comment -%}
 {%- assign tm_assets = 'threadmill-bb.js' | asset_url | split: 'threadmill-bb.js' | first -%}
 {%- assign tm_sheets = false -%}
 {%- if template.name == 'collection' and collection.handle == 'sheets' -%}{%- assign tm_sheets = true -%}{%- endif -%}
+{%- assign tm_pdp = false -%}
+{%- if template.name == 'product' -%}{%- for c in product.collections -%}{%- if c.handle == 'sheets' -%}{%- assign tm_pdp = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}
 <script>
   window.TM_ASSETS = {{ tm_assets | json }};
   /* The two open choices. Change a word, save, done.
@@ -115,10 +137,13 @@ SNIPPET = r"""{%- comment -%}
 {%- if tm_sheets %}
 <link id="tm-plp-css" rel="stylesheet" href="{{ 'threadmill-plp.css' | asset_url }}">
 {%- endif %}
+{%- if tm_pdp %}
+<link id="tm-pdp-css" rel="stylesheet" href="{{ 'threadmill-pdp.css' | asset_url }}">
+{%- endif %}
 <script>
 (function () {
   if (window.TM_BEFORE) {
-    ["tm-mobile-css", "tm-home-css", "tm-about-css", "tm-plp-css"].forEach(function (i) {
+    ["tm-mobile-css", "tm-home-css", "tm-about-css", "tm-plp-css", "tm-pdp-css"].forEach(function (i) {
       var l = document.getElementById(i); if (l) l.disabled = true;
     });
     return;
@@ -138,7 +163,7 @@ SNIPPET = r"""{%- comment -%}
 <script src="{{ 'threadmill-bb.js' | asset_url }}" defer></script>
 <script src="{{ 'threadmill-home.js' | asset_url }}" defer></script>
 <script src="{{ 'threadmill-about.js' | asset_url }}" defer></script>
-{%- if tm_sheets %}
+{%- if tm_sheets or tm_pdp %}
 <script>
   window.TM_LIVE = {
   {%- for p in collections['sheets'].products -%}
@@ -151,7 +176,20 @@ SNIPPET = r"""{%- comment -%}
   };
 </script>
 <script src="{{ 'threadmill-plp-data.js' | asset_url }}" defer></script>
+{%- endif %}
+{%- if tm_sheets %}
 <script src="{{ 'threadmill-plp.js' | asset_url }}" defer></script>
+{%- endif %}
+{%- if tm_pdp %}
+{%- assign tm_blanket = all_products['threadmill-100-cotton-blankets'] -%}
+<script>
+  window.TM_ADDON = {
+  {%- for v in tm_blanket.variants -%}
+    "{{ v.id }}": [{{ v.price | divided_by: 100.0 }}, {% if v.available %}1{% else %}0{% endif %}]{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  };
+</script>
+<script src="{{ 'threadmill-pdp.js' | asset_url }}" defer></script>
 {%- endif %}
 """
 
@@ -159,7 +197,7 @@ GUIDE = """THREADMILL: PUT THE NEW DESIGN ON YOUR SHOPIFY STORE
 =====================================================
 
 What is in this folder
-  assets/    9 code files + 19 photos, all for the theme's Assets folder
+  assets/    11 code files + 19 photos, all for the theme's Assets folder
   snippets/  threadmill-design.liquid (switches the design on)
 
 Time: about 20 minutes. The live store stays untouched until the last step,
@@ -177,7 +215,7 @@ and the old theme stays in your library as a one-click way back.
 3. UPLOAD THE FILES
    Left panel > Assets folder > "Add a new asset" (the + / upload icon)
    > Upload file > pick a file from this package's assets folder > Upload.
-   Repeat for every file in assets (28 files). Keep the names exactly as they are.
+   Repeat for every file in assets (30 files). Keep the names exactly as they are.
 
 4. ADD THE SNIPPET
    Left panel > Snippets > "Add a new snippet" > name it:  threadmill-design
@@ -194,7 +232,8 @@ and the old theme stays in your library as a one-click way back.
 6. PREVIEW (nothing is live yet)
    Top of the code editor > Preview  (or Themes > copy > "..." > Preview)
    Check on a phone and on a computer:
-     Home, Sheets > Sheet Sets, About Us, one product page, add to cart.
+     Home, Sheets > Sheet Sets, About Us, a sheet set (800 TC, 1200 TC),
+     another product page, add to cart.
    For your phone: Themes > copy > "..." > Preview > "Share preview" gives a link.
    To compare with today's look, add ?v=before to the page address.
 
@@ -218,6 +257,15 @@ GOOD TO KNOW
  - Sheet Sets page: prices and stock come live from your store. It shows the
    nine sets it was designed with. A brand-new set needs one update to the
    data file (threadmill-plp-data.js). Ask Claude to regenerate it.
+ - Sheet set product pages: the new buy box, Compare Our Sheets and the
+   questions show on every set in your Sheets collection. Prices, stock and
+   the blanket add-on come live from your store. Other products (blankets,
+   coverlets, pillows) keep the theme's own page.
+ - Product page add-on: the Herringbone Blanket in its four colours. King and
+   California King sheets suggest a King blanket, Full and Queen a Queen,
+   Twin and Twin XL a Twin. Check that this is how you want it.
+ - The review line under the stars is picked from your 5-star Judge.me
+   reviews on that page.
  - Homepage: the design works on top of the sections your homepage has today.
    If you delete or rebuild one of those sections in the theme editor, that
    part goes back to the theme's own look.
@@ -254,7 +302,7 @@ def main():
     open(os.path.join(OUT, "snippets", "threadmill-design.liquid"), "w", encoding="utf-8", newline="\n").write(SNIPPET)
     open(os.path.join(OUT, "HOW TO DEPLOY.txt"), "w", encoding="utf-8", newline="\r\n").write(GUIDE)
     files = sorted(os.listdir(a))
-    assert len(files) == 28, len(files)
+    assert len(files) == 30, len(files)
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
         for d, _, fs in os.walk(OUT):
             for f in fs:

@@ -191,7 +191,8 @@
       var w = TC_INFO[t].sleep, g = groups[groups.length - 1];
       if (g && g.w === w) g.n++; else groups.push({ w: w, n: 1 });
     });
-    h += '<div class="tpp-opt"><p class="tpp-opt__k">Thread Count <b>' + SET.tc + "</b></p>" +
+    // as many columns as the store has thread counts (seven today)
+    h += '<div class="tpp-opt" style="--tpp-n:' + TCS.length + '"><p class="tpp-opt__k">Thread Count <b>' + SET.tc + "</b></p>" +
       '<div class="tpp-tcg" aria-hidden="true">' + groups.map(function (g) {
         return '<span style="grid-column:span ' + g.n + '">' + g.w + "</span>";
       }).join("") + "</div>" +

@@ -62,7 +62,7 @@ html.tpp-on.has-sticky-atc body { padding-bottom: 0 !important; }
 .tpp-opt__k span { margin-left: 4px; letter-spacing: 0.02em; text-transform: none; font-size: 13px; }
 
 /* thread count switcher: one row, grouped under the sleep words */
-.tpp-tcg, .tpp-tcs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.tpp-tcg, .tpp-tcs { display: grid; grid-template-columns: repeat(var(--tpp-n, 7), 1fr); gap: 4px; }
 .tpp-tcg { margin-bottom: 5px; }
 .tpp-tcg span { padding-top: 5px; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: var(--tpp-muted); border-top: 1px solid var(--tpp-hair); }
 .tpp-tcs a { display: flex; align-items: center; justify-content: center; height: 44px; font-family: var(--tpp-serif); font-size: 16px; text-decoration: none; color: var(--tpp-ink); border: 1px solid var(--tpp-hair); }

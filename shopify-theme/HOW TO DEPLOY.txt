@@ -2,7 +2,7 @@ THREADMILL: PUT THE NEW DESIGN ON YOUR SHOPIFY STORE
 =====================================================
 
 What is in this folder
-  assets/    9 code files + 19 photos, all for the theme's Assets folder
+  assets/    11 code files + 19 photos, all for the theme's Assets folder
   snippets/  threadmill-design.liquid (switches the design on)
 
 Time: about 20 minutes. The live store stays untouched until the last step,
@@ -20,7 +20,7 @@ and the old theme stays in your library as a one-click way back.
 3. UPLOAD THE FILES
    Left panel > Assets folder > "Add a new asset" (the + / upload icon)
    > Upload file > pick a file from this package's assets folder > Upload.
-   Repeat for every file in assets (28 files). Keep the names exactly as they are.
+   Repeat for every file in assets (30 files). Keep the names exactly as they are.
 
 4. ADD THE SNIPPET
    Left panel > Snippets > "Add a new snippet" > name it:  threadmill-design
@@ -37,7 +37,8 @@ and the old theme stays in your library as a one-click way back.
 6. PREVIEW (nothing is live yet)
    Top of the code editor > Preview  (or Themes > copy > "..." > Preview)
    Check on a phone and on a computer:
-     Home, Sheets > Sheet Sets, About Us, one product page, add to cart.
+     Home, Sheets > Sheet Sets, About Us, a sheet set (800 TC, 1200 TC),
+     another product page, add to cart.
    For your phone: Themes > copy > "..." > Preview > "Share preview" gives a link.
    To compare with today's look, add ?v=before to the page address.
 
@@ -61,6 +62,15 @@ GOOD TO KNOW
  - Sheet Sets page: prices and stock come live from your store. It shows the
    nine sets it was designed with. A brand-new set needs one update to the
    data file (threadmill-plp-data.js). Ask Claude to regenerate it.
+ - Sheet set product pages: the new buy box, Compare Our Sheets and the
+   questions show on every set in your Sheets collection. Prices, stock and
+   the blanket add-on come live from your store. Other products (blankets,
+   coverlets, pillows) keep the theme's own page.
+ - Product page add-on: the Herringbone Blanket in its four colours. King and
+   California King sheets suggest a King blanket, Full and Queen a Queen,
+   Twin and Twin XL a Twin. Check that this is how you want it.
+ - The review line under the stars is picked from your 5-star Judge.me
+   reviews on that page.
  - Homepage: the design works on top of the sections your homepage has today.
    If you delete or rebuild one of those sections in the theme editor, that
    part goes back to the theme's own look.
