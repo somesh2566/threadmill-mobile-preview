@@ -291,8 +291,14 @@ def main():
         if p == "/collections/sheets":
             # two designs of the sheets page to compare (13 Dec): A is
             # Claude's, B the user's step-by-step finder (#finder)
-            picker.append({"label": "Sheets · A: shop by feel", "url": url})
+            # A's feel bars in two styles (25 Dec): thin lines, or small squares (#squares)
+            picker.append({"label": "Sheets · A: shop by feel (line bars)", "url": url})
+            picker.append({"label": "Sheets · A: shop by feel (square bars)", "url": url + "#squares"})
             picker.append({"label": "Sheets · B: guided finder", "url": url + "#finder"})
+        elif p == "/pages/about-us":
+            # two options (25 Dec): A pentagon chart + sustainability tiles, B circle + list (#b)
+            picker.append({"label": "About us · A: pentagon, eco tiles", "url": url})
+            picker.append({"label": "About us · B: circle, eco list", "url": url + "#b"})
         else:
             picker.append({"label": lab, "url": url})
     open(os.path.join(OUT, "pages.js"), "w", encoding="utf-8").write(

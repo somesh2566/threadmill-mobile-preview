@@ -4,8 +4,12 @@ window.TM_PAGES = [
   "url": "store/"
  },
  {
-  "label": "Sheets \u00b7 A: shop by feel",
+  "label": "Sheets \u00b7 A: shop by feel (line bars)",
   "url": "store/collections/sheets/"
+ },
+ {
+  "label": "Sheets \u00b7 A: shop by feel (square bars)",
+  "url": "store/collections/sheets/#squares"
  },
  {
   "label": "Sheets \u00b7 B: guided finder",
@@ -40,8 +44,12 @@ window.TM_PAGES = [
   "url": "store/pages/bedding/"
  },
  {
-  "label": "About us",
+  "label": "About us \u00b7 A: pentagon, eco tiles",
   "url": "store/pages/about-us/"
+ },
+ {
+  "label": "About us \u00b7 B: circle, eco list",
+  "url": "store/pages/about-us/#b"
  },
  {
   "label": "Journal",

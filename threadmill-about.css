@@ -598,3 +598,58 @@
   .tms-f .tms-text > .tms-feel { width: calc(100% - 48px); }
   .tms-f .tms-love__num .tma-stars { color: #fff; }
 }
+
+/* ===== 25 Dec pass (user list): text left, 30+ years, research banner + chart A/B,
+   sustainability tiles (A), 2 million+ customers ===== */
+@media screen and (max-width: 749px) {
+  /* every text left, the hero's a little higher */
+  .tms-f .tma-hero { justify-content: flex-start; }
+  .tms-f .tma-hero__in { width: 100%; padding: 0 24px 104px; text-align: left; }
+  .tms-f .tma-hero h1 { text-align: left; }
+  .tms-f .tms-founder { padding: 72px 24px; text-align: left; }
+  .tms-f .tma-close { justify-content: flex-start; text-align: left; }
+  .tms-f .tma-close__in svg { margin: 0 0 10px; }
+  .tms-f .tms-press { justify-content: flex-start; }
+  .tms-f .tms-certs li { align-items: flex-start; text-align: left; }
+  .tms-f .tms-certs .tms-certs__type { text-align: left; }
+
+  /* 30+ years, big on the photo */
+  .tms-f .tms-text > .tms-yrs { font-size: 34px; line-height: 1.08; }
+  .tms-f .tms-yrs b { display: block; margin-bottom: 4px; font-weight: 400; font-size: 120px; line-height: 0.9; letter-spacing: -0.02em; }
+  /* the years along one thread, stitch marks like the rest of the page */
+  .tms-years { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px !important; padding: 0 !important; list-style: none; }
+  .tms-years::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 1px; background: rgb(140, 104, 70); }
+  .tms-years li { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+  .tms-years i { display: block !important; width: 2px; height: 14px; background: var(--tma-brown); }
+  .tms-years b { margin-top: 14px; font-family: var(--tma-serif); font-style: italic; font-weight: 400; font-size: 22px; line-height: 1.1; color: rgb(176, 140, 98); }
+  .tms-years span { margin-top: 5px; font-size: 13.5px; line-height: 1.35; color: var(--tma-text); }
+
+  /* research desk banner, edge to edge */
+  .tms-banner { position: relative; display: block; margin: 0 -24px; aspect-ratio: 4 / 3; overflow: hidden; background: var(--tma-sand); }
+  .tms-banner img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; }
+
+  /* chart: only the chosen fabric, filled, no outlines */
+  .tms-prof__s polygon, .tms-prof__s path { fill: rgba(140, 104, 70, 0); stroke: none !important; transition: fill .6s ease; }
+  .tms-prof__s.is-on polygon, .tms-prof__s.is-on path { fill: rgba(140, 104, 70, 0.4); }
+  .tms-prof__s rect { fill: transparent; transition: fill .6s ease; }
+  .tms-prof__s.is-on rect { fill: rgb(64, 33, 18); }
+  /* the tagline first, then the fabric and its count */
+  .tms-f .tms-prof__v { text-align: left; }
+  .tms-prof__v em { display: block; margin: 0; font-family: var(--tma-serif); font-style: italic; font-size: 25px; line-height: 1.2; color: var(--tma-brown); }
+  .tms-prof__v b { display: block; margin-top: 8px; font-family: var(--tma-serif); font-weight: 400; font-size: 17px; line-height: 1.2; color: var(--tma-text); }
+  .tms-prof__v span { display: block; margin-top: 6px; }
+
+  /* sustainability, option A: four picture tiles on a hairline grid */
+  .tms-eco { display: grid; grid-template-columns: 1fr 1fr; margin-top: 26px !important; padding: 0 !important; list-style: none; border-top: 1px solid rgba(60, 70, 48, 0.16); }
+  .tms-eco li { display: flex; flex-direction: column; align-items: flex-start; padding: 24px 0; border-bottom: 1px solid rgba(60, 70, 48, 0.16); }
+  .tms-eco li:nth-child(odd) { padding-right: 16px; border-right: 1px solid rgba(60, 70, 48, 0.16); }
+  .tms-eco li:nth-child(even) { padding-left: 16px; }
+  .tms-eco svg { display: block; width: 40px; height: 40px; color: rgb(84, 98, 70); }
+  .tms-eco b { margin-top: 14px; font-family: var(--tma-serif); font-weight: 400; font-size: 20px; line-height: 1.15; color: var(--tma-brown); }
+  .tms-eco span { margin-top: 5px; font-size: 12.5px; line-height: 1.4; color: rgb(84, 98, 70); }
+
+  /* 2 million+ happy customers */
+  .tms-love__cust { display: flex; align-items: baseline; gap: 10px; margin-top: 12px !important; }
+  .tms-love__cust b { font-family: var(--tma-serif); font-weight: 400; font-size: 30px; line-height: 1; color: var(--tma-brown); }
+  .tms-love__cust span { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tma-soft); }
+}

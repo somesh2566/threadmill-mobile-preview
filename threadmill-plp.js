@@ -30,6 +30,8 @@
   var grid0 = document.querySelector('[id^="shopify-section-"][id$="__main"]');
   if (!SETS || !grid0) return;
   var MODE = location.hash === "#finder" ? "finder" : "feel";
+  // feel bars, two options (user 25 Dec): A thin lines (default), B small light squares (#squares)
+  var BARS = location.hash === "#squares" ? "sq" : "line";
   // the viewer switches A/B by changing only the #part, which doesn't
   // reload the page: rebuild it
   window.addEventListener("hashchange", function () { location.reload(); });
@@ -117,13 +119,18 @@
     }).join("") + "</span>";
   }
   var TCS = Object.keys(TC_INFO).map(Number).sort(function (a, b) { return a - b; });
-  // a five-square bar: "Soft ■■■□□" (square, like the About page's feel guide)
+  // a measure out of 5: a thin line (A) or five small squares (B), "Soft" over it
   function m5(label, n) {
-    var sq = "";
-    for (var i = 1; i <= 5; i++) sq += '<i class="' + (i <= n ? "on" : "") + '"></i>';
-    return '<span class="tpl-m5"><span class="tpl-m5__k">' + label + '</span><span class="tpl-m5__q" role="img" aria-label="' +
-      label + " " + n + ' out of 5">' + sq + "</span></span>";
+    var bar;
+    if (BARS === "sq") {
+      bar = "";
+      for (var i = 1; i <= 5; i++) bar += '<i class="' + (i <= n ? "on" : "") + '"></i>';
+      bar = '<span class="tpl-m5__q">' + bar + "</span>";
+    } else bar = '<span class="tpl-m5__l"><i style="width:' + (n * 20) + '%"></i></span>';
+    return '<span class="tpl-m5"><span class="tpl-m5__k">' + label + '</span><span role="img" aria-label="' +
+      label + " " + n + ' out of 5">' + bar + "</span></span>";
   }
+
 
   // Square colour chips: the store's colour names, matched by eye to its
   // product photos.
@@ -265,7 +272,6 @@
       '<section class="tpl tpl-feel" aria-label="Find what fits you">' +
       '<div class="tpl-head"><h2 class="tpl-h2">Find What Fits You</h2>' +
       '<p class="tpl-sub">Pick a fabric, a thread count, or both.</p></div>' +
-      guide() +
       '<div class="tpl-axis">' +
         '<div class="tpl-axis__txt"><p class="tpl-axis__k"><b>1</b>Fabric</p>' +
         "</div>" +
@@ -558,18 +564,18 @@
       return '<a class="tpl-link" href="' + esc(link(f.learn)) + '">' + esc(f.name.split(/[ -]/)[0].replace("Long", "Cotton")) + "</a>";
     }).join("");
     // two separate rows, Fabric and Thread count (user 17 Dec), each closed until tapped
-    return '<div class="tpl-guide">' +
-      '<details><summary><span><b>Guide</b> Fabric</span></summary><div class="tpl-guide__in">' +
+    return '<section class="tpl tpl-guides" aria-label="Guides"><div class="tpl-guide">' +
+      '<details><summary><span>Fabric guide</span></summary><div class="tpl-guide__in">' +
       "<p>The fibre drives softness, temperature and how sheets wear, far more than thread count. " +
       "Supima is the softest and strongest. Egyptian has a fluid drape and soft sheen. Bamboo runs cool. " +
       "Organic cotton is crisp and gentle on sensitive skin.</p>" +
       '<p class="tpl-learn"><span>Learn more:</span>' + learn + "</p></div></details>" +
-      '<details><summary><span><b>Guide</b> Thread count</span></summary><div class="tpl-guide__in">' +
+      '<details><summary><span>Thread count guide</span></summary><div class="tpl-guide__in">' +
       "<p>Every set is woven to the same standard, so a higher count isn’t a better sheet, just a different one. " +
       "Lower counts (300–400) sleep light, crisp and breathable. Higher counts (800–1200) are denser " +
       "and sleep cozy and warm, like a hotel bed.</p>" +
       "<p><b>Sleep warm?</b> Start light. <b>Love a cozy bed?</b> Go higher. <b>Unsure?</b> 600–800 sits in the middle.</p>" +
-      "</div></details></div>";
+      "</div></details></div></section>";
   }
 
   /* ---------------- how to choose (B: below the grid) ----------------- */
@@ -618,6 +624,7 @@
     } else {
       parts.push(chooser());
       parts.push(gridSection(null, null));
+      parts.push(el(guide()));            // the two guides below the sets (user 25 Dec)
     }
     if (MODE === "finder") parts.push(howTo());
     parts.forEach(function (p) { main.insertBefore(p, first); });
@@ -625,7 +632,7 @@
     var after = parts[parts.length - 1].nextSibling;
     [video, faq].forEach(function (n) { if (n) main.insertBefore(n, after); });
     drawGrid();
-    document.documentElement.classList.add("tpl-on", "tpl-" + MODE);
+    document.documentElement.classList.add("tpl-on", "tpl-" + MODE, "tpl-bars-" + BARS);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);

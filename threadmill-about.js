@@ -275,6 +275,10 @@
   var SHEETS = page("/collections/sheets");
   var SUPIMA = page("/products/threadmill-luxury-supima-cotton-sheets-1200-thread-count-soft-100-cotton-4-pc-bed-sheets-set-king-size-5-star-hotel-quality-with-elasticized-deep-pocket");
   var THR = '<span class="tma-thr" aria-hidden="true"></span>';
+  // two options (user 25 Dec): A (default) = pentagon chart + visual sustainability tiles,
+  // B (#b) = circle chart + sustainability as a list
+  var OPT = location.hash === "#b" ? "b" : "a";
+  window.addEventListener("hashchange", function () { location.reload(); });
 
   // [when, line, photo, focus, zoom, warm]
   var JOURNEY = [
@@ -311,6 +315,7 @@
     box: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 10l11-5 11 5v13l-11 5-11-5z"/><path d="M5 10l11 5 11-5M16 15v13"/></svg>',
     drop: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z"/><path d="M12 20a4 4 0 0 0 4 4"/></svg>',
     roof: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 15L16 5l12 10"/><path d="M8 12v15h16V12"/><path d="M13 27v-7h6v7"/></svg>',
+    co2: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M9 24h15a5 5 0 0 0 .6-10A8 8 0 0 0 9.2 12.6 5.7 5.7 0 0 0 9 24z"/><path d="M16 14.5v6.5M13.2 18.4L16 21.2l2.8-2.8"/></svg>',
     leaf: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M7 25C7 13 14 6 26 6c0 12-7 19-19 19z"/><path d="M7 25L19 13"/></svg>',
     moon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M21 5a11 11 0 1 0 6 18A9 9 0 0 1 21 5z"/></svg>'
   };
@@ -340,39 +345,53 @@
   ];
   var MEASURES = ["Soft", "Cool", "Silky", "Strong", "Drape"];   // FIBRES[i][3..7]
 
-  // "Sleep profile": one five-sided chart, every fabric drawn as its own shape on it. The
-  // chosen fabric fills in; the others stay as faint outlines, so the differences read at
-  // a glance, like a page from the mill's test book. Square corners and markers only.
-  function profileSvg() {
+  // "Pick your perfect density": one chart, each fabric its own shape on it. Only the chosen
+  // fabric shows, filled in colour, with no outlines (user 25 Dec: the faint outlines of the
+  // others looked messy). A: five-sided web. B: round rings, the shape drawn as a soft curve.
+  function smooth(p) {                   // closed curve through the points (Catmull-Rom)
+    var n = p.length, d = "M" + p[0][0] + "," + p[0][1];
+    for (var i = 0; i < n; i++) {
+      var a = p[(i - 1 + n) % n], b = p[i], c = p[(i + 1) % n], e = p[(i + 2) % n];
+      d += " C" + (b[0] + (c[0] - a[0]) / 6).toFixed(1) + "," + (b[1] + (c[1] - a[1]) / 6).toFixed(1) + " " +
+        (c[0] - (e[0] - b[0]) / 6).toFixed(1) + "," + (c[1] - (e[1] - b[1]) / 6).toFixed(1) + " " + c[0] + "," + c[1];
+    }
+    return d + "Z";
+  }
+  function profileSvg(round) {
     var cx = 150, cy = 136, R = 96, n = MEASURES.length;
     function pt(k, r) {
       var a = -Math.PI / 2 + k * 2 * Math.PI / n;
-      return [(cx + r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1)];
+      return [+(cx + r * Math.cos(a)).toFixed(1), +(cy + r * Math.sin(a)).toFixed(1)];
     }
-    var h = '<svg class="tms-prof__svg" viewBox="0 0 300 272" aria-hidden="true">';
+    var h = '<svg class="tms-prof__svg' + (round ? " is-round" : "") + '" viewBox="0 0 300 272" aria-hidden="true">';
     for (var lv = 1; lv <= 5; lv++) {                       // the five rings
-      var ring = [];
-      for (var k = 0; k < n; k++) ring.push(pt(k, R * lv / 5).join(","));
-      h += '<polygon class="tms-prof__ring' + (lv === 5 ? " is-out" : "") + '" points="' + ring.join(" ") + '"/>';
+      var cls = "tms-prof__ring" + (lv === 5 ? " is-out" : "");
+      if (round) h += '<circle class="' + cls + '" cx="' + cx + '" cy="' + cy + '" r="' + (R * lv / 5) + '"/>';
+      else {
+        var ring = [];
+        for (var k = 0; k < n; k++) ring.push(pt(k, R * lv / 5).join(","));
+        h += '<polygon class="' + cls + '" points="' + ring.join(" ") + '"/>';
+      }
     }
     for (k = 0; k < n; k++) {                               // spokes + labels
       var e = pt(k, R), l = pt(k, R + 22);
       h += '<line class="tms-prof__spoke" x1="' + cx + '" y1="' + cy + '" x2="' + e[0] + '" y2="' + e[1] + '"/>';
-      h += '<text class="tms-prof__lab" x="' + l[0] + '" y="' + (+l[1] + 4) + '" text-anchor="middle">' + MEASURES[k].toUpperCase() + "</text>";
+      h += '<text class="tms-prof__lab" x="' + l[0] + '" y="' + (l[1] + 4) + '" text-anchor="middle">' + MEASURES[k].toUpperCase() + "</text>";
     }
     FIBRES.forEach(function (f, i) {                        // one shape per fabric
       var ps = [], dots = "";
       for (var k = 0; k < n; k++) {
-        var p = pt(k, R * f[3 + k] / 5); ps.push(p.join(","));
-        dots += '<rect x="' + (p[0] - 3) + '" y="' + (p[1] - 3) + '" width="6" height="6"/>';
+        var p = pt(k, R * f[3 + k] / 5); ps.push(p);
+        dots += '<rect x="' + (p[0] - 2.5) + '" y="' + (p[1] - 2.5) + '" width="5" height="5"/>';
       }
-      h += '<g class="tms-prof__s" data-i="' + i + '"><polygon points="' + ps.join(" ") + '"/>' + dots + "</g>";
+      h += '<g class="tms-prof__s" data-i="' + i + '">' +
+        (round ? '<path d="' + smooth(ps) + '"/>' : '<polygon points="' + ps.map(function (q) { return q.join(","); }).join(" ") + '"/>') +
+        dots + "</g>";
     });
     return h + "</svg>";
   }
-  function verdict(f) {
-    return "<b>" + f[0] + "</b><span>" + f[1] + " Thread Count</span><em>Best for " +
-      f[2].charAt(0).toLowerCase() + f[2].slice(1) + "</em>";
+  function verdict(f) {        // the tagline first, then the fabric, then its thread count (user 25 Dec)
+    return "<em>Best for " + f[2].charAt(0).toLowerCase() + f[2].slice(1) + "</em><b>" + f[0] + "</b><span>" + f[1] + " Thread Count</span>";
   }
   // press, as on the live About page ("Featured for Good"); logos recoloured brown in assets/about/press
   var PRESS = [["bobvila", "Bob Vila"], ["oprah", "O, The Oprah Magazine"], ["nbc", "NBC"], ["cnn", "CNN"], ["forbes", "Forbes"]];
@@ -384,7 +403,15 @@
     ["cert-egypt", "Cotton Egypt Association", "Verified Egyptian cotton"]  // gold seal, licence no. 1720
   ];
   // simple earth lines: [icon, text]
-  var EARTH_S = [["sun", "Powered by the sun"], ["box", "Zero plastic, from product to packaging"], ["roof", "Made under one roof"]];
+  // user 25 Dec: no "made under one roof"; add lower carbon and more. Carbon and water are
+  // the user's claims to confirm before going live.
+  var EARTH_S = [["sun", "Powered by the sun"], ["co2", "Lower carbon emissions"],
+                 ["drop", "Water reused in our finishing"], ["box", "Zero plastic, from product to packaging"]];
+  // option A: the same four as picture tiles [icon, word, line]
+  var EARTH_V = [["sun", "Sun-Powered", "Solar energy helps run our mill"],
+                 ["co2", "Lower Carbon", "Fewer emissions, mill to door"],
+                 ["drop", "Water Reused", "Recycled in our finishing"],
+                 ["box", "Plastic-Free", "From product to packaging"]];
   // small trust badges under the reviews: [icon, text]
   var BADGES = [["leaf", "OEKO-TEX®︎ Certified"], ["roof", "Made in Our Own Mill"], ["box", "Plastic-Free Packing"]];
   function head(eye, title, cls) {
@@ -407,16 +434,20 @@
       // 2 Founder note: a real person first
       '<section class="tms-founder tma-rv">' + '<p class="tma-eye">A Note From Our Founder</p>' +
         '<blockquote>' + "“I learned to weave before I learned to sell.”</blockquote>" +
-        '<p class="tms-founder__line"><em>Every sheet with our name on it is one I’d sleep on myself.</em></p>' +
-        '<p class="tma-sign">[Founder name]</p></section>' +
+        // no name (user 25 Dec). Why the brand started, woven into the note rather than told
+        // under its own heading. From the store's own timeline (a mill since the 1990s, "our own
+        // name on our own sheets" in 2017); to confirm.
+        '<p class="tms-founder__line"><em>For years, the cloth we wove left our mill under other names. ' +
+        'Threadmill is the one we kept for ourselves, and every sheet with our name on it is one I’d sleep on myself.</em></p></section>' +
 
       // 3 Our story: one photo, three short lines, ending "straight to you"
       '<section class="tms-block">' + '<span class="tms-media is-past">' + img("weaving", "Looms at work in our mill", "", "14% 70%", 1.2) + "</span>" +
-        '<div class="tms-text tma-rv"><p class="tma-eye">Our Story</p><h2 class="tma-h2">Thirty Years at the Loom</h2>' +
-        '<ol class="tms-time" role="list">' +
-          "<li><b>1990s</b><span>Our mill begins</span></li>" +
-          "<li><b>2017</b><span>Threadmill is born</span></li>" +
-          "<li><b>Today</b><span>From our mill, straight to you</span></li></ol></div></section>" +
+        // thirty years shown big, then the years along one thread (user 25 Dec)
+        '<div class="tms-text tma-rv"><p class="tma-eye">Our Story</p><h2 class="tma-h2 tms-yrs"><b>30+</b>Years at the Loom</h2>' +
+        '<ol class="tms-years" role="list">' +
+          "<li><i></i><b>1990s</b><span>Our mill begins</span></li>" +
+          "<li><i></i><b>2017</b><span>Threadmill is born</span></li>" +
+          "<li><i></i><b>Today</b><span>Mill to your bed</span></li></ol></div></section>" +
 
       // 4 Fibres chosen for the best sleep
       '<section class="tms-block">' + '<span class="tms-media">' + img("weave-closeup", "Close-up of soft, breathable cotton", "", "50% 50%") + "</span>" +
@@ -427,12 +458,12 @@
         // draws its own shape; the four fabric names below switch it (profile() wires them up).
         // No images here (user 17 Dec).
         '<div class="tms-lab">' +
-          '<p class="tms-lab__k">Thirty Years of Trials</p>' +
-          '<ol class="tms-trial" role="list">' +
-            ["Spun", "Woven", "Washed", "Slept On"].map(function (w) { return "<li><i></i><span>" + w + "</span></li>"; }).join("") +
-          "</ol>" +
-          '<p class="tms-lab__k tms-lab__k--2">The Sleep Profile of Each Fabric</p>' +
-          '<div class="tms-prof" role="img" aria-label="Sleep profile: how soft, cool, silky, strong and drapey each fabric is, from 1 to 5">' + profileSvg() +
+          // the research desk: swatches, notes, thread (user 25 Dec: a banner, just the image).
+          // research-desk.jpg is the user's generated photo; until it is added a mill photo stands in.
+          '<span class="tms-banner"><img src="' + IMG + 'research-desk.jpg" alt="Fabric swatches, threads and notes on our research table" loading="lazy" ' +
+            'onerror="this.onerror=null;this.src=\'' + IMG + 'inspection.jpg\'"></span>' +
+          '<p class="tms-lab__k tms-lab__k--2">Pick Your Perfect Density</p>' +
+          '<div class="tms-prof" role="img" aria-label="How soft, cool, silky, strong and drapey each fabric is, from 1 to 5">' + profileSvg(OPT === "b") +
             '<p class="tms-prof__v" aria-live="polite">' + verdict(FIBRES[0]) + "</p></div>" +
           '<ul class="tms-sw" role="list">' + FIBRES.map(function (f, i) {
             return '<li><button type="button" class="tms-sw__b" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' +
@@ -445,13 +476,18 @@
       '<section class="tms-earth">' + '<span class="tms-media tms-media--tall">' + img("life-sage", "A soft sage waffle blanket on a made bed", "", "50% 55%") + "</span>" +
         '<div class="tms-text tma-rv">' + ICON.leaf + '<p class="tma-eye">Our Promise</p><h2 class="tma-h2">Kind to the Earth</h2>' +
         '<p class="tms-line"><em>Gentle on you, and on the world you wake up to.</em></p>' +
-        '<ul class="tms-earth__list" role="list">' + EARTH_S.map(function (x) { return "<li>" + ICON[x[0]] + "<span>" + x[1] + "</span></li>"; }).join("") + "</ul></div></section>" +
+        (OPT === "b"
+          ? '<ul class="tms-earth__list" role="list">' + EARTH_S.map(function (x) { return "<li>" + ICON[x[0]] + "<span>" + x[1] + "</span></li>"; }).join("") + "</ul>"
+          : '<ul class="tms-eco" role="list">' + EARTH_V.map(function (x) {        // option A: picture tiles
+              return "<li>" + ICON[x[0]] + "<b>" + x[1] + "</b><span>" + x[2] + "</span></li>"; }).join("") + "</ul>") +
+        "</div></section>" +
 
       // 6 Reviews + small trust badges
       '<section class="tms-block tms-love">' + '<span class="tms-media">' + img("life-family", "A mother and child relaxing at home under a soft blanket", "", "44% 40%") + "</span>" +
         '<div class="tms-text tma-rv"><p class="tma-eye">Loved at Home</p>' +
         '<p class="tms-love__num">4.9 <span class="tma-stars" aria-label="4.9 out of 5 stars">★★★★★</span></p>' +
         '<p class="tms-love__sub">from 1,000+ reviews</p>' +
+        '<p class="tms-love__cust"><b>2 Million+</b><span>Happy customers</span></p>' +
         '<blockquote>“They get softer after each washing.”</blockquote><p class="tms-love__by">Steve G.</p>' +
         '<div class="tms-trust"><p class="tma-eye">As Featured In</p><p class="tms-press">' +
           PRESS.map(function (x) { return '<img src="' + IMG + "press/" + x[0] + '.png" alt="' + x[1] + '" class="tms-press--' + x[0] + '" loading="lazy">'; }).join("") + "</p>" +

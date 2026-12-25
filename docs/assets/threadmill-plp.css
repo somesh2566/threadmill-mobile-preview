@@ -136,29 +136,38 @@
   .tpl-tcard[aria-pressed="true"] .tpl-meter i.on { background: #fff; }
   /* five-square bars (17 Dec): soft / cool / silky on fabrics, weight on
      thread counts. Square, like the About page's feel guide. */
-  /* matched to the About page's feel guide (user 17 Dec: "it was very clean there"):
-     soft brown squares on pale beige, label over squares, three side by side
-     under a hairline */
-  .tpl-fcard__bars { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--tmh-hair); }
+  /* feel and weight bars (25 Dec, user: the squares felt heavy and "on my face").
+     Two options. A (default) thin lines: label, then a hairline track with a light fill,
+     the three stacked. B (#squares) the About page's squares, smaller and lighter, three
+     side by side. */
+  .tpl-fcard__bars { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--tmh-hair); }
   .tpl-tcard__bars { display: flex; margin-top: 6px; }
-  .tpl-tcard__s { margin-top: -2px; font-size: 12.5px; color: var(--tmh-muted); }
-  .tpl-tcard[aria-pressed="true"] .tpl-tcard__s { color: rgba(255, 255, 255, 0.78); }
-  .tpl-m5 { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-  .tpl-m5__k { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tmh-muted); }
+  .tpl-m5__k { font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(150, 136, 122); }
+  /* A: lines */
+  html.tpl-bars-line .tpl-fcard__bars { display: flex; flex-direction: column; gap: 7px; }
+  html.tpl-bars-line .tpl-fcard__bars .tpl-m5 { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 8px; }
+  html.tpl-bars-line .tpl-tcard__bars .tpl-m5 { display: flex; flex-direction: column; gap: 7px; width: 100%; }
+  .tpl-m5__l { position: relative; display: block; height: 2px; background: rgba(64, 33, 18, 0.1); }
+  .tpl-m5__l i { position: absolute; left: 0; top: 0; bottom: 0; background: rgb(184, 156, 126); }
+  html.tpl-bars-line .tpl-tcard__bars .tpl-m5 > span[role] { display: block; width: 100%; }
+  /* B: squares */
+  html.tpl-bars-sq .tpl-fcard__bars { display: flex; justify-content: space-between; gap: 10px; }
+  html.tpl-bars-sq .tpl-m5 { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
   .tpl-m5__q { display: inline-flex; gap: 2px; }
-  .tpl-m5__q i { width: 7px; height: 7px; background: rgb(226, 216, 200); }   /* smaller (user 18 Dec) */
-  .tpl-m5__q i.on { background: rgb(140, 104, 70); }
+  .tpl-m5__q i { width: 6px; height: 6px; background: rgb(234, 226, 214); }
+  .tpl-m5__q i.on { background: rgb(184, 156, 126); }
   .tpl-fcard__meta { margin-top: 10px; }
   .tpl-tcard[aria-pressed="true"] .tpl-m5__k { color: rgba(255, 255, 255, 0.78); }
-  .tpl-tcard[aria-pressed="true"] .tpl-m5__q i { background: rgba(255, 255, 255, 0.28); }
-  .tpl-tcard[aria-pressed="true"] .tpl-m5__q i.on { background: #fff; }
+  .tpl-tcard[aria-pressed="true"] .tpl-m5__q i, .tpl-tcard[aria-pressed="true"] .tpl-m5__l { background: rgba(255, 255, 255, 0.22); }
+  .tpl-tcard[aria-pressed="true"] .tpl-m5__q i.on, .tpl-tcard[aria-pressed="true"] .tpl-m5__l i { background: #fff; }
 
   /* the guide: two closed rows (Fabric, Thread count) above the choosers; + opens each */
-  .tpl-guide { margin: 4px 0 6px; border-top: 1px solid var(--tmh-hair); }
+  .tpl-guides { margin-top: 36px; }
+  .tpl-guide { margin: 0; border-top: 1px solid var(--tmh-hair); }
   .tpl-guide details { border-bottom: 1px solid var(--tmh-hair); }
   .tpl-guide summary {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 14px 0; font-size: 14px; cursor: pointer; list-style: none;
+    padding: 16px 0; font-family: var(--tm-heading-font, Georgia, serif); font-size: 18px; cursor: pointer; list-style: none;
   }
   .tpl-guide summary::-webkit-details-marker { display: none; }
   .tpl-guide summary b { margin-right: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tmh-muted); }
@@ -375,7 +384,7 @@
 
   /* the store's video and FAQ after "How to choose" get the same rhythm */
   html.tpl-on .tpl-how + .shopify-section { margin-top: 40px; }
-  html.tpl-feel .tpl-grid + .shopify-section { margin-top: 40px; }
+  html.tpl-feel .tpl-guides + .shopify-section { margin-top: 40px; }
   /* the video, moved below the grid, lost its height (the theme sizes it
      as a top-of-page banner): give it the store's own 1.775 shape */
   html.tpl-on [id$="__full_width_banner_NGWdz3"] > div { padding-block: 0 !important; }
@@ -504,4 +513,7 @@
   .tpl-acc summary { padding: 20px 0; font-size: 16px; }
   .tpl-acc details p { font-size: 15px; }
   html.tpl-on .tpl-how + .shopify-section { margin-top: 72px; }
+  html.tpl-feel .tpl-guides + .shopify-section { margin-top: 72px; }
+  .tpl-guides { margin-top: 56px; }
+  .tpl-guide summary { padding: 20px 0; font-size: 20px; }
 }
