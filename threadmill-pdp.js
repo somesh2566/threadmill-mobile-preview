@@ -38,9 +38,12 @@
   // fact strip, two sheets side by side, the reviews first). B: the first
   // design (#b). The page picker or the address's ending (#a / #b) picks;
   // on the store the snippet does (TM_CHOICE.pdp).
-  var OPT = location.hash === "#b" ? "b" : location.hash === "#a" ? "a" : ((window.TM_CHOICE || {}).pdp || "a");
+  // C (25 Dec, the user's "full freedom" option): structured. Four numbered
+  // steps with the chosen value on each line, square segmented choices, the
+  // store's details as six tabs, and the whole range on one scale (#c).
+  var OPT = /^#[abc]$/.test(location.hash) ? location.hash.slice(1) : ((window.TM_CHOICE || {}).pdp || "a");
   window.addEventListener("hashchange", function () {
-    if (/^#[ab]$/.test(location.hash)) location.reload();
+    if (/^#[abc]$/.test(location.hash)) location.reload();
   });
 
   var STORE = "https://threadmillhomelinen.com";
@@ -177,7 +180,7 @@
     });
     var si = d.sizes.indexOf(s);
     var v = ci >= 0 && si >= 0 && d.v.filter(function (x) { return x[1] === ci && x[0] === si; })[0];
-    return page("/products/" + d.handle + (v ? "?variant=" + v[2] : "")) + (/^#[ab]$/.test(location.hash) ? location.hash : "");
+    return page("/products/" + d.handle + (v ? "?variant=" + v[2] : "")) + (/^#[bc]$/.test(location.hash) ? location.hash : "");
   }
 
   function box() {
@@ -404,9 +407,146 @@
       "</div></section>");
   }
 
-  var BOX = el('<div class="tpp' + (OPT === "a" ? " tpa" : "") + '" id="tpp"></div>');
+  /* ---------------- option C: structured -------------------------- */
+  function fixText(t) { return String(t).replace(/C\uFFFDline/g, "Céline"); }   // the mirror's lost é
+  function boxC() {
+    var v = cur(), c = SET.colours[state.c], styles = SET.styles;
+    var shown = SET.colours.map(function (x, i) { return [x, i]; })
+      .filter(function (p) { return styles.length < 2 || p[0].style === state.style; });
+    function step(n, label, val, body) {
+      return '<li class="tpc-step"><p class="tpc-step__h"><span class="tpc-n">0' + n + "</span>" +
+        '<span class="tpc-l">' + label + '</span><span class="tpc-v">' + val + "</span></p>" + body + "</li>";
+    }
+    var h = "";
+    if (COUNT) {
+      h += '<a class="tpc-rate" href="#tpp-reviews"><span class="tpa-stars" aria-hidden="true">★★★★★</span>' +
+        "<b>" + RATING + "</b><span>" + COUNT + " reviews</span></a>";
+    }
+    h += '<p class="tpc-price"><b>' + money(v[3]) + "</b><span>" + sale(v[3]) + " with " + PROMO + " · applied at checkout</span></p>";
+    h += '<ol class="tpc-steps">';
+    // 01 thread count: one joined strip, the sleep words above it
+    var groups = [];
+    TCS.forEach(function (t) {
+      var w = TC_INFO[t].sleep, g = groups[groups.length - 1];
+      if (g && g.w === w) g.n++; else groups.push({ w: w, n: 1 });
+    });
+    h += step(1, "Thread Count", INFO.feel + " · " + INFO.weight,
+      '<div style="--tpp-n:' + TCS.length + '"><div class="tpp-tcg" aria-hidden="true">' + groups.map(function (g) {
+        return '<span style="grid-column:span ' + g.n + '">' + g.w + "</span>";
+      }).join("") + "</div>" +
+      '<ul class="tpc-seg" role="list">' + TCS.map(function (t) {
+        var d = BY_TC[t], on = d === SET;
+        return "<li><a" + (on ? ' class="is-on" aria-current="page"' : "") + ' href="' + esc(link(d)) + '" aria-label="' +
+          t + " thread count, " + TC_INFO[t].sleep + '">' + t + "</a></li>";
+      }).join("") + "</ul></div>");
+    // 02 colour
+    var col = "";
+    if (styles.length > 1) {
+      col += '<div class="tpp-styles" role="tablist">' + styles.map(function (st) {
+        var n = SET.colours.filter(function (x) { return x.style === st; }).length;
+        return '<button type="button" role="tab" data-style="' + esc(st) + '" aria-selected="' + (st === state.style) + '">' +
+          esc(STYLE_LABEL[st] || st) + " <span>" + n + "</span></button>";
+      }).join("") + "</div>";
+    }
+    col += '<ul class="tpa-sw" role="list">' + shown.map(function (p) {
+      var x = p[0], i = p[1], vv = variant(i, state.s);
+      return '<li><button type="button" data-c="' + i + '" aria-pressed="' + (i === state.c) + '"' +
+        (vv && !vv[4] ? ' class="is-out"' : "") + ' title="' + esc(x.name) + '"><img src="' +
+        esc(x.img.replace(/width=\d+/, "width=200")) + '" alt="' + esc(x.name) + '" loading="lazy"></button></li>';
+    }).join("") + "</ul>";
+    h += step(2, "Colour", esc(c.name), col);
+    // 03 size
+    h += step(3, "Size" + (POCKET ? " <i>Deep pocket, up to " + POCKET + '"</i>' : ""), esc(SET.sizes[state.s]),
+      '<ul class="tpc-sizes" role="list">' + SET.sizes.map(function (sz, i) {
+        var vv = variant(state.c, i);
+        return '<li><button type="button" data-s="' + i + '" aria-pressed="' + (i === state.s) + '"' +
+          (!vv || !vv[4] ? ' class="is-out"' : "") + ">" + esc(sz) + "</button></li>";
+      }).join("") + "</ul>");
+    // 04 the add-on
+    var bs = blanketSize(), acs = addonColours();
+    if (state.ac >= acs.length) state.ac = 0;
+    var a = acs[state.ac];
+    if (a) {
+      h += step(4, "Complete the Bed", "Optional",
+        '<div class="tpa-addon"><label><input type="checkbox"' + (state.addon ? " checked" : "") + ">" +
+        (a.img ? '<img src="https://threadmillhomelinen.com/cdn/shop/files/' + esc(a.img) + '&width=120" alt="" loading="lazy">' : "") +
+        "<span>Herringbone Blanket<small>" + esc(a.color) + " · " + bs + "</small></span><em>+" + money(a.sizes[bs][1]) + "</em></label>" +
+        (state.addon ? '<span class="tpp-addon__c">' + acs.map(function (x, i) {
+          return '<button type="button" data-ac="' + i + '" aria-pressed="' + (i === state.ac) + '" title="' + x.color +
+            '" style="background:' + x.hex + '"><span class="visually-hidden">' + x.color + "</span></button>";
+        }).join("") + "</span>" : "") + "</div>");
+    }
+    h += "</ol>";
+    var out = !v[4];
+    h += '<div class="tpp-buy tpc-buy"><span class="tpp-qty"><button type="button" data-q="-1" aria-label="One fewer">−</button>' +
+      "<b>" + state.qty + '</b><button type="button" data-q="1" aria-label="One more">+</button></span>' +
+      '<button type="button" class="tpp-add"' + (out ? " disabled" : "") + ">" +
+      (out ? "Sold Out" : "Add to Cart · " + money(v[3] * state.qty + (state.addon && a ? a.sizes[bs][1] : 0))) + "</button></div>";
+    h += '<ul class="tpc-trust" role="list"><li>Free US shipping</li><li>30-day returns</li><li>Ships in 1–2 days</li></ul>' +
+      '<p class="visually-hidden" role="status" aria-live="polite"></p>';
+    return h;
+  }
+
+  // The store's description and its five accordions as one block of tabs.
+  function tabsC() {
+    var NAME = [[/feature/i, "Details"], [/in the set/i, "In the Set"], [/wash|care/i, "Care"],
+      [/deliver|return/i, "Delivery"], [/size|dimension/i, "Sizes"]];
+    var tabs = [];
+    var desc = content.querySelector(".product__description");
+    var dt = desc && (desc.querySelector(".text-truncator") || desc.querySelector(".rte"));
+    if (dt) {
+      tabs.push(["Overview", '<p class="tpc-desc">' + esc(fixText(dt.textContent.replace(/\s+/g, " ").trim())) + "</p>"]);
+      desc.classList.add("tpp-gone");
+    }
+    [].forEach.call(content.querySelectorAll(".product__accordion"), function (acc) {
+      var sum = acc.querySelector("summary"), body = acc.querySelector(".accordion__body-inner");
+      if (!sum || !body) return;
+      var t = sum.textContent.replace(/\s+/g, " ").trim(), name = t;
+      NAME.forEach(function (n) { if (name === t && n[0].test(t)) name = n[1]; });
+      var txt = fixText(body.textContent);
+      // "- one<br>- two" notes become a list of short lines
+      var html = /^\s*-\s/.test(txt)
+        ? '<ul class="tpc-list">' + txt.split(/(?:^|\n)\s*-\s+/).map(function (x) { return x.replace(/\s+/g, " ").trim(); })
+            .filter(Boolean).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"
+        : '<div class="tpc-rte">' + fixText(body.innerHTML) + "</div>";
+      tabs.push([name, html]);
+      acc.classList.add("tpp-gone");
+    });
+    if (!tabs.length) return null;
+    var box = el('<div class="tpc-tabs"><div class="tpc-tabs__bar" role="tablist">' + tabs.map(function (x, i) {
+        return '<button type="button" role="tab" id="tpc-t' + i + '" aria-controls="tpc-p' + i + '" aria-selected="' + (i === 0) + '">' + x[0] + "</button>";
+      }).join("") + "</div>" + tabs.map(function (x, i) {
+        return '<div class="tpc-tabs__p" role="tabpanel" id="tpc-p' + i + '" aria-labelledby="tpc-t' + i + '"' + (i ? " hidden" : "") + ">" + x[1] + "</div>";
+      }).join("") + "</div>");
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest('[role="tab"]');
+      if (!b) return;
+      [].forEach.call(box.querySelectorAll('[role="tab"]'), function (x) {
+        var on = x === b;
+        x.setAttribute("aria-selected", on);
+        box.querySelector("#" + x.getAttribute("aria-controls")).hidden = !on;
+      });
+    });
+    return box;
+  }
+
+  // The whole range on one line, cool to warm (a column on a phone).
+  function scaleC() {
+    return el('<section class="tpc-range" aria-label="The range"><div class="tpp-wrap">' +
+      '<p class="tpa-eye">The Range</p><h2 class="tpp-h2">From Cool to Cocooning</h2>' +
+      '<p class="tpp-sub">Pick by how you sleep.</p>' +
+      '<ol class="tpc-scale" role="list" style="--tpp-n:' + TCS.length + '">' + TCS.map(function (t) {
+        var d = BY_TC[t], i = TC_INFO[t], on = d === SET;
+        return "<li" + (on ? ' class="is-on"' : "") + '><a href="' + esc(link(d)) + '"' + (on ? ' aria-current="page"' : "") + ">" +
+          '<i class="tpc-dot" aria-hidden="true"></i><b>' + t + '</b><span class="tpc-scale__f">' + i.feel + "</span>" +
+          '<span class="tpc-scale__s">' + i.sleep + " · " + i.weight + "</span>" +
+          '<span class="tpc-scale__p">' + (on ? "You’re here" : "From " + money(d.from)) + "</span></a></li>";
+      }).join("") + "</ol></div></section>");
+  }
+
+  var BOX = el('<div class="tpp' + (OPT === "a" ? " tpa" : OPT === "c" ? " tpc" : "") + '" id="tpp"></div>');
   function draw() {
-    BOX.innerHTML = OPT === "a" ? boxA() : box();
+    BOX.innerHTML = OPT === "a" ? boxA() : OPT === "c" ? boxC() : box();
     fillQuote();
     sticky();
     var v = cur();
@@ -570,7 +710,7 @@
       '<span class="tpp-sticky__p"><b>' + money(v[3]) + "</b><span>" + sale(v[3]) + " with " + PROMO + "</span></span>" +
       '<button type="button" class="tpp-add" tabindex="-1"' + (v[4] ? "" : " disabled") + ">" +
       (v[4] ? "Add to Cart" : "Sold Out") + "</button>" +
-      (OPT === "a" && v[4] ? '<button type="button" class="tpp-now" tabindex="-1">Buy Now</button>' : "");
+      (OPT !== "b" && v[4] ? '<button type="button" class="tpp-now" tabindex="-1">Buy Now</button>' : "");
   }
   STICKY.addEventListener("click", function (e) {
     if (e.target.closest(".tpp-add")) addToCart();
@@ -659,8 +799,9 @@
     // A: the fibre above the title; then, after the details, why, a
     // customer's words and two sheets side by side. B: compare all seven.
     var main = content.closest('[id^="shopify-section-"]');
-    if (OPT === "a") {
+    if (OPT !== "b") {
       if (title) title.insertAdjacentElement("beforebegin", el('<p class="tpa-eye tpa-eye--t">' + esc(fibre) + " · " + esc(SET.weave) + "</p>"));
+      if (OPT === "c") { var tb = tabsC(); if (tb) BOX.insertAdjacentElement("afterend", tb); }
     } else if (main) main.insertAdjacentElement("afterend", compare());
     // Made To Match: matching pieces only, not this set again
     var mine = document.querySelector(".meet-our-sheets-featured__card--highlight");
@@ -677,13 +818,13 @@
       if (OPT === "a") {
         rvSec.insertAdjacentElement("afterend", pickA());
         rvSec.insertAdjacentElement("afterend", whyA());
-      }
+      } else if (OPT === "c") rvSec.insertAdjacentElement("afterend", scaleC());
     } else if (main) {
       if (OPT === "a") {
         main.insertAdjacentElement("afterend", pickA());
         main.insertAdjacentElement("afterend", whyA());
-      }
-      var lastSec = document.querySelector(".tpp-compare, .tpa-pick");
+      } else if (OPT === "c") main.insertAdjacentElement("afterend", scaleC());
+      var lastSec = document.querySelector(".tpp-compare, .tpa-pick, .tpc-range");
       if (lastSec) lastSec.insertAdjacentElement("afterend", faq());
     }
     document.body.appendChild(STICKY);

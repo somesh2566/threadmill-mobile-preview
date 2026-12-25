@@ -36,6 +36,10 @@ window.TM_PAGES = [
   "url": "store/products/threadmill-luxury-supima-cotton-sheets-1200-thread-count-soft-100-cotton-4-pc-bed-sheets-set-king-size-5-star-hotel-quality-with-elasticized-deep-pocket/#b"
  },
  {
+  "label": "Product \u00b7 1200 TC Supima \u00b7 C: structured",
+  "url": "store/products/threadmill-luxury-supima-cotton-sheets-1200-thread-count-soft-100-cotton-4-pc-bed-sheets-set-king-size-5-star-hotel-quality-with-elasticized-deep-pocket/#c"
+ },
+ {
   "label": "Product: Coverlet",
   "url": "store/products/threadmill-coverlet/"
  },
@@ -46,6 +50,10 @@ window.TM_PAGES = [
  {
   "label": "Product \u00b7 800 TC sateen \u00b7 B: compact",
   "url": "store/products/threadmill-800-tc-cotton-sheets/#b"
+ },
+ {
+  "label": "Product \u00b7 800 TC sateen \u00b7 C: structured",
+  "url": "store/products/threadmill-800-tc-cotton-sheets/#c"
  },
  {
   "label": "Product: Cotton blanket",

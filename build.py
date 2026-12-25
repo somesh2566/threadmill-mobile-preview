@@ -324,6 +324,7 @@ def main():
             short = lab[len("Product: "):].replace(" sheets", "")
             picker.append({"label": "Product · " + short + " · A: editorial", "url": url})
             picker.append({"label": "Product · " + short + " · B: compact", "url": url + "#b"})
+            picker.append({"label": "Product · " + short + " · C: structured", "url": url + "#c"})
         else:
             picker.append({"label": lab, "url": url})
     open(os.path.join(OUT, "pages.js"), "w", encoding="utf-8").write(
