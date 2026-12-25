@@ -1,0 +1,62 @@
+{%- comment -%}
+  THREADMILL DESIGN (the Improved mockup, 25 Dec 2026)
+  Load it from layout/theme.liquid, on the line just above </head>:
+      {% render 'threadmill-design' %}
+  Add ?v=before to any page address to see it without this design.
+{%- endcomment -%}
+{%- assign tm_assets = 'threadmill-bb.js' | asset_url | split: 'threadmill-bb.js' | first -%}
+{%- assign tm_sheets = false -%}
+{%- if template.name == 'collection' and collection.handle == 'sheets' -%}{%- assign tm_sheets = true -%}{%- endif -%}
+<script>
+  window.TM_ASSETS = {{ tm_assets | json }};
+  /* The two open choices. Change a word, save, done.
+     about: "a" = five-sided chart + sustainability tiles,  "b" = round chart + sustainability list
+     bars:  "line" = thin line bars,  "squares" = small square bars (Sheet Sets page) */
+  window.TM_CHOICE = { about: "a", bars: "line" };
+  window.TM_BEFORE = /[?&]v=before\b/.test(location.search);
+  if (!window.TM_BEFORE) document.documentElement.classList.add("tm-v-pro");
+</script>
+<link id="tm-mobile-css" rel="stylesheet" href="{{ 'threadmill-mobile.css' | asset_url }}">
+<link id="tm-home-css" rel="stylesheet" href="{{ 'threadmill-home.css' | asset_url }}">
+<link id="tm-about-css" rel="stylesheet" href="{{ 'threadmill-about.css' | asset_url }}">
+{%- if tm_sheets %}
+<link id="tm-plp-css" rel="stylesheet" href="{{ 'threadmill-plp.css' | asset_url }}">
+{%- endif %}
+<script>
+(function () {
+  if (window.TM_BEFORE) {
+    ["tm-mobile-css", "tm-home-css", "tm-about-css", "tm-plp-css"].forEach(function (i) {
+      var l = document.getElementById(i); if (l) l.disabled = true;
+    });
+    return;
+  }
+  /* NEWSLETTER: the design has no newsletter pop-up. Its CSS hides it, and this
+     marks it as closed so the theme cannot open it later and lock scrolling. */
+  var nl = function () {
+    [].forEach.call(document.querySelectorAll("newsletter-popup"), function (p) {
+      p.closed = "true"; if (p.hasAttribute("open") && p.hide) p.hide();
+    });
+  };
+  if (window.customElements) customElements.whenDefined("newsletter-popup").then(function () { setTimeout(nl, 0); });
+  document.addEventListener("DOMContentLoaded", nl);
+  window.addEventListener("load", nl);
+})();
+</script>
+<script src="{{ 'threadmill-bb.js' | asset_url }}" defer></script>
+<script src="{{ 'threadmill-home.js' | asset_url }}" defer></script>
+<script src="{{ 'threadmill-about.js' | asset_url }}" defer></script>
+{%- if tm_sheets %}
+<script>
+  window.TM_LIVE = {
+  {%- for p in collections['sheets'].products -%}
+    {{ p.handle | json }}: [
+    {%- for v in p.variants -%}
+      [{{ v.id }}, {{ v.price | divided_by: 100.0 }}, {% if v.available %}1{% else %}0{% endif %}]{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+    ]{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  };
+</script>
+<script src="{{ 'threadmill-plp-data.js' | asset_url }}" defer></script>
+<script src="{{ 'threadmill-plp.js' | asset_url }}" defer></script>
+{%- endif %}

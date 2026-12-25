@@ -1,0 +1,1109 @@
+/* =====================================================================
+   THREADMILL — new homepage sections (mockup)
+   File: assets/threadmill-home.css       Markup: threadmill-home.js
+   ---------------------------------------------------------------------
+   Written for phones first; since 9 Dec the same sections also show on
+   desktop, with a desktop layer at the end of this file (DESKTOP).
+   Rules for the new sections apply at every width; rules that reshape
+   the store's own sections stay phone-only. Uses the settings from threadmill-mobile.css
+   (--tm-heading-color, --tm-heading-font, --bb-gutter, --bb-card …) so
+   the new sections match the rest of the page. Square corners only:
+   no circles or rounded shapes on anything in this file.
+   ===================================================================== */
+@media screen {
+
+  :root {
+    --tmh-ink: rgb(var(--tm-heading-color, 64, 33, 18));
+    --tmh-muted: var(--bb-muted, rgba(64, 33, 18, 0.62));
+    --tmh-hair: var(--bb-hair, rgba(64, 33, 18, 0.18));
+    --tmh-gut: var(--bb-gutter, 16px);
+    --tmh-card: var(--bb-card, 224px);
+    --tmh-gap: 12px;
+    --tmh-space: 44px;                 /* space above each new section   */
+    --tmh-sale: 127, 52, 36;           /* sale band: deep paprika (R,G,B) */
+    --tmh-panel: 241, 236, 226;        /* oat panel behind tiles          */
+  }
+
+  .tmh {
+    padding: var(--tmh-space) 0 0;
+    color: var(--tmh-ink);
+  }
+  .tmh a { color: inherit; text-decoration: none; }
+  .tmh ul { list-style: none; margin: 0; padding: 0; }
+
+  .tmh-head {
+    padding: 0 var(--tmh-gut);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .tmh-title {
+    margin: 0;
+    font-family: var(--tm-heading-font, Georgia, serif);
+    font-weight: 400;
+    font-size: var(--tm-section-title-size, 26px);
+    line-height: 1.18;
+    color: var(--tmh-ink);
+    text-wrap: balance;
+  }
+  .tmh-sub {
+    margin: 8px auto 0;
+    max-width: 32ch;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--tmh-muted);
+  }
+  .tmh-foot { padding: 22px var(--tmh-gut) 0; text-align: center; }
+  .tmh-btn {                           /* full width, on the page margins */
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 28px;
+    border: 1px solid var(--bb-hair-strong, rgba(64, 33, 18, 0.55));
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ---------------- 3. Sale band ------------------------------------
+     Straight after the hero, in the announcement bar's dark brown and
+     cream so the two read as one offer system. Three offers with large
+     numbers, then the promo code (copy button) and a Shop now button. */
+  .tmh-band {
+    --tmh-band-bg: 64, 33, 18;          /* = the announcement bar */
+    --tmh-band-fg: 240, 240, 237;
+    --tmh-band-hi: 233, 205, 160;      /* warm sand: the numbers */
+    padding: 26px var(--tmh-gut);        /* same above and below; roomier (9 Dec) */
+    background: rgb(var(--tmh-band-bg));
+    color: rgb(var(--tmh-band-fg));
+  }
+  .tmh-band__offers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+  }
+  .tmh-band__offers li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 0 6px;
+  }
+  .tmh-band__offers li + li { border-left: 1px solid rgba(var(--tmh-band-fg), 0.22); }
+  .tmh-band__offers b {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--tm-heading-font, Georgia, serif);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.1;
+    color: rgb(var(--tmh-band-hi));
+    white-space: nowrap;
+  }
+  .tmh-band__offers span {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  /* code box takes the space left; both boxes 40px tall, 10px apart, and
+     the pair spans exactly the 16px side margins (min-width:0 lets the
+     code box shrink instead of pushing Shop now past the edge) */
+  .tmh-band__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .tmh-band__code {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: 40px;
+    padding-left: 12px;
+    border: 1px dashed rgba(var(--tmh-band-fg), 0.6);
+  }
+  .tmh-band__code-l {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-right: 8px;
+  }
+  .tmh-band__code-v {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: rgb(var(--tmh-band-hi));
+  }
+  .tmh-band__copy {
+    margin-left: auto;
+    height: 100%;
+    padding: 0 10px !important;
+    border: 0 !important;
+    border-left: 1px dashed rgba(var(--tmh-band-fg), 0.6) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: rgb(var(--tmh-band-fg)) !important;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 10px !important;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    min-width: 78px;                   /* "Copied ✓" fits without the box jumping */
+    cursor: pointer;
+  }
+  .tmh-band__note {
+    margin: 14px 0 0 !important;
+    font-size: 11px;
+    line-height: 1.45;
+    color: rgba(var(--tmh-band-fg), 0.8);
+  }
+  .tmh-band__note b { font-weight: 600; letter-spacing: 0.06em; color: rgb(var(--tmh-band-fg)); }
+  .tmh-band.is-copied .tmh-band__copy { color: rgb(var(--tmh-band-hi)) !important; }
+  .tmh-band__shop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 18px;
+    background: rgb(var(--tmh-band-fg));
+    color: rgb(var(--tmh-band-bg)) !important;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+
+  /* ---------------- shared swipe row (bundles) ------------------------
+     Same geometry as the other product rows: 224px cards, 12px gap, the
+     next card peeking in so it's obvious the row swipes. */
+  .tmh-row {
+    display: flex;
+    gap: var(--tmh-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--tmh-gut);
+    padding: 0 var(--tmh-gut) 6px !important;
+    scrollbar-width: none;
+  }
+  .tmh-row::-webkit-scrollbar { display: none; }
+  .tmh-card {
+    flex: 0 0 var(--tmh-card);
+    scroll-snap-align: start;
+  }
+  .tmh-card__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    background: rgb(var(--tmh-panel));
+    overflow: hidden;
+  }
+  .tmh-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tmh-badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    padding: 5px 8px;
+    background: rgb(var(--tmh-sale));
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .tmh-card__name {
+    display: block;
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .tmh-card__price { display: block; margin-top: 4px; font-size: 14px; }
+  .tmh-card__price s { color: var(--tmh-muted); }
+  .tmh-card__price b { font-weight: 600; color: rgb(var(--tmh-sale)); }
+
+  /* ---------------- 7. Shop by fabric | colour ----------------------- */
+  /* Square switch (no rounded shapes anywhere on the new sections). */
+  .tmh-seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 var(--tmh-gut) 22px;
+    border: 1px solid var(--tmh-hair);
+  }
+  .tmh-seg button {
+    min-height: 46px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--tmh-muted);
+    font: inherit;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .tmh-seg button[aria-selected="true"] {
+    background: var(--tmh-ink);
+    color: #fff;
+  }
+  /* Fabric cards — Boll & Branch "Shop by fabric": a close-up of the cloth
+     filling a tall card, the feel as a small cream tag at the top centre,
+     then name (serif) and one line. Cards are wider than product cards
+     (80% of the screen) so the texture reads; the next one peeks in. */
+  .tmh-row--fab .tmh-fab {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+  .tmh-fab__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 500 / 670;           /* the store's fabric photos, uncropped */
+    overflow: hidden;
+    background: rgb(var(--tmh-panel));
+  }
+  /* Zoomed so only the weave shows: also crops away the callout labels
+     printed on the store's detail photos. */
+  .tmh-fab__media img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .tmh-fab__tag {                     /* bottom centre: the store photos
+                                        carry their logo / seal top left */
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 7px 14px;
+    background: rgb(236, 228, 214);
+    color: var(--tmh-ink);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .tmh-fab__name {
+    display: block;
+    margin-top: 14px;
+    font-family: var(--tm-heading-font, Georgia, serif);
+    font-size: 21px;
+    line-height: 1.2;
+  }
+  .tmh-fab__text {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--tmh-muted);
+  }
+  .tmh-fab__shop {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  /* The live "Shop by Color" section, moved inside the colour tab: its
+     own eyebrow and title would repeat the tab label. */
+  .tmh-panel[data-panel="colour"] > .shopify-section > div {
+    padding-block-start: 0 !important;
+  }
+  .tmh-panel[data-panel="colour"] .holiday-colors__intro > :is(.holiday-colors__eyebrow, .section__heading) {
+    display: none;
+  }
+  .tmh-panel[data-panel="colour"] .holiday-colors__intro {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  /* Its colour chips had round swatches and rounded corners. */
+  .tmh-panel[data-panel="colour"] :is(button, a, span, img, div) {
+    border-radius: 0 !important;
+  }
+
+  /* ---------------- 8. Jacquard: film on top, products below -------- */
+  .tmh-film {                         /* edge to edge, no side borders */
+    position: relative;
+    display: block;
+    margin: 0 0 20px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #2b211c;
+  }
+  .tmh-film img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.92;
+  }
+  .tmh-film::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.5), rgba(0,0,0,0) 40%);
+  }
+  .tmh-film__play {                    /* square play button */
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 60px; height: 60px;
+    margin: -30px 0 0 -30px;
+    background: rgba(255,255,255,.9);
+    z-index: 1;
+  }
+  .tmh-film__play::before {
+    content: "";
+    position: absolute;
+    left: 24px; top: 19px;
+    border-left: 17px solid var(--tmh-ink);
+    border-top: 11px solid transparent;
+    border-bottom: 11px solid transparent;
+  }
+  .tmh-film__tag {
+    position: absolute;
+    left: 12px; top: 12px;
+    padding: 5px 9px;
+    background: rgba(255,255,255,.9);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    z-index: 1;
+  }
+  .tmh-film__cta {
+    position: absolute;
+    left: 16px; bottom: 18px;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    z-index: 1;
+  }
+  .tmh-card__meta { display: block; margin-top: 2px; font-size: 13px; color: var(--tmh-muted); }
+  .tmh-row--jac .tmh-card__price { color: var(--tmh-ink); }
+
+  /* ---------------- 9. All Season Blankets: the stack ---------------
+     Just the photo. Each blanket is one tap target (a link straight to
+     that colour), with no dots or labels on top of the image. */
+  .tmh-stack .tmh-head { margin-bottom: 16px; }
+  .tmh-stack__pic {                   /* edge to edge, like the film */
+    position: relative;
+    margin: 0;
+    aspect-ratio: 4 / 3;               /* the stack photo is 900 x 675  */
+    overflow: hidden;
+    background: rgb(var(--tmh-panel));
+  }
+  .tmh-stack__photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tmh-stack__bands { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(4, 1fr); }
+  .tmh-stack__bands[hidden] { display: none; }
+  .tmh-band-img { background-size: cover; background-position: center 60%; }
+  .tmh-hit {
+    position: absolute;
+    left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    -webkit-tap-highlight-color: rgba(255,255,255,.15);
+  }
+  /* Each blanket wears its colour name and an arrow, so it reads as a
+     button: shoppers see they can tap a colour without being told. */
+  .tmh-hit__label {
+    margin-left: 12px;
+    padding: 7px 10px;
+    background: rgba(248, 246, 241, .94);
+    color: var(--tmh-ink);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  }
+  .tmh-hit:active .tmh-hit__label { background: var(--tmh-ink); color: #fff; }
+  .tmh-hit:active { background: rgba(255,255,255,.15); }
+  /* The theme hides empty links (a:empty), so each tap area carries its
+     blanket's name as text that only screen readers see. */
+  .tmh-sr {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---------------- Instagram: continuous strip ----------------------
+     Bigger than before (120px squares) and always moving: the row drifts
+     left in an endless loop, ~40s per lap. Touching it pauses it. */
+  html.tmh-on .section--social-media-highlights .section-default {
+    padding-block: 32px 12px !important;
+  }
+  html.tmh-on .section--social-media-highlights .section__heading {
+    margin-bottom: 14px;
+  }
+  html.tmh-on .section--social-media-highlights social-media-highlights-slider[hidden] {
+    display: none !important;
+  }
+  html.tmh-on .section--social-media-highlights .button--smh {
+    margin-top: 18px !important;     /* theme pulled it up over the posts */
+    transform: none !important;
+    top: 0 !important;
+  }
+  .tmh-ig {
+    overflow: hidden;
+    margin-inline: calc(-1 * var(--tmh-gut));
+  }
+  .tmh-ig__track {
+    display: flex;
+    gap: 6px;
+    width: max-content;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+    animation: tmh-ig-scroll 40s linear infinite;
+  }
+  .tmh-ig:active .tmh-ig__track { animation-play-state: paused; }
+  .tmh-ig__track li { flex: 0 0 120px; }
+  .tmh-ig__track img {
+    width: 120px; height: 120px;
+    object-fit: cover;
+    display: block;
+  }
+  @keyframes tmh-ig-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }   /* one full set: loops seamlessly */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tmh-ig { overflow-x: auto; }
+    .tmh-ig__track { animation: none; }
+  }
+}
+
+/* =====================================================================
+   SQUARE CORNERS — homepage, both "After" and "Improved"
+   Requested 8 Dec: no circles or rounded corners anywhere, only
+   rectangles and squares (colour swatches, arrows, dots, badges too).
+   ===================================================================== */
+@media screen {
+  html.tmh-on body * {
+    border-radius: 0 !important;
+  }
+}
+
+/* =====================================================================
+   IMPROVED VERSION (?v=pro) — Claude's recommendations on top of the
+   agreed layout. Each block says what changed and why.
+   ===================================================================== */
+@media screen and (max-width: 749px) {
+
+  /* P1 (pinned pills) removed at the user's request, 8 Dec: the pills
+     scroll away with the page. */
+
+  /* P2  Shorter hero: 68% → 54% of the screen (Brooklinen ≈ 52%).
+     Why: the sale band and the first bundle now show on screen one. */
+  /* The theme sizes the hero box to 75% of the screen; set the box,
+     and let the photo and the words fill it. */
+  html.tmh-pro .section-hero-banner :is(.hero-banner, .hero__inner) {
+    min-height: 0 !important;
+    height: 54svh !important;
+  }
+  html.tmh-pro .section-hero-banner :is(.hero__media, .hero__content) {
+    min-height: 0 !important;
+    height: 100% !important;
+  }
+  html.tmh-pro .section-hero-banner .hero__content {
+    padding-block: 24px !important;
+    justify-content: center !important;
+  }
+
+}
+@media screen {
+  /* P8  No newsletter pop-up on arrival.
+     Why: it darkened the whole first screen with no offer attached. */
+  html.tmh-pro :is(newsletter-popup, .newsletter-popup, .section-newsletter-popup) {
+    display: none !important;
+  }
+
+  /* P9  One rhythm: 48px above every section, same title size. */
+  html.tmh-pro .tmh { --tmh-space: 48px; }
+
+  /* P4  Shop by category: compact 2 x 2 grid (Brooklinen-style small tiles)
+     instead of 310px cards with text and a button each. ~300px vs 620px. */
+  .tmh-cats__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 10px;
+    padding: 0 var(--tmh-gut) !important;
+  }
+  .tmh-cats__grid a { display: block; color: var(--tmh-ink); text-decoration: none; }
+  .tmh-cats__img {                     /* taller, editorial tiles */
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: rgb(var(--tmh-panel));
+  }
+  .tmh-cats__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tmh-cats__name {                    /* same type as the fabric cards */
+    display: block;
+    margin-top: 12px;
+    font-family: var(--tm-heading-font, Georgia, serif);
+    font-size: 19px;
+    line-height: 1.2;
+  }
+  .tmh-cats__shop {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: var(--tmh-muted);
+  }
+
+  /* P7  Journal: compact rows, three to a page; the pages swipe sideways
+     and turn on their own. One set fills the width with nothing of the
+     next set showing (user's call, 8 Dec): a page is the row's full
+     content width (the screen minus its two 16px margins), and the gap
+     between pages is two margins wide, so the next page starts just
+     off-screen. The scroll line shows there is more. */
+  .tmh-row--jr { align-items: flex-start; gap: calc(2 * var(--tmh-gut)) !important; }
+  .tmh-jr {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+    border-top: 1px solid var(--tmh-hair);
+  }
+  .tmh-jr li { border-bottom: 1px solid var(--tmh-hair); }
+  .tmh-jr a {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 0;
+  }
+  .tmh-jr__img { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: rgb(var(--tmh-panel)); }
+  .tmh-jr__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tmh-jr__t { font-family: var(--tm-heading-font, Georgia, serif); font-size: 17px; line-height: 1.3; }
+
+}
+
+/* =====================================================================
+   BLANKET QUICK VIEW (added 8 Dec 2026)
+   Tapping a blanket in the stack opens it in a bottom sheet on the same
+   page, instead of leaving the homepage. Square corners like the rest.
+   ===================================================================== */
+@media screen {
+  html.tmh-qv-open, html.tmh-qv-open body { overflow: hidden !important; }
+  .tmh-qv { position: fixed; inset: 0; z-index: 3000; }
+  .tmh-qv[hidden] { display: none; }
+  .tmh-qv__scrim {
+    position: absolute; inset: 0;
+    background: rgba(29, 20, 16, .45);
+    opacity: 0; transition: opacity .25s ease;
+  }
+  .tmh-qv__sheet {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    max-height: 90%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgb(var(--tm-page-bg, 248, 246, 241));
+    transform: translateY(100%);
+    transition: transform .28s cubic-bezier(.2, .8, .2, 1);
+    padding-bottom: 18px;
+  }
+  .tmh-qv.is-open .tmh-qv__scrim { opacity: 1; }
+  .tmh-qv.is-open .tmh-qv__sheet { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .tmh-qv__scrim, .tmh-qv__sheet { transition: none; }
+  }
+  .tmh-qv__close {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    width: 40px; height: 40px;
+    border: 0; background: rgba(248, 246, 241, .94);
+    color: var(--tmh-ink); font-size: 16px; cursor: pointer;
+  }
+  .tmh-qv__pics { margin: 0 !important; padding: 0 !important; gap: 0 !important; }
+  .tmh-qv__pics li { flex: 0 0 100%; scroll-snap-align: start; list-style: none; }
+  .tmh-qv__pics img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: rgb(var(--tmh-panel)); }
+  .tmh-qv__pics + .bb-progress { margin-top: 0 !important; }
+  .tmh-qv__body { padding: 18px var(--tmh-gut) 0; }
+  .tmh-qv__eyebrow {
+    margin: 0 0 6px; font-size: 11px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--tmh-muted);
+  }
+  .tmh-qv__title {
+    margin: 0; font-family: var(--tm-heading-font, Georgia, serif);
+    font-size: 24px; line-height: 1.2; font-weight: 400;
+  }
+  .tmh-qv__price { margin: 6px 0 16px; font-size: 18px; font-weight: 600; }
+  .tmh-qv__label { margin: 0 0 8px; font-size: 13px; color: var(--tmh-muted); }
+  .tmh-qv__label b { color: var(--tmh-ink); font-weight: 600; }
+  .tmh-qv__swatches, .tmh-qv__sizes { display: flex; gap: 8px; margin-bottom: 18px; }
+  .tmh-qv__sw {
+    width: 40px; height: 40px; padding: 0; cursor: pointer;
+    border: 1px solid rgba(0,0,0,.12);
+    outline-offset: 2px;
+  }
+  .tmh-qv__sw[aria-checked="true"] { outline: 2px solid var(--tmh-ink); }
+  .tmh-qv__sz {
+    flex: 1; height: 44px; cursor: pointer;
+    border: 1px solid var(--tmh-hair); background: transparent;
+    color: var(--tmh-ink); font-size: 14px;
+  }
+  .tmh-qv__sz[aria-checked="true"] { border-color: var(--tmh-ink); background: var(--tmh-ink); color: #fff; }
+  .tmh-qv__sz:disabled { color: #b9b0a6; text-decoration: line-through; cursor: not-allowed; }
+  .tmh-qv__add {
+    width: 100%; height: 52px; border: 0; cursor: pointer;
+    background: var(--tmh-ink); color: #fff;
+    font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .tmh-qv__add.is-done { background: rgb(var(--tmh-sale)); }
+  .tmh-qv__note { margin: 14px 0 10px; font-size: 14px; line-height: 1.5; color: var(--tmh-muted); }
+  .tmh-qv__more { font-size: 13px; letter-spacing: .06em; color: var(--tmh-ink); text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* =====================================================================
+   PROMISES ROW (Improved, added 8 Dec 2026)
+   The store's trust section was a slider of white cards on brown, seen
+   one at a time. Here all four sit in one line: white line icons and
+   white text straight on the brand brown, no card backgrounds.
+   ===================================================================== */
+@media screen {
+  .tmh-trust {
+    background: rgb(64, 33, 18);
+    color: #fff;
+    padding: 26px 8px 24px !important;
+    margin-top: var(--tmh-space);
+  }
+  .tmh-trust__row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+  }
+  .tmh-trust__row li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .tmh-trust__icon { display: block; width: 26px; height: 26px; color: #fff; }
+  .tmh-trust__icon svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+  .tmh-trust__icon svg[fill="none"] { fill: none; }
+  /* short, light labels: regular weight, normal case, one line each */
+  .tmh-trust__t {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.88);
+  }
+}
+
+/* =====================================================================
+   SHOP BY COLOUR AS SWATCHES (added 8 Dec 2026)
+   Eight dot-and-name pills scrolled sideways, so most colours were off
+   screen. Now: "Holiday" text chip + seven 34px square swatches on one
+   line, no scrolling, and the chosen colour named underneath.
+   (32px squares, 5px apart: all eight fit the 358px content width.)
+   ===================================================================== */
+@media screen {
+  .holiday-colors__tabs.tmh-swatches {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px !important;
+    overflow: visible !important;
+    padding: 4px 0 0 !important;        /* the theme already pads the panel */
+    margin: 0 !important;
+    scrollbar-width: none;
+  }
+  .holiday-colors__tabs.tmh-swatches::-webkit-scrollbar { display: none; }
+  .holiday-colors__tabs.tmh-swatches + .bb-progress { display: none !important; }
+  /* the Holiday chip: gift icon + word, same height as a swatch */
+  .tmh-swatches .tmh-sw-chip {
+    flex: 0 0 auto;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    height: 32px !important;
+    min-height: 0 !important;
+    padding: 0 8px !important;
+    border: 1px solid var(--tmh-hair) !important;
+    background: transparent !important;
+    font-size: 11px !important;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--tmh-ink);
+  }
+  .tmh-swatches .tmh-sw-chip .tmh-sw-gift { flex: 0 0 14px; display: block; }   /* takes the text colour: brown, white when chosen */
+  /* each colour: a plain square of that colour, no label */
+  .tmh-swatches .tmh-sw {
+    position: relative;
+    flex: 0 0 32px;
+    width: 32px !important;
+    height: 32px !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    font-size: 0 !important;
+    color: transparent !important;
+    overflow: hidden;
+  }
+  .tmh-swatches .tmh-sw .holiday-colors__dot {
+    position: absolute; inset: 0;
+    width: 100% !important; height: 100% !important;
+    margin: 0 !important;
+    box-shadow: inset 0 0 0 1px rgba(64, 33, 18, 0.18);   /* shows White */
+  }
+  /* chosen: a dark frame with a gap, the usual swatch cue */
+  .tmh-swatches [role="tab"][aria-selected="true"] {
+    outline: 2px solid var(--tmh-ink) !important;
+    outline-offset: 2px;
+  }
+  .tmh-swatches .tmh-sw-chip[aria-selected="true"] {
+    outline: none !important;
+    border-color: var(--tmh-ink) !important;
+    background: var(--tmh-ink) !important;
+    color: #fff;
+  }
+  .tmh-sw-cap {
+    margin: 12px 0 4px !important;
+    font-size: 13px;
+    color: var(--tmh-muted);
+  }
+  .tmh-sw-cap b { color: var(--tmh-ink); font-weight: 600; }
+
+  /* ---------------- customer reviews: one at a time ----------------
+     The store's own review slider, one review per screen with nothing of
+     the next or previous showing (user, 8 Dec). The slider runs to both
+     screen edges and each slide is the full width with the usual 16px
+     margins inside it, so the text lines up with the heading (left, as
+     on the live store) and a swipe shows a 32px gap between reviews. */
+  .swiper.tmh-rv-centred {
+    margin-left: calc(-1 * var(--tmh-gut)) !important;
+    margin-right: calc(-1 * var(--tmh-gut)) !important;
+  }
+  .swiper.tmh-rv-centred .swiper-slide {
+    width: 100% !important;
+    padding: 0 32px !important;         /* roomier than the 16px page margin (user, 8 Dec) */
+    margin: 0 !important;
+    box-sizing: border-box;
+  }
+  /* Review text starts on the left like the live store, and is justified
+     so every full line reaches the right margin too: the space left and
+     right of the review is then the same 16px (a ragged right edge left
+     20-60px on the right). Hyphenation keeps word gaps even; the last
+     line stays left. */
+  .swiper.tmh-rv-centred .testimonial__quote,
+  .swiper.tmh-rv-centred .testimonial__quote p {
+    text-align: justify !important;
+    text-align-last: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+}
+
+/* the desktop-only extras are hidden on phones */
+@media screen and (max-width: 749px) {
+  .tmh-stack__all, .tmh-arrows { display: none !important; }
+}
+
+/* =====================================================================
+   DESKTOP (750px and up) — added 9 Dec 2026
+   The phone mockup's language carried to the desktop homepage: the same
+   warm off-white page, brand-brown serif titles, square corners, the
+   sale band in the announcement-bar brown, and the same new sections.
+   Desktop standards: titles on the left with square arrows on the right
+   of each swipe row, 4 products / 3 fabrics / 3 articles across, 24px
+   gutters between cards, 96px between sections, hover states for a
+   mouse, and the theme's own side margins so the new sections line up
+   with the store's.
+   ===================================================================== */
+@media screen and (min-width: 750px) {
+
+  /* sections the script cut stay cut: the theme's desktop CSS gives the
+     brand-video banner display:flex, which beat the hidden attribute and
+     put it under the "Hotel-Like Comfort" banner (10 Dec) */
+  html.tmh-on main > .shopify-section[hidden] { display: none !important; }
+
+  /* -- the page: one tone, brown serif titles (same tokens as phones) -- */
+  :root {
+    --tm-page-bg: 248, 246, 241;
+    --tm-heading-color: 64, 33, 18;
+    --tm-heading-font: "Iowan Old Style", "New York", "Newsreader", Georgia, serif;
+    --font-heading-family: var(--tm-heading-font);
+    --tmh-gut: var(--container-gutter, 4.8vw);
+    --tmh-gap: 24px;
+    --tmh-space: 96px;
+  }
+  :root,
+  .color-scheme-1,
+  .color-scheme-4,
+  .color-scheme-5feba9b2-8d8e-4d85-9187-2bdedbf6b16e {
+    --color-background: var(--tm-page-bg);
+    --gradient-background: rgb(var(--tm-page-bg));
+  }
+  :root,
+  .color-scheme-1,
+  .color-scheme-4,
+  .color-scheme-5,
+  .color-scheme-5feba9b2-8d8e-4d85-9187-2bdedbf6b16e {
+    --color-heading-text: var(--tm-heading-color);
+  }
+  body { background-color: rgb(var(--tm-page-bg)); }
+  .header__logo-image { mix-blend-mode: multiply; }   /* white JPG box on cream */
+  .header__logo { z-index: auto !important; }
+  html.tmh-pro .tmh { --tmh-space: 96px; }
+
+  /* Improved: a shorter hero, as on phones (P2), so the sale band sits on
+     the first screen of a 1440 x 900 laptop instead of under the fold. */
+  html.tmh-pro .section-hero-banner :is(.hero-banner, .hero__inner) {
+    min-height: 0 !important;
+    height: 66vh !important;
+  }
+  html.tmh-pro .section-hero-banner :is(.hero__media, .hero__content) {
+    min-height: 0 !important;
+    height: 100% !important;
+  }
+
+  /* -- titles: left, with the row's arrows on the right -------------- */
+  .tmh-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 32px;
+    align-items: end;
+    margin-bottom: 32px;
+    text-align: left;
+  }
+  .tmh-head > :not(.tmh-arrows) { grid-column: 1; }
+  .tmh-title { font-size: 38px; line-height: 1.15; }
+  .tmh-sub { margin: 10px 0 0; max-width: 60ch; font-size: 16px; }
+  .tmh-arrows { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 8px; }
+  .tmh-arrow {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid var(--tmh-hair-strong, rgba(64, 33, 18, 0.4));
+    border-radius: 0;
+    background: transparent;
+    color: var(--tmh-ink);
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+  }
+  .tmh-arrow:hover:not(:disabled) { background: var(--tmh-ink); color: #fff; }
+  .tmh-arrow:disabled { opacity: 0.3; cursor: default; }
+  .tmh-arrow:focus-visible { outline: 2px solid var(--tmh-ink); outline-offset: 2px; }
+
+  .tmh-foot { padding-top: 40px; text-align: center; }
+  .tmh-btn {
+    display: inline-flex;
+    width: auto;
+    min-width: 280px;
+    min-height: 52px;
+    transition: background-color .2s, color .2s;
+  }
+  .tmh-btn:hover { background: var(--tmh-ink); color: #fff !important; border-color: var(--tmh-ink); }
+
+  /* -- swipe rows: N across, scroll by arrow or trackpad ------------- */
+  .tmh-row { padding: 0 var(--tmh-gut) !important; scroll-behavior: smooth; }
+  .tmh-row.tmh-drag { cursor: grab; }
+  .tmh-row.tmh-dragging { cursor: grabbing; user-select: none; }
+  .tmh-row.tmh-dragging a { cursor: grabbing; }
+  .tmh-card { flex: 0 0 calc((100% - 3 * var(--tmh-gap)) / 4); }     /* 4 bundles */
+  .tmh-card__media img { transition: transform .6s ease; }
+  .tmh-card a:hover .tmh-card__media img,
+  .tmh-fab a:hover img,
+  .tmh-cats__grid a:hover img,
+  .tmh-jr a:hover img { transform: scale(1.03); }
+  .tmh-fab__media img, .tmh-cats__img img, .tmh-jr__img img { transition: transform .6s ease; }
+  .tmh-card__name { margin-top: 16px; font-size: 16px; }
+  .tmh-card__price { margin-top: 6px; font-size: 15px; }
+  .tmh-badge { left: 14px; top: 14px; padding: 6px 10px; }
+
+  /* -- sale band: offers left, code and button right ----------------- */
+  .tmh-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "offers actions" "offers note";
+    column-gap: 64px;
+    align-items: center;
+    padding: 36px var(--tmh-gut);
+  }
+  .tmh-band__offers { grid-area: offers; max-width: 760px; }
+  .tmh-band__offers li { gap: 8px; padding: 4px 20px; }
+  .tmh-band__offers b { font-size: 30px; }
+  .tmh-band__offers span { font-size: 11px; letter-spacing: 0.14em; }
+  .tmh-band__actions {
+    grid-area: actions;
+    grid-template-columns: 300px auto;
+    gap: 12px;
+    margin-top: 0;
+    align-self: end;
+  }
+  .tmh-band__code { height: 48px; padding-left: 16px; }
+  .tmh-band__code-l { font-size: 10px; margin-right: 10px; }
+  .tmh-band__code-v { font-size: 15px; }
+  .tmh-band__copy { padding: 0 16px !important; font-size: 11px !important; min-width: 96px; }
+  .tmh-band__copy:hover { color: rgb(var(--tmh-band-hi)) !important; }
+  .tmh-band__shop { height: 48px; padding: 0 32px; font-size: 12px; transition: background-color .2s; }
+  .tmh-band__shop:hover { background: rgb(var(--tmh-band-hi)); }
+  .tmh-band__note { grid-area: note; align-self: start; margin: 12px 0 0 !important; font-size: 13px; }
+
+  /* -- find your bedding: switch, 3 fabrics across ------------------- */
+  .tmh-seg { width: 440px; margin: 0 var(--tmh-gut) 32px; }
+  .tmh-seg button { min-height: 48px; }
+  .tmh-seg button:not([aria-selected="true"]):hover { color: var(--tmh-ink); }
+  .tmh-switch:has([data-panel="fabric"][hidden]) .tmh-arrows { visibility: hidden; }
+  .tmh-row--fab .tmh-fab { flex: 0 0 calc((100% - 2 * var(--tmh-gap)) / 3); }
+  .tmh-fab__name { margin-top: 18px; font-size: 24px; }
+  .tmh-fab__text { font-size: 15px; }
+  .tmh-fab__tag { padding: 8px 16px; }
+
+  /* the colour tab: bigger squares, on the left under the switch */
+  .holiday-colors__tabs.tmh-swatches {
+    justify-content: flex-start;
+    gap: 10px !important;
+    padding: 8px 0 0 !important;
+  }
+  .tmh-swatches .tmh-sw { flex: 0 0 40px; width: 40px !important; height: 40px !important; }
+  .tmh-swatches .tmh-sw-chip { height: 40px !important; padding: 0 14px !important; font-size: 12px !important; }
+  .tmh-swatches .tmh-sw-chip .tmh-sw-gift { flex-basis: 16px; width: 16px; height: 16px; }
+  .tmh-sw-cap { margin: 16px 0 8px !important; font-size: 14px; }
+
+  /* -- jacquard: the film beside a 2 x 2 of products ------------------ */
+  .tmh-jacquard {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: var(--tmh-gap);
+    padding-inline: var(--tmh-gut);
+  }
+  .tmh-jacquard > .tmh-head { grid-column: 1 / -1; padding: 0; }
+  .tmh-film { margin: 0; aspect-ratio: auto; min-height: 520px; }
+  .tmh-film__play { width: 76px; height: 76px; margin: -38px 0 0 -38px; transition: background-color .2s; }
+  .tmh-film__play::before { left: 30px; top: 24px; border-left-width: 22px; border-top-width: 14px; border-bottom-width: 14px; }
+  .tmh-film:hover .tmh-film__play { background: #fff; }
+  .tmh-film__tag { left: 20px; top: 20px; }
+  .tmh-film__cta { left: 24px; bottom: 24px; font-size: 14px; }
+  .tmh-row--jac {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px var(--tmh-gap);
+    overflow: visible;
+    padding: 0 !important;
+  }
+  .tmh-row--jac .tmh-card { flex: none; }
+
+  /* -- blankets: words on the left, the stack photo on the right ------ */
+  .tmh-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    column-gap: 64px;
+    align-items: center;
+    padding-inline: var(--tmh-gut);
+  }
+  .tmh-stack .tmh-head { display: block; padding: 0; margin: 0; }
+  .tmh-stack .tmh-sub { margin-bottom: 32px; }
+  .tmh-stack__all { display: inline-flex; }
+  .tmh-hit { cursor: pointer; }
+  .tmh-hit__label { margin-left: 24px; padding: 10px 16px; font-size: 12px; transition: background-color .2s, color .2s; }
+  .tmh-hit:hover .tmh-hit__label { background: var(--tmh-ink); color: #fff; }
+  .tmh-hit:hover { background: rgba(255, 255, 255, .12); }
+
+  /* -- shop by category (Improved): 4 across ------------------------- */
+  .tmh-cats__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px var(--tmh-gap); }
+  .tmh-cats__name { margin-top: 16px; font-size: 22px; }
+
+  /* -- journal: each set of three is a row of three cards ------------ */
+  .tmh-jr {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--tmh-gap);
+    border-top: 0;
+  }
+  .tmh-jr li { border-bottom: 0; }
+  .tmh-jr a { grid-template-columns: 1fr; gap: 16px; padding: 0; align-items: start; }
+  .tmh-jr__img { aspect-ratio: 3 / 2; }
+  .tmh-jr__t { font-size: 21px; line-height: 1.3; }
+
+  /* -- promises: one line, icon beside its words --------------------- */
+  .tmh-trust { padding: 40px var(--tmh-gut) !important; }
+  .tmh-trust__row { max-width: 1120px; margin: 0 auto !important; gap: 24px; }
+  .tmh-trust__row li { flex-direction: row; justify-content: center; gap: 14px; }
+  .tmh-trust__icon { width: 30px; height: 30px; }
+  .tmh-trust__t { font-size: 15px; }
+
+  /* -- instagram strip: bigger squares ------------------------------- */
+  .tmh-ig__track { gap: 8px; animation-duration: 60s; }
+  .tmh-ig:hover .tmh-ig__track { animation-play-state: paused; }
+  .tmh-ig__track li { flex-basis: 240px; }
+  .tmh-ig__track img { width: 240px; height: 240px; }
+
+  /* -- customer reviews: three per view, none peeking, text justified */
+  .swiper.tmh-rv-desk { overflow: hidden !important; }
+  /* the theme set the reviews 36px further in than every other section */
+  html.tmh-on .section-testimonials .testimonials__content { padding-inline: 0 !important; }
+  .swiper.tmh-rv-desk .testimonial__quote,
+  .swiper.tmh-rv-desk .testimonial__quote p {
+    text-align: justify !important;
+    text-align-last: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  /* -- blanket quick view: a centred window, photos beside details ---- */
+  .tmh-qv__sheet {
+    left: 50%;
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    width: min(1040px, 92vw);
+    max-height: 86vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    padding-bottom: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translate(-50%, -46%);
+    transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .2s ease;
+  }
+  .tmh-qv.is-open .tmh-qv__sheet { transform: translate(-50%, -50%); opacity: 1; }
+  .tmh-qv__pics {
+    display: flex !important;
+    flex-direction: column;
+    max-height: 86vh;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scroll-snap-type: none;
+    padding: 0 !important;             /* not the page margins of a row */
+    gap: 4px !important;
+  }
+  .tmh-qv__pics li { flex: none; }
+  .tmh-qv__body { max-height: 86vh; overflow-y: auto; padding: 48px 44px 36px; }
+  .tmh-qv__title { font-size: 30px; }
+  .tmh-qv__sw { width: 44px; height: 44px; }
+  .tmh-qv__sz { height: 48px; }
+  .tmh-qv__sz:not(:disabled):hover { border-color: var(--tmh-ink); }
+  .tmh-qv__add:hover { background: rgb(var(--tmh-sale)); }
+}

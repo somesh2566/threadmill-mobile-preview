@@ -1,0 +1,75 @@
+THREADMILL: PUT THE NEW DESIGN ON YOUR SHOPIFY STORE
+=====================================================
+
+What is in this folder
+  assets/    9 code files + 19 photos, all for the theme's Assets folder
+  snippets/  threadmill-design.liquid (switches the design on)
+
+Time: about 20 minutes. The live store stays untouched until the last step,
+and the old theme stays in your library as a one-click way back.
+
+
+1. MAKE A COPY OF THE LIVE THEME
+   Shopify admin > Online Store > Themes
+   Current theme (festive_dev) > "..." > Duplicate
+   A "Copy of festive_dev" appears under Theme library. Work only on the copy.
+
+2. OPEN THE COPY'S CODE
+   Copy of festive_dev > "..." > Edit code
+
+3. UPLOAD THE FILES
+   Left panel > Assets folder > "Add a new asset" (the + / upload icon)
+   > Upload file > pick a file from this package's assets folder > Upload.
+   Repeat for every file in assets (28 files). Keep the names exactly as they are.
+
+4. ADD THE SNIPPET
+   Left panel > Snippets > "Add a new snippet" > name it:  threadmill-design
+   Open snippets/threadmill-design.liquid from this package in Notepad,
+   copy everything, paste it in, Save.
+
+5. SWITCH IT ON
+   Left panel > Layout > theme.liquid
+   Ctrl+F, search for:  </head>
+   On a new line just above it, paste:
+       {% render 'threadmill-design' %}
+   Save.
+
+6. PREVIEW (nothing is live yet)
+   Top of the code editor > Preview  (or Themes > copy > "..." > Preview)
+   Check on a phone and on a computer:
+     Home, Sheets > Sheet Sets, About Us, one product page, add to cart.
+   For your phone: Themes > copy > "..." > Preview > "Share preview" gives a link.
+   To compare with today's look, add ?v=before to the page address.
+
+7. PUBLISH
+   Themes > Copy of festive_dev > Publish.
+   Anything wrong later: Theme library > festive_dev > Publish brings the old one back.
+
+
+YOUR TWO OPEN CHOICES (in the snippet, top lines)
+   window.TM_CHOICE = { about: "a", bars: "line" };
+   about:  "a" five-sided chart + sustainability tiles   |  "b" round chart + list
+   bars:   "line" thin lines                              |  "squares" small squares
+   Change the word, Save. Live in seconds.
+
+THE RESEARCH DESK PHOTO (when you have it)
+   Assets > Add a new asset > upload it named exactly:  tm-about-research-desk.jpg
+   Until then the mill photo shows in its place.
+
+
+GOOD TO KNOW
+ - Sheet Sets page: prices and stock come live from your store. It shows the
+   nine sets it was designed with. A brand-new set needs one update to the
+   data file (threadmill-plp-data.js). Ask Claude to regenerate it.
+ - Homepage: the design works on top of the sections your homepage has today.
+   If you delete or rebuild one of those sections in the theme editor, that
+   part goes back to the theme's own look.
+ - The newsletter pop-up is off in this design (as in the mockup).
+ - "Add to cart" in the new sections really adds to the cart. The cart icon
+   may only show the new count on the next page.
+ - Changes made to the live theme after you duplicate it are not in the copy.
+   Duplicate just before you start.
+ - Before publishing, confirm these words are right for your brand:
+   2 Million+ happy customers, lower carbon emissions, water reused in our
+   finishing, 30+ years, and the founder's note.
+ - Built for your current theme (Release 1.1.0) as of December 2026.
