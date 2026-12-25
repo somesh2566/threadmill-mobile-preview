@@ -328,7 +328,11 @@
       var w = TC_INFO[t].sleep, g = groups[groups.length - 1];
       if (g && g.w === w) g.n++; else groups.push({ w: w, n: 1 });
     });
-    h += '<div class="tpa-opt" style="--tpp-n:' + TCS.length + '"><p class="tpa-k">Thread Count <b>' + SET.tc + "</b></p>" +
+    // heatmap (25 Dec): the side-by-side sat unseen below the reviews, so
+    // the thread count line points to it
+    var nb = neighbourA();
+    h += '<div class="tpa-opt" style="--tpp-n:' + TCS.length + '"><p class="tpa-k">Thread Count <b>' + SET.tc + "</b>" +
+      (nb ? '<a class="tpa-k__r tpa-k__a" href="#tpa-pick">Not sure? Compare with ' + nb.tc + " TC</a>" : "") + "</p>" +
       '<div class="tpp-tcg" aria-hidden="true">' + groups.map(function (g) {
         return '<span style="grid-column:span ' + g.n + '">' + g.w + "</span>";
       }).join("") + "</div>" +
@@ -409,12 +413,15 @@
 
   // Which is right for you: this set and its neighbour side by side
   // (Boll & Branch "Signature or Percale", Brooklinen "Compare our sheets").
+  function neighbourA() {
+    var d = BY_TC[SET.tc >= 1000 ? 800 : SET.tc >= 600 ? 1200 : 800];
+    return d && d !== SET ? d : null;
+  }
   function pickA() {
-    var t = SET.tc >= 1000 ? 800 : SET.tc >= 600 ? 1200 : 800;
-    var d = BY_TC[t];
+    var d = neighbourA();
     var two = [[SET, "This One"]];
     if (d && d !== SET) two.push([d, SET.tc >= 1000 ? "Lighter" : SET.tc >= 600 ? "Warmer" : "More Weight"]);
-    return el('<section class="tpa-pick" aria-label="Which is right for you"><div class="tpp-wrap">' +
+    return el('<section class="tpa-pick" id="tpa-pick" aria-label="Which is right for you"><div class="tpp-wrap">' +
       '<h2 class="tpp-h2">Which Is Right for You?</h2>' +
       '<p class="tpp-sub">Two of our sheets, side by side.</p>' +
       '<ul class="tpa-pick__list" role="list">' + two.map(function (p) {

@@ -426,3 +426,12 @@ html.tpp-c .product__title, html.tpp-c .product__title * { font-weight: 400 !imp
 @media screen and (max-width: 749px) {
   html:not(.tpp-b) .tpp-sticky .tpp-add, html:not(.tpp-b) .tpp-sticky .tpp-now { padding: 0 6px; white-space: nowrap; letter-spacing: 0.06em; }
 }
+
+/* A, heatmap round 2 (25 Dec): the compare link; on a phone the add-on
+   moves under Add to Cart so the button sits higher */
+.tpa .tpa-k__a { color: var(--tpp-ink); text-decoration: underline; text-decoration-color: var(--tpp-soft); text-underline-offset: 3px; }
+.tpa-pick { scroll-margin-top: 70px; }
+@media screen and (max-width: 749px) {
+  .tpa > .tpa-addon { order: 1; margin-top: 12px; }
+  .tpa > .tpa-trust, .tpa > [role="status"], .tpa > .tpa-quote, .tpa > .tpa-lede, .tpa > .tpa-facts { order: 2; }
+}
