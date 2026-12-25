@@ -1,0 +1,185 @@
+/* =====================================================================
+   THREADMILL — sheet set product page, Improved (?v=pro), 25 Dec 2026
+   File: assets/threadmill-pdp.css        Markup: threadmill-pdp.js
+   Rectangles and hairlines only, the Sheet Sets page's colours and bars.
+   Phones first; desktop (750px and up) at the end.
+   ===================================================================== */
+html.tpp-on {
+  --tpp-ink: rgb(64, 33, 18);
+  --tpp-brown: rgb(140, 104, 70);
+  --tpp-soft: rgb(184, 156, 126);
+  --tpp-muted: rgba(64, 33, 18, 0.62);
+  --tpp-hair: rgba(64, 33, 18, 0.16);
+  --tpp-serif: var(--tm-heading-font, Georgia, serif);
+}
+/* the theme's buy box, its sticky bar and pop-up are replaced */
+html.tpp-on .tpp-gone,
+html.tpp-on .sticky-atc,
+html.tpp-on :is(newsletter-popup, .newsletter-popup, .section-newsletter-popup) { display: none !important; }
+html.tpp-on.has-sticky-atc body { padding-bottom: 0 !important; }
+
+.tpp, .tpp-compare, .tpp-faq, .tpp-sticky, .tpp-back { color: var(--tpp-ink); }
+.tpp p, .tpp ul, .tpp-compare p, .tpp-compare ul, .tpp-faq p { margin: 0; padding: 0; list-style: none; }
+.tpp button, .tpp-sticky button { font: inherit; color: inherit; border-radius: 0; cursor: pointer; }
+
+/* ‹ Sheet Sets */
+.tpp-back { display: inline-block; margin: 10px 0 10px; font-size: 13px; letter-spacing: 0.02em; text-decoration: none; color: var(--tpp-muted); }
+.tpp-back:hover { color: var(--tpp-ink); }
+
+/* stars, one real review line, price */
+.tpp { display: flex; flex-direction: column; gap: 0; margin-top: 6px; }
+.tpp-rate { display: inline-flex; align-items: baseline; gap: 6px; width: max-content; font-size: 13px; color: var(--tpp-ink); text-decoration: none; border-bottom: 1px solid var(--tpp-hair); }
+.tpp-rate__s { letter-spacing: 1px; font-size: 12px; color: var(--tpp-brown); }
+.tpp-rate b { font-weight: 600; }
+.tpp-quote { margin-top: 6px !important; font-family: var(--tpp-serif); font-style: italic; font-size: 15px; line-height: 1.4; color: var(--tpp-ink); }
+.tpp-quote span { font-family: inherit; font-style: normal; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tpp-muted); margin-left: 4px; }
+.tpp-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 12px !important; }
+.tpp-price b { font-size: 22px; font-weight: 600; }
+.tpp-price span { font-size: 14px; color: var(--tpp-brown); }
+
+/* what you get: two lines */
+.tpp-get { margin-top: 14px; padding: 12px 0; border-top: 1px solid var(--tpp-hair); border-bottom: 1px solid var(--tpp-hair); }
+.tpp-get__top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.tpp-get__feel { font-family: var(--tpp-serif); font-size: 20px; line-height: 1.2; }
+.tpp-get__top b { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.tpp-get__bot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 8px !important; }
+.tpp-get__bot .tpp-bar { flex: 1 1 auto; max-width: 190px; }
+.tpp-get__fibre { font-size: 12.5px; color: var(--tpp-muted); text-align: right; }
+.tpp-alt { display: block; margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: var(--tpp-ink); text-decoration: none; }
+.tpp-alt span { color: var(--tpp-brown); }
+.tpp-alt:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the weight bar (as on the Sheet Sets page) */
+.tpp-bar { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; }
+.tpp-bar__k { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(150, 136, 122); }
+.tpp-bar__l { position: relative; display: block; height: 2px; min-width: 60px; background: rgba(64, 33, 18, 0.1); }
+.tpp-bar__l i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--tpp-soft); }
+
+/* options */
+.tpp-opt { margin-top: 16px; }
+.tpp-opt__k { margin-bottom: 8px !important; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tpp-muted); }
+.tpp-opt__k b { margin-left: 6px; font-weight: 600; letter-spacing: 0.02em; text-transform: none; font-size: 14px; color: var(--tpp-ink); }
+.tpp-opt__k span { margin-left: 4px; letter-spacing: 0.02em; text-transform: none; font-size: 13px; }
+
+/* thread count switcher: one row, grouped under the sleep words */
+.tpp-tcg, .tpp-tcs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.tpp-tcg { margin-bottom: 5px; }
+.tpp-tcg span { padding-top: 5px; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: var(--tpp-muted); border-top: 1px solid var(--tpp-hair); }
+.tpp-tcs a { display: flex; align-items: center; justify-content: center; height: 44px; font-family: var(--tpp-serif); font-size: 16px; text-decoration: none; color: var(--tpp-ink); border: 1px solid var(--tpp-hair); }
+.tpp-tcs a.is-on { border-color: var(--tpp-ink); box-shadow: inset 0 0 0 1px var(--tpp-ink); }
+.tpp-tcs a:hover { border-color: var(--tpp-brown); }
+
+/* colour: Solid / Céline Jacquard, then the swatches */
+.tpp-styles { display: flex; margin-bottom: 10px; border-bottom: 1px solid var(--tpp-hair); }
+.tpp-styles button { padding: 4px 0 7px; margin-right: 22px; margin-bottom: -1px; font-size: 14px; background: none; border: 0; border-bottom: 1px solid transparent; color: var(--tpp-muted); }
+.tpp-styles button span { font-size: 12px; }
+.tpp-styles button[aria-selected="true"] { color: var(--tpp-ink); border-bottom: 2px solid var(--tpp-ink); }
+.tpp-sw { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.tpp-sw button { display: block; width: 100%; aspect-ratio: 1; padding: 2px; background: none; border: 1px solid transparent; }
+.tpp-sw img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tpp-sw button[aria-pressed="true"] { border-color: var(--tpp-ink); }
+.tpp-sw button.is-out img { opacity: 0.35; }
+
+/* size: 44px buttons, two columns on a phone */
+.tpp-sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.tpp-sizes button { width: 100%; min-height: 44px; padding: 2px 4px; font-size: 14px; line-height: 1.15; background: none; border: 1px solid var(--tpp-hair); }
+.tpp-sizes button[aria-pressed="true"] { border-color: var(--tpp-ink); box-shadow: inset 0 0 0 1px var(--tpp-ink); }
+.tpp-sizes button.is-out { color: var(--tpp-muted); text-decoration: line-through; }
+
+/* the add-on, one line */
+.tpp-addon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-top: 12px; padding: 12px 0; border-top: 1px solid var(--tpp-hair); border-bottom: 1px solid var(--tpp-hair); }
+.tpp-addon label { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; line-height: 1.4; cursor: pointer; }
+.tpp-addon input { flex: 0 0 auto; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--tpp-ink); border-radius: 0; }
+.tpp-addon b { font-weight: 600; }
+.tpp-addon__c { display: flex; align-items: center; gap: 6px; margin-left: 28px; }
+.tpp-addon__c button { width: 18px; height: 18px; padding: 0; border: 1px solid rgba(64, 33, 18, 0.2); }
+.tpp-addon__c button[aria-pressed="true"] { outline: 1px solid var(--tpp-ink); outline-offset: 2px; }
+.tpp-addon__c a { margin-left: 4px; font-size: 12px; color: var(--tpp-muted); }
+
+/* buy */
+.tpp-buy { display: flex; gap: 8px; margin-top: 16px; }
+.tpp-qty { display: flex; align-items: center; flex: 0 0 auto; border: 1px solid var(--tpp-hair); }
+.tpp-qty button { width: 38px; height: 50px; font-size: 18px; background: none; border: 0; }
+.tpp-qty b { min-width: 18px; text-align: center; font-weight: 500; }
+.tpp-add { flex: 1 1 auto; min-height: 52px; padding: 0 16px; font-size: 13px !important; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #fff !important; background: var(--tpp-ink); border: 0; }
+.tpp-add:hover { background: rgb(92, 56, 36); }
+.tpp-add.is-done { background: rgb(84, 98, 70); }
+.tpp-add[disabled] { background: rgba(64, 33, 18, 0.35); cursor: default; }
+.tpp-trust { margin-top: 12px !important; font-size: 12.5px; color: var(--tpp-muted); text-align: center; }
+.tpp + .product__description { margin-top: 22px; }
+
+/* sticky bar */
+.tpp-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgb(250, 247, 242); border-top: 1px solid var(--tpp-hair); transform: translateY(100%); transition: transform .25s ease; }
+.tpp-sticky.is-on { transform: none; }
+.tpp-sticky img, .tpp-sticky__t { display: none; }
+.tpp-sticky__p { display: flex; flex-direction: column; flex: 0 0 auto; }
+.tpp-sticky__p b { font-size: 16px; font-weight: 600; }
+.tpp-sticky__p span { font-size: 11.5px; color: var(--tpp-brown); }
+.tpp-sticky .tpp-add { min-height: 46px; }
+
+/* compare our sheets */
+.tpp-wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.tpp-compare { padding: 40px 0 8px; }
+.tpp-faq { padding: 40px 0; }
+.tpp-h2 { margin: 0; font-family: var(--tpp-serif); font-weight: 400; font-size: 26px; line-height: 1.15; text-align: left; color: var(--tpp-ink); }
+.tpp-sub { margin-top: 6px !important; font-size: 14px; color: var(--tpp-muted); }
+.tpp-cmp { margin-top: 18px !important; border-top: 1px solid var(--tpp-hair); }
+.tpp-cmp li { border-bottom: 1px solid var(--tpp-hair); }
+.tpp-cmp a { display: grid; grid-template-columns: 72px auto 1fr auto; grid-template-areas: "tc feel feel p" "tc sl bar bar" "tc f f f"; align-items: center; column-gap: 12px; row-gap: 4px; padding: 14px 0; text-decoration: none; color: var(--tpp-ink); }
+.tpp-cmp__tc { grid-area: tc; display: flex; flex-direction: column; font-size: 11px; letter-spacing: 0.1em; color: var(--tpp-muted); }
+.tpp-cmp__tc b { font-family: var(--tpp-serif); font-weight: 400; font-size: 24px; letter-spacing: 0; line-height: 1; color: var(--tpp-ink); }
+.tpp-cmp__tc em { margin-top: 6px; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tpp-brown); }
+.tpp-cmp__feel { grid-area: feel; font-family: var(--tpp-serif); font-size: 17px; }
+.tpp-cmp__p { grid-area: p; font-size: 13px; white-space: nowrap; }
+.tpp-cmp__sleep { grid-area: sl; font-size: 13px; font-weight: 600; }
+.tpp-cmp .tpp-bar { grid-area: bar; }
+.tpp-cmp__f { grid-area: f; font-size: 12px; color: var(--tpp-muted); }
+.tpp-cmp li.is-on a { background: rgba(140, 104, 70, 0.07); box-shadow: -12px 0 0 rgba(140, 104, 70, 0.07), 12px 0 0 rgba(140, 104, 70, 0.07); }
+
+/* Made To Match: this set's own card is hidden, and so is the column that held it */
+html.tpp-on .meet-our-sheets-featured__static:has(> .tpp-gone:only-child) { display: none !important; }
+
+/* questions */
+.tpp-faq details { border-bottom: 1px solid var(--tpp-hair); }
+.tpp-faq .tpp-h2 + details { margin-top: 16px; border-top: 1px solid var(--tpp-hair); }
+.tpp-faq summary { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-size: 15px; cursor: pointer; list-style: none; }
+.tpp-faq summary::-webkit-details-marker { display: none; }
+.tpp-faq summary::after { content: "+"; flex: 0 0 auto; font-size: 20px; line-height: 1; }
+.tpp-faq details[open] summary::after { content: "–"; }
+.tpp-faq details p { padding: 0 0 18px; font-size: 14px; line-height: 1.55; color: var(--tpp-muted); }
+.tpp-anchor { display: block; position: relative; top: -80px; }
+
+/* ---------------- desktop ---------------- */
+@media screen and (min-width: 750px) {
+  .tpp-back { display: none; }                 /* the theme's breadcrumb is there on desktop */
+  .tpp-sizes { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
+  .tpp-sw { grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); }
+  .tpp-opt { margin-top: 14px; }
+  .tpp-get { margin-top: 12px; padding: 10px 0; }
+  .tpp-tcs a { font-size: 17px; }
+  .tpp-tcg span { font-size: 10px; }
+  .tpp-sticky { padding: 10px max(24px, calc((100vw - 1200px) / 2)); gap: 18px; }
+  .tpp-sticky img { display: block; width: 44px; height: 44px; object-fit: cover; }
+  .tpp-sticky__t { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+  .tpp-sticky__t b { font-family: var(--tpp-serif); font-weight: 400; font-size: 17px; }
+  .tpp-sticky__t span { font-size: 13px; color: var(--tpp-muted); }
+  .tpp-sticky__p { align-items: flex-end; }
+  .tpp-sticky .tpp-add { flex: 0 0 auto; min-width: 220px; }
+  .tpp-wrap { padding: 0 40px; }
+  .tpp-compare { padding: 64px 0 12px; }
+  .tpp-faq { padding: 56px 0; }
+  .tpp-faq .tpp-wrap { max-width: 860px; }
+  .tpp-h2 { font-size: 32px; }
+  .tpp-cmp { display: grid; grid-template-columns: repeat(7, 1fr); border-top: 0; }
+  .tpp-cmp li { border-bottom: 0; border-left: 1px solid var(--tpp-hair); }
+  .tpp-cmp li:last-child { border-right: 1px solid var(--tpp-hair); }
+  .tpp-cmp a { display: flex; flex-direction: column; align-items: stretch; gap: 6px; height: 100%; padding: 18px 14px 20px; }
+  .tpp-cmp__tc { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 4px; }
+  .tpp-cmp__tc em { flex-basis: 100%; margin-top: 2px; }
+  .tpp-cmp__f { order: 1; }
+  .tpp-cmp__feel { order: 2; font-size: 16px; line-height: 1.25; }
+  .tpp-cmp__sleep { order: 3; margin-top: 6px; }
+  .tpp-cmp .tpp-bar { order: 4; grid-template-columns: 1fr; gap: 6px; }
+  .tpp-cmp__p { order: 5; margin-top: auto; padding-top: 10px; }
+  .tpp-cmp li.is-on a { box-shadow: none; }
+}

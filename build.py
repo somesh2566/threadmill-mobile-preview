@@ -157,10 +157,15 @@ def head_block(me):
     plp_css = posixpath.relpath("assets/threadmill-plp.css", posixpath.dirname(me))
     plp_data = posixpath.relpath("assets/threadmill-plp-data.js", posixpath.dirname(me))
     plp_js = posixpath.relpath("assets/threadmill-plp.js", posixpath.dirname(me))
+    # The sheet set product page (25 Dec, from the heatmap brief): on product
+    # pages, with the same set data; the script runs on sheet sets only.
+    pdp = me.startswith("store/products/")
+    pdp_css = posixpath.relpath("assets/threadmill-pdp.css", posixpath.dirname(me))
+    pdp_js = posixpath.relpath("assets/threadmill-pdp.js", posixpath.dirname(me))
     # Build stamp on asset links, so browsers fetch the new files after a rebuild.
     stamp = f"?b={BUILD}"
-    css_href, js_href, home_css, home_js, about_css, about_js, plp_css, plp_data, plp_js = (
-        h + stamp for h in (css_href, js_href, home_css, home_js, about_css, about_js, plp_css, plp_data, plp_js))
+    css_href, js_href, home_css, home_js, about_css, about_js, plp_css, plp_data, plp_js, pdp_css, pdp_js = (
+        h + stamp for h in (css_href, js_href, home_css, home_js, about_css, about_js, plp_css, plp_data, plp_js, pdp_css, pdp_js))
     head_add = (
         '<meta name="robots" content="noindex,nofollow">\n'
         '<!-- preview: inside the viewer\'s phone frame, hide the desktop scrollbar\n'
@@ -170,13 +175,14 @@ def head_block(me):
         f'<link id="tm-mobile-css" rel="stylesheet" href="{css_href}">\n'
         f'<link id="tm-home-css" rel="stylesheet" href="{home_css}">\n'
         f'<link id="tm-about-css" rel="stylesheet" href="{about_css}">\n'
-        + (f'<link id="tm-plp-css" rel="stylesheet" href="{plp_css}">\n' if plp else '') +
+        + (f'<link id="tm-plp-css" rel="stylesheet" href="{plp_css}">\n' if plp else '')
+        + (f'<link id="tm-pdp-css" rel="stylesheet" href="{pdp_css}">\n' if pdp else '') +
         '<script>/* preview: ?v=before = live design (new CSS off); ?v=pro = the\n'
         '   "Improved" version. Either one is carried along on links to other\n'
         '   mockup pages, so browsing stays in the same version. */\n'
         '(function(){var m=(location.search.match(/[?&]v=(before|pro)\\b/)||[])[1];if(!m)return;\n'
         'document.documentElement.classList.add("tm-v-"+m);\n'
-        'if(m==="before")["tm-mobile-css","tm-home-css","tm-about-css","tm-plp-css"].forEach(function(i){var l=document.getElementById(i);if(l)l.disabled=true;});\n'
+        'if(m==="before")["tm-mobile-css","tm-home-css","tm-about-css","tm-plp-css","tm-pdp-css"].forEach(function(i){var l=document.getElementById(i);if(l)l.disabled=true;});\n'
         '/* Improved: no newsletter pop-up. Our CSS hides it, but the theme still\n'
         '   opens it 30 s after load and locks page scrolling (body overflow:\n'
         '   hidden), so the page froze with nothing on screen (user 18 Dec).\n'
@@ -195,6 +201,8 @@ def head_block(me):
         f'<script src="{about_js}" defer></script>\n'
         + (f'<script src="{plp_data}" defer></script>\n'
            f'<script src="{plp_js}" defer></script>\n' if plp else '')
+        + (f'<script src="{plp_data}" defer></script>\n'
+           f'<script src="{pdp_js}" defer></script>\n' if pdp else '')
     )
     return head_add
 
@@ -278,7 +286,8 @@ def main():
                 os.path.join(OUT, "assets", "threadmill-mobile.css"))
     for f in ("threadmill-bb.js", "threadmill-home.css", "threadmill-home.js",
               "threadmill-about.css", "threadmill-about.js",
-              "threadmill-plp.css", "threadmill-plp-data.js", "threadmill-plp.js"):
+              "threadmill-plp.css", "threadmill-plp-data.js", "threadmill-plp.js",
+              "threadmill-pdp.css", "threadmill-pdp.js"):
         shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, "assets", f))
 
     # Page list for the viewer.
