@@ -271,7 +271,6 @@
   function resolution() {
     var rows = REST.map(function (r) {
       return '<li class="tmh-rest__row"><div class="tmh-rest__txt"><b class="tmh-rest__w">' + r.w + "</b>" +
-        '<span class="tmh-rest__f">' + r.f + "</span>" +
         '<span class="tmh-rest__wt"><span>' + r.wt + '</span><i style="--n:' + r.n + '"></i></span></div>' +
         '<ul class="tmh-rest__tcs" role="list">' + r.tc.map(function (t) {
           return '<li><a href="' + link(t[1]) + '" aria-label="' + t[0] + " thread count, " + r.w + '">' + t[0] + "</a></li>";
@@ -280,7 +279,7 @@
     return el(
       '<section class="tmh tmh-rest">' +
       '<p class="tmh-rest__eye">The New Year Sale</p>' +
-      head("Rest Is the Resolution", "The one promise worth keeping. Start with how you sleep.") +
+      head("Rest Is the Resolution") +
       '<ul class="tmh-rest__list" role="list">' + rows + "</ul>" +
       '<div class="tmh-foot"><a class="tmh-btn" href="' + link("/collections/sheets") + '">Shop all sheet sets</a></div>' +
       "</section>");
