@@ -678,3 +678,17 @@
   .tms-tl__run.is-ours::before { background: var(--tma-brown); }
   .tms-tl__run em { grid-column: 2; grid-row: 1; align-self: center; font-family: var(--tma-serif); font-size: 15px; line-height: 1.3; color: var(--tma-soft); }
 }
+
+/* ===== 25 Dec: "We Make Textiles", fiber to fold (the user's craft text as keywords) ===== */
+@media screen and (max-width: 749px) {
+  .tms-make { display: grid; grid-template-columns: 1fr 1fr; margin-top: 28px !important; padding: 0 !important; list-style: none; border-top: 1px solid rgba(64, 33, 18, 0.16); }
+  .tms-make li { display: flex; flex-direction: column; align-items: flex-start; padding: 18px 0 20px; border-bottom: 1px solid rgba(64, 33, 18, 0.16); }
+  .tms-make li:nth-child(odd) { padding-right: 16px; border-right: 1px solid rgba(64, 33, 18, 0.16); }
+  .tms-make li:nth-child(even) { padding-left: 16px; }
+  .tms-make__n { font-family: var(--tma-serif); font-size: 13px; color: rgb(176, 140, 98); }
+  .tms-make b { margin-top: 6px; font-family: var(--tma-serif); font-weight: 400; font-size: 21px; line-height: 1.15; color: var(--tma-brown); }
+  .tms-make li > span:last-child { margin-top: 4px; font-size: 12.5px; line-height: 1.4; color: var(--tma-text); }
+  .tms-make__mm { display: flex; flex-direction: column; gap: 4px; margin-top: 24px !important; padding: 16px 18px; background: rgb(241, 236, 226); }
+  .tms-make__mm b { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tma-brown); }
+  .tms-make__mm span { font-family: var(--tma-serif); font-size: 16px; line-height: 1.4; color: var(--tma-brown); }
+}

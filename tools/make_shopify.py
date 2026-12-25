@@ -30,7 +30,7 @@ ABOUT_IMG = os.path.join(ROOT, "docs", "assets", "about")
 
 # photos the Improved About page shows (read off the rendered page, 25 Dec)
 ABOUT_JPG = ["inspection", "life-bedroom", "life-family", "life-sage", "life-sunbed", "life-wrap",
-             "range-elevated", "range-everyday", "range-luxury", "weave-closeup", "weaving"]
+             "range-elevated", "range-everyday", "range-luxury", "spinning-hall", "weave-closeup", "weaving"]
 PRESS_PNG = ["bobvila", "cert-egypt", "cert-gots", "cert-supima", "cnn", "forbes", "nbc", "oprah"]
 
 PRO_TEST = '/[?&]v=pro(&|$)/.test(location.search)'
@@ -228,14 +228,14 @@ STEP 3 - OPEN THE COPY'S CODE
  2. A code editor opens with folders on the left: layout, sections, snippets,
     assets and others.
 
-STEP 4 - UPLOAD THE 31 FILES
+STEP 4 - UPLOAD THE 32 FILES
  1. On the left, find the "assets" folder.
  2. Hover over it and click the upload option ("Upload files" or
     "Add a new asset" > Upload file).
- 3. Open the package's "assets" folder, press Ctrl+A to select all 31 files,
+ 3. Open the package's "assets" folder, press Ctrl+A to select all 32 files,
     and click Open. If it takes only one file at a time, repeat for each file.
     You can also drag the files onto the assets folder.
- 4. Check that all 31 are there, with the names exactly as in the package.
+ 4. Check that all 32 are there, with the names exactly as in the package.
     No "(1)" or "copy" added to a name.
 
 STEP 5 - ADD THE SNIPPET
@@ -352,7 +352,7 @@ def main():
     open(os.path.join(OUT, "snippets", "threadmill-design.liquid"), "w", encoding="utf-8", newline="\n").write(SNIPPET)
     open(os.path.join(OUT, "HOW TO DEPLOY.txt"), "w", encoding="utf-8", newline="\r\n").write(GUIDE)
     files = sorted(os.listdir(a))
-    assert len(files) == 31, len(files)
+    assert len(files) == 32, len(files)
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
         for d, _, fs in os.walk(OUT):
             for f in fs:

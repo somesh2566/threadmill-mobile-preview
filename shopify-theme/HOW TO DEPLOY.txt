@@ -26,14 +26,14 @@ STEP 3 - OPEN THE COPY'S CODE
  2. A code editor opens with folders on the left: layout, sections, snippets,
     assets and others.
 
-STEP 4 - UPLOAD THE 31 FILES
+STEP 4 - UPLOAD THE 32 FILES
  1. On the left, find the "assets" folder.
  2. Hover over it and click the upload option ("Upload files" or
     "Add a new asset" > Upload file).
- 3. Open the package's "assets" folder, press Ctrl+A to select all 31 files,
+ 3. Open the package's "assets" folder, press Ctrl+A to select all 32 files,
     and click Open. If it takes only one file at a time, repeat for each file.
     You can also drag the files onto the assets folder.
- 4. Check that all 31 are there, with the names exactly as in the package.
+ 4. Check that all 32 are there, with the names exactly as in the package.
     No "(1)" or "copy" added to a name.
 
 STEP 5 - ADD THE SNIPPET

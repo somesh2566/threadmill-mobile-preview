@@ -401,16 +401,20 @@
     ["cert-supima", "American Supima®︎", "Certified Supima®︎ cotton"],    // logo cut from the same photos, recoloured brown
     ["cert-egypt", "Cotton Egypt Association", "Verified Egyptian cotton"]  // gold seal, licence no. 1720
   ];
+  // the making, fiber to fold (user's text, 25 Dec): [step, keywords]
+  var MAKE = [["Fiber", "Soft, breathable, strong cotton"], ["Spin", "Into fine, even yarn"],
+              ["Weave", "For how it should feel"], ["Finish", "Softness brought out"],
+              ["Stitch", "Every hem, corner and seam"], ["Check", "Ready for wash after wash"]];
   // simple earth lines: [icon, text]
   // user 25 Dec: no "made under one roof"; add lower carbon and more. Carbon and water are
   // the user's claims to confirm before going live.
-  var EARTH_S = [["sun", "Powered by the sun"], ["co2", "Lower carbon emissions"],
-                 ["drop", "Water reused in our finishing"], ["box", "Zero plastic, from product to packaging"]];
+  var EARTH_S = [["sun", "Production powered by renewable energy"], ["co2", "Lower carbon emissions"],
+                 ["drop", "Water reused in our finishing"], ["box", "Packaging free from single-use plastic"]];
   // option A: the same four as picture tiles [icon, word, line]
-  var EARTH_V = [["sun", "Sun-Powered", "Solar energy helps run our mill"],
+  var EARTH_V = [["sun", "Renewable Energy", "Powers our production"],
                  ["co2", "Lower Carbon", "Fewer emissions, mill to door"],
                  ["drop", "Water Reused", "Recycled in our finishing"],
-                 ["box", "Plastic-Free", "From product to packaging"]];
+                 ["box", "Plastic-Free", "No single-use plastic in packaging"]];
   // small trust badges under the reviews: [icon, text]
   var BADGES = [["leaf", "OEKO-TEX®︎ Certified"], ["roof", "Made in Our Own Mill"], ["box", "Plastic-Free Packing"]];
   function head(eye, title, cls) {
@@ -428,7 +432,7 @@
 
       // 1 Hero: warm, at home
       '<section class="tma-hero tms-hero">' + img("life-bedroom", "A warm, freshly made bed with soft Threadmill sheets", "tma-hero__img", "46% 50%") +
-        '<div class="tma-hero__in">' + '<p class="tma-eye">Threadmill · Since the 1990s</p><h1>The Comfort You Come Home To</h1></div></section>' +
+        '<div class="tma-hero__in">' + '<p class="tma-eye">Better Textiles. Better Sleep.</p><h1>The Comfort You Come Home To</h1></div></section>' +
 
       // 2 Founder note: a real person first
       '<section class="tms-founder tma-rv">' + '<p class="tma-eye">A Note From Our Founder</p>' +
@@ -457,6 +461,17 @@
               '<li class="tms-tl__y is-b"><b>2017</b><span>Threadmill is born</span></li>' +
               '<li class="tms-tl__run is-ours" aria-hidden="true"><em>Under our own name</em></li>' +
               '<li class="tms-tl__y is-now"><b>Today</b><span>Mill to your bed</span></li></ol>') +
+        "</div></section>" +
+
+      // 3b How we make it (user's craft text, 25 Dec): "we make textiles", fiber to fold in
+      // six keyword steps, then no middleman. Words kept to the user's own claims.
+      '<section class="tms-block tms-making">' + '<span class="tms-media">' + img("spinning-hall", "Rows of spinning frames in our mill", "", "50% 45%") + "</span>" +
+        '<div class="tms-text tma-rv"><p class="tma-eye">We Make Textiles</p><h2 class="tma-h2">From First Fiber to Final Fold</h2>' +
+        '<p class="tms-line"><em>We don’t just sell bedding. We make it, by people who know textiles.</em></p>' +
+        '<ol class="tms-make" role="list">' + MAKE.map(function (m, i) {
+          return '<li><span class="tms-make__n">0' + (i + 1) + "</span><b>" + m[0] + "</b><span>" + m[1] + "</span></li>";
+        }).join("") + "</ol>" +
+        '<p class="tms-make__mm"><b>No Middleman</b><span>We make what we sell, so more of what you pay goes into the product.</span></p>' +
         "</div></section>" +
 
       // 4 Fibres chosen for the best sleep

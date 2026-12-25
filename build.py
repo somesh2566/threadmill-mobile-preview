@@ -327,6 +327,15 @@ def main():
             picker.append({"label": "Product · " + short + " · C: structured", "url": url + "#c"})
         else:
             picker.append({"label": lab, "url": url})
+    # the viewer (25 Dec, the user): a line between pages, and the pages
+    # nobody is reviewing tucked under "More pages"
+    MORE = {"Sheets · B: guided finder", "Blankets & coverlets", "Pillowcases", "Product: Coverlet",
+            "Product: Cotton blanket", "Bedding page", "Journal", "Cart"}
+    for e in picker:
+        e["group"] = e["url"].split("#")[0]
+        if e["label"] in MORE:
+            e["more"] = True
+    picker = [e for e in picker if not e.get("more")] + [e for e in picker if e.get("more")]
     open(os.path.join(OUT, "pages.js"), "w", encoding="utf-8").write(
         "window.TM_PAGES = " + json.dumps(picker, indent=1) + ";\n")
     open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nDisallow: /\n")

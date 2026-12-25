@@ -198,8 +198,31 @@
   let device = params.get('device') === 'desktop' ? 'desktop' : 'phone';
   let ver = 0;                                     // Improved only
 
-  pages.forEach((p, i) => sel.add(new Option(p.label, i)));
-  sel.value = Math.max(0, pages.findIndex(p => p.label === params.get('page')));
+  // the list (25 Dec): a line between pages; the pages not under review
+  // sit behind "More pages", opened on demand
+  let showMore = false;
+  function fill(keep) {
+    sel.textContent = '';
+    let last = null;
+    pages.forEach((p, i) => {
+      if (p.more && !showMore) return;
+      if (last !== null && (p.more ? !pages[last].more : p.group !== pages[last].group)) sel.appendChild(document.createElement('hr'));
+      if (p.more && (last === null || !pages[last].more)) {
+        const g = new Option('More pages', ''); g.disabled = true; sel.appendChild(g);
+      }
+      sel.add(new Option(p.label, i));
+      last = i;
+    });
+    if (!showMore && pages.some(p => p.more)) {
+      sel.appendChild(document.createElement('hr'));
+      sel.add(new Option('More pages ▸', 'more'));
+    }
+    sel.value = keep;
+  }
+  const start = Math.max(0, pages.findIndex(p => p.label === params.get('page')));
+  showMore = !!(pages[start] && pages[start].more);
+  fill(start);
+  let current = start;
 
   // One scale for all three phones (or for the desktop window): as large
   // as the window allows in both height and width, never above true size.
@@ -260,7 +283,10 @@
     figs.forEach((f, k) => f.classList.toggle('on', k === ver));
     load();
   });
-  sel.onchange = load;
+  sel.onchange = () => {
+    if (sel.value === 'more') { showMore = true; fill(current); sel.focus(); if (sel.showPicker) try { sel.showPicker(); } catch (e) {} return; }
+    current = sel.value; load();
+  };
   addEventListener('resize', () => { fit(); load(); });
   setDevice(device);
 </script>
