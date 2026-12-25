@@ -108,7 +108,7 @@ ADDON_LIVE = """  var AL = window.TM_ADDON;
       var l = AL[a.sizes[k][0]];
       if (l && l[1]) sz[k] = [a.sizes[k][0], l[0]];
     });
-    return { color: a.color, hex: a.hex, sizes: sz };
+    return { color: a.color, hex: a.hex, img: a.img, sizes: sz };
   });
 """
 
