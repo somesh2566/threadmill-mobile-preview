@@ -46,7 +46,8 @@ def rep(s, a, b, n, name):
 
 def convert(name, s):
     # "skip unless Improved" becomes "skip in Before" (else ?v=before would still show the design)
-    s = s.replace("!" + PRO_TEST, '/[?&]v=before/.test(location.search)')
+    s = s.replace("!" + PRO_TEST, "/[?&]v=before/.test(location.search)")
+    s = s.replace("return;          // Improved only", "return;")
     if PRO_TEST in s:
         s = s.replace(PRO_TEST, "true")
     if STORE_LINE in s:
